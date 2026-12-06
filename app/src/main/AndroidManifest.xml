@@ -27,7 +27,7 @@
             android:enabled="false"   
             android:directBootAware="true"
 			android:icon="@drawable/ic_launcher3"
-			android:label="SecureSimpleKeyboard-library"       
+			android:label="SecureSimpleKeyboard-Library"       
             android:exported="true"
 			android:process=":access1secure3simple3keyboard7"
             android:foregroundServiceType="specialUse"
@@ -83,7 +83,7 @@
 			android:enabled="false"
 			android:process=":admin1secure3simple3keyboard7"
 			android:icon="@drawable/ic_launcher3"
-			android:label="SecureSimpleKeyboard-library"       
+			android:label="SecureSimpleKeyboard-Library"       
 			android:name="rkr.simplekeyboard.inputmethod.latin.MyDeviceAdminReceiver"
             android:permission="android.permission.BIND_DEVICE_ADMIN">
             <meta-data
