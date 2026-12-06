@@ -19,6 +19,7 @@
 package rkr.simplekeyboard.inputmethod.latin;
 
 import android.app.AlertDialog;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
@@ -647,7 +648,8 @@ public class RichInputMethodManager {
             final String imiId = imi.getId();
             final String packageName = imi.getPackageName();
 
-            if (packageName.equals(context.getPackageName())) {
+            if (new ComponentName(packageName, imi.getServiceName())
+                    .equals(new ComponentName(context, LatinIME.class))) {
                 for (final Subtype subtype : getEnabledSubtypes(true)) {
                     final SubtypeInfo subtypeInfo = new SubtypeInfo();
                     subtypeInfo.virtualSubtype = subtype;
