@@ -7,9 +7,9 @@ dependencies {
 }
 ```
 
-*Warning! All library components are disabled by default and main activity has no launcher intent! To enable library and start UI use:* 
+*Warning! Main Activity has no launcher intent! To start library UI, use:* 
 ```Java
-io.github.securesimplekeyboard.EnableAndStart.Yes(this);
+io.github.securesimplekeyboard.START.UI(this);
 ```
 ------------------
 
