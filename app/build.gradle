@@ -1,8 +1,8 @@
-apply plugin: 'com.android.application'
+apply plugin: 'com.android.library'
+apply plugin: 'maven-publish'
 
 android {
     defaultConfig {
-        applicationId "io.github.securesimplekeyboard"
         compileSdk 37
         minSdkVersion 24
         targetSdkVersion 37
@@ -13,7 +13,7 @@ android {
         release {            
             minifyEnabled true
             crunchPngs false     
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            consumerProguardFiles 'consumer-rules.pro'
         }
     }
     namespace 'rkr.simplekeyboard.inputmethod'
@@ -22,11 +22,22 @@ android {
         additionalParameters "--rename-resources-package", "rkr.simplekeyboard.inputmethod"
     }
 
-    dependenciesInfo {
-        includeInApk = false
-        includeInBundle = false        
+    publishing {
+        singleVariant('release')
     }
 }
 
-dependencies {
+dependencies {}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.github.SecureSimpleKeyboard'
+                artifactId = 'SecureSimpleKeyboard-Library'
+                version = '1.0'
+            }
+        }
+    }
 }
