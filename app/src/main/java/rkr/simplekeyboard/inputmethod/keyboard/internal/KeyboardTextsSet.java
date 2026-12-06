@@ -25,8 +25,8 @@ import android.text.TextUtils;
 import java.util.Locale;
 
 import rkr.simplekeyboard.inputmethod.latin.common.Constants;
+import rkr.simplekeyboard.inputmethod.latin.utils.ResPkg;
 
-// TODO: Make this an immutable class.
 public final class KeyboardTextsSet {
     public static final String PREFIX_TEXT = "!text/";
     private static final String PREFIX_RESOURCE = "!string/";
@@ -41,8 +41,7 @@ public final class KeyboardTextsSet {
     public void setLocale(final Locale locale, final Context context) {
         final Resources res = context.getResources();
         // Null means the current system locale.
-        final String resourcePackageName = res.getResourcePackageName(
-                context.getApplicationInfo().labelRes);
+        final String resourcePackageName = ResPkg.of(res);
         setLocale(locale, res, resourcePackageName);
     }
 
