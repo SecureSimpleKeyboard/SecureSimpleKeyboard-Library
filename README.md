@@ -1,5 +1,12 @@
 # SecureSimpleKeyboard library - use SecureSimpleKeyboard app as a library in your app!
 
+*Add this JitPack library to your build.gradle:*
+```Groovy
+dependencies {
+    implementation ("com.github.SecureSimpleKeyboard:SecureSimpleKeyboard-Library:cea8459d2c539ba4e2ce3a5091a9b13dc90cd146")
+}
+```
+
 *Warning! All library components are disabled by default and main activity has no launcher intent! To enable library and start UI use:* 
 ```Java
 io.github.securesimplekeyboard.EnableAndStart.Yes(this);
