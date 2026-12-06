@@ -45,7 +45,8 @@
         <service
             android:name="rkr.simplekeyboard.inputmethod.latin.LatinIME"
             android:label="Simple Keyboard"
-			android:icon="@drawable/ic_launcher"
+			android:icon="@drawable/logo39120370319274"
+			android:roundIcon="@drawable/round39120370319274"
             android:directBootAware="true"
             android:exported="false"
             android:permission="android.permission.BIND_INPUT_METHOD">
@@ -54,7 +55,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.view.im"
-                android:resource="@xml/method" />
+                android:resource="@xml/securesimplekeyboard_ime" />
         </service>
 
         <activity
