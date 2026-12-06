@@ -11,9 +11,9 @@ android {
     }
     buildTypes {
         release {            
-            minifyEnabled true
+            minifyEnabled false
+            shrinkResources false
             crunchPngs false     
-            consumerProguardFiles 'consumer-rules.pro'
         }
     }
     namespace 'rkr.simplekeyboard.inputmethod'
