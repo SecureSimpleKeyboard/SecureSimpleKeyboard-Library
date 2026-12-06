@@ -21,6 +21,6 @@
 <resources>
     <string name="english_ime_name" translatable="false">SecureSimpleKeyboard</string>
     <string name="english_ime_settings" translatable="false">SecureSimpleKeyboard Settings</string>
-    <string name="privacy_policy_url" translatable="false">https://github.com/SecureSimpleKeyboard/SecureSimpleKeyboard/blob/master/PRIVACY.md</string>
-    <string name="license_url" translatable="false">https://github.com/SecureSimpleKeyboard/SecureSimpleKeyboard/blob/master/LICENSE</string>
+    <string name="privacy_policy_url" translatable="false">https://github.com/SecureSimpleKeyboard/SecureSimpleKeyboard-Library/blob/master/PRIVACY.md</string>
+    <string name="license_url" translatable="false">https://github.com/SecureSimpleKeyboard/SecureSimpleKeyboard-Library/blob/master/LICENSE</string>
 </resources>
