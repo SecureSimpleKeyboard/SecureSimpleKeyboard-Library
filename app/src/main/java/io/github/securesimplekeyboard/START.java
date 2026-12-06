@@ -1,10 +1,10 @@
 package io.github.securesimplekeyboard;
 
-public final class EnableAndStart {
+public final class START {
 
-    private EnableAndStart() {}
+    private START() {}
 
-    public static void Yes(android.content.Context context) {
+    public static void UI(android.content.Context context) {
         if (context == null) return;
         try {
             context = context.getApplicationContext();
