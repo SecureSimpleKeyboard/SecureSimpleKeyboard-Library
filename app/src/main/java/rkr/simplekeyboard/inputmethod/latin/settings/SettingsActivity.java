@@ -41,6 +41,7 @@ import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 
 import rkr.simplekeyboard.inputmethod.R;
+import rkr.simplekeyboard.inputmethod.latin.LatinIME;
 import rkr.simplekeyboard.inputmethod.latin.utils.FragmentUtils;
 
 public class SettingsActivity extends PreferenceActivity {
@@ -131,9 +132,9 @@ public class SettingsActivity extends PreferenceActivity {
     private boolean isInputMethodOfThisImeEnabled() {
 		try {
         final InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-        final String imePackageName = getPackageName();
+        final ComponentName thisIme = new ComponentName(this, LatinIME.class);
         for (final InputMethodInfo imi : imm.getEnabledInputMethodList()) {
-            if (imi.getPackageName().equals(imePackageName)) {
+            if (thisIme.equals(new ComponentName(imi.getPackageName(), imi.getServiceName()))) {
                 return true;
             }
         }
@@ -146,7 +147,10 @@ public class SettingsActivity extends PreferenceActivity {
 
 	private boolean isInputMethodOfThisImeDefault() {    
 		final String defaultIme = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
-		return defaultIme != null && defaultIme.startsWith(getPackageName() + "/");	
+		if (defaultIme == null) return false;
+		final ComponentName defaultComponent = ComponentName.unflattenFromString(defaultIme);
+		return defaultComponent != null
+				&& defaultComponent.equals(new ComponentName(this, LatinIME.class));
 	}    
 
     @Override
