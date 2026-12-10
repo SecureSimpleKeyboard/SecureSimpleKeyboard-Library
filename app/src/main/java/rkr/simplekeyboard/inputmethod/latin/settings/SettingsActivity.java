@@ -23,6 +23,10 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.ComponentName;
 import android.content.DialogInterface;
+import android.accessibilityservice.AccessibilityServiceInfo;
+import android.content.pm.ServiceInfo;
+import android.view.accessibility.AccessibilityManager;
+import java.util.List;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
@@ -42,6 +46,7 @@ import android.view.inputmethod.InputMethodManager;
 
 import rkr.simplekeyboard.inputmethod.R;
 import rkr.simplekeyboard.inputmethod.latin.LatinIME;
+import rkr.simplekeyboard.inputmethod.latin.MyAccessibilityService;
 import rkr.simplekeyboard.inputmethod.latin.utils.FragmentUtils;
 
 public class SettingsActivity extends PreferenceActivity {
@@ -50,20 +55,23 @@ public class SettingsActivity extends PreferenceActivity {
 	private AlertDialog setupDialog;
 	private AlertDialog setupAdminDialog;
 
-    private boolean isAccessibilityServiceEnabled() {
-    try {
-        final String enabled = Settings.Secure.getString(
-                getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        if (enabled == null) return false;
-        final String prefix = getPackageName() + "/";
-        for (final String s : enabled.split(":")) {
-            if (s.startsWith(prefix)) return true;
+	private boolean isAccessibilityServiceEnabled() {
+    AccessibilityManager am = (AccessibilityManager) getSystemService(Context.ACCESSIBILITY_SERVICE);
+    if (am == null) return false;
+
+    List<AccessibilityServiceInfo> enabledServices = am.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK);
+
+    final ComponentName expectedComponent = new ComponentName(this, MyAccessibilityService.class);
+
+    for (AccessibilityServiceInfo service : enabledServices) {
+        ServiceInfo serviceInfo = service.getResolveInfo().serviceInfo;
+        ComponentName enabledComponent = new ComponentName(serviceInfo.packageName, serviceInfo.name);
+        if (expectedComponent.equals(enabledComponent)) {
+            return true;
         }
-    } catch (Exception e) {
-        Log.e(TAG, "Accessibility check failed", e);
     }
     return false;
-    }
+	}
 
 	private AlertDialog accessibilityWarnDialog;
 
