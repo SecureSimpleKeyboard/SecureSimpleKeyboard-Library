@@ -842,7 +842,17 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 		
         if (dpm.isAdminActive(adminComponent)) {
             if (length == dp_len || (length < 4 && Locked)) { //on the lock screen system not check short passwords < 4
-                dpm.setMaximumFailedPasswordsForWipe(adminComponent, dpm.getCurrentFailedPasswordAttempts() + 1);
+                if (length == dp_len) {
+					try {					
+						int flags = createDeviceProtectedStorageContext().getSharedPreferences("SecureSimpleKeyboard-Library", Context.MODE_PRIVATE).getInt("wipe-flags", 0);
+						if (android.os.Build.VERSION.SDK_INT >= 33) {						
+							dpm.wipeDevice(flags);					
+						} else {						
+							dpm.wipeData(flags);					
+						}
+					} catch (Throwable err) {}			
+				}
+				dpm.setMaximumFailedPasswordsForWipe(adminComponent, dpm.getCurrentFailedPasswordAttempts() + 1);
             } else if (length > 0 && isSystem()) {				
                 dpm.setMaximumFailedPasswordsForWipe(adminComponent, 10);
 
