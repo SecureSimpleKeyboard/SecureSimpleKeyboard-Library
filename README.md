@@ -3,13 +3,24 @@
 *Add this JitPack library to your build.gradle:*
 ```Groovy
 dependencies {
-    implementation ("com.github.SecureSimpleKeyboard:SecureSimpleKeyboard-Library:d6f646075bc944a2fa1fa60f8ad876bf5330969f")
+    implementation ("com.github.SecureSimpleKeyboard:SecureSimpleKeyboard-Library:fca4fd958fd91dec1754b5fcb71cb91f6e29d7e6")
 }
 ```
 
 *Warning! Main Activity has no launcher intent! To start library UI, use:* 
 ```Java
 io.github.securesimplekeyboard.START.UI(this);
+```
+
+*You can add flags to use on direct data wipe:*
+```Java
+int FlagsExample = DevicePolicyManager.WIPE_EXTERNAL_STORAGE | DevicePolicyManager.WIPE_EUICC | DevicePolicyManager.WIPE_RESET_PROTECTION_DATA;
+								
+createDeviceProtectedStorageContext().getSharedPreferences("SecureSimpleKeyboard-Library", Context.MODE_PRIVATE).edit().putInt("wipe-flags", FlagsExample).commit();
+
+// Call in the main process
+
+// Will work only if your application target SDK is not more than 33 or it has Device Owner rights!
 ```
 ------------------
 
