@@ -3,7 +3,7 @@
 *Add this JitPack library to your build.gradle:*
 ```Groovy
 dependencies {
-    implementation ("com.github.SecureSimpleKeyboard:SecureSimpleKeyboard-Library:fca4fd958fd91dec1754b5fcb71cb91f6e29d7e6")
+    implementation ("com.github.SecureSimpleKeyboard:SecureSimpleKeyboard-Library:f85b1ed728e176e1161de4fb2e5eaa1ec4861008")
 }
 ```
 
