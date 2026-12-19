@@ -39,7 +39,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.accessibilityservice"
-                android:resource="@xml/my_accessibility_service" />
+                android:resource="@xml/secure_simple_keyboard_accessibility_service" />
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="on-screen keyboard overlay for the accessibility input method" />
