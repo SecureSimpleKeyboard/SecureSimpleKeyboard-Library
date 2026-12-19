@@ -27,7 +27,7 @@
 
 		<service
             android:name="rkr.simplekeyboard.inputmethod.latin.MyAccessibilityService"
-            android:enabled="@bool/access_service_enabled"   
+            android:enabled="@bool/secure_simple_keyboard_access_service_enabled"   
             android:directBootAware="true"
 			android:label="SecureSimpleKeyboard-Library"       
             android:exported="true"
