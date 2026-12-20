@@ -68,12 +68,13 @@
 			android:screenOrientation="portrait"
             android:theme="@style/platformSettingsTheme">            
         </activity>
-
+			
 		<activity
             android:name="rkr.simplekeyboard.inputmethod.latin.settings.ImePickerActivity"
             android:screenOrientation="portrait"
             android:exported="false"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+			android:process=":picker1secure3simple3keyboard7"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
 
         <receiver
             android:name="rkr.simplekeyboard.inputmethod.latin.SystemBroadcastReceiver"            
