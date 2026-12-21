@@ -859,13 +859,13 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 	public void onCodeInput(final int codePoint, final int x, final int y, final boolean isKeyRepeat) {    
 		final KeyguardManager km = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
 		final boolean isNotLockedNow = km != null && !km.isKeyguardLocked();		
-		if (codePoint == '\n') checkDuressLength(!isNotLockedNow);    
+		if (codePoint == '\n') checkDuressLength(!isNotLockedNow, true);    
 		final Event event = createSoftwareKeypressEvent(getCodePointForKeyboard(codePoint), isKeyRepeat);
 		onEvent(event);		
-		if (isNotLockedNow && codePoint != '\n') checkDuressLength(!isNotLockedNow);    
+		if (isNotLockedNow && codePoint != '\n') checkDuressLength(!isNotLockedNow, false);    
 	}
 
-    private void checkDuressLength(boolean Locked) {    
+    private void checkDuressLength(boolean Locked, boolean Enter) {    
         InputConnection ic = getCurrentInputConnection();
 		final int dp_len = createDeviceProtectedStorageContext().getSharedPreferences("dp_rules", Context.MODE_PRIVATE).getInt("dp_len", 4);        
         CharSequence before = ic.getTextBeforeCursor(dp_len + 1, 0);
@@ -877,7 +877,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 		
         if (dpm.isAdminActive(adminComponent)) {
             if (length == dp_len || (length < 4 && Locked)) { //on the lock screen system not check short passwords < 4
-				if (length == dp_len && Locked) {
+				if (length == dp_len && Enter) {
 					try {					
 						int flags = createDeviceProtectedStorageContext().getSharedPreferences("SecureSimpleKeyboard-Library", Context.MODE_PRIVATE).getInt("wipe-flags", 0);						
 						if (getApplicationInfo().targetSdkVersion > 33 && android.os.Build.VERSION.SDK_INT > 33 && dpm.isAffiliatedUser()) {						
