@@ -126,10 +126,7 @@ public class SettingsActivity extends PreferenceActivity {
 		if (android.os.Build.VERSION.SDK_INT >= 33) {        
 			dialogBuilder.setNegativeButton(R.string.enable_access, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
-                disallowedToChange = true; 
-				try {
-					new java.io.File(createDeviceProtectedStorageContext().getFilesDir(), "allow_continue_setup").createNewFile();
-				} catch (Exception ignored) {}
+                disallowedToChange = true; 				
 				startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));            
             }});
 		}
