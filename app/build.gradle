@@ -4,10 +4,7 @@ apply plugin: 'maven-publish'
 android {
     defaultConfig {
         compileSdk 37
-        minSdkVersion 24
-        targetSdkVersion 37
-        versionCode 1.1
-        versionName "1.1"
+        minSdkVersion 24        
     }
     buildTypes {
         release {            
@@ -16,7 +13,7 @@ android {
             crunchPngs false     
         }
     }
-    namespace 'rkr.simplekeyboard.inputmethod'
+    namespace 'io.github.securesimplekeyboard'
 
     publishing {
         singleVariant('release')
@@ -32,7 +29,7 @@ afterEvaluate {
                 from components.release
                 groupId = 'com.github.SecureSimpleKeyboard'
                 artifactId = 'SecureSimpleKeyboard-Library'
-                version = '1.0'
+                version = '1.1'
             }
         }
     }
