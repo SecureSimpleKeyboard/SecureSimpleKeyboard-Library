@@ -4,7 +4,10 @@ apply plugin: 'maven-publish'
 android {
     defaultConfig {
         compileSdk 37
-        minSdkVersion 24        
+        targetSdkVersion 37
+        minSdkVersion 24               
+        versionCode 1.1
+        versionName "1.1"
     }
     buildTypes {
         release {            
