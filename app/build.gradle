@@ -15,11 +15,13 @@ android {
             crunchPngs false     
         }
     }
-    namespace 'io.github.securesimplekeyboard'
-
+    
     publishing {
         singleVariant('release')
     }
+
+    namespace 'rkr.simplekeyboard.inputmethod'
+
 }
 
 dependencies {}
