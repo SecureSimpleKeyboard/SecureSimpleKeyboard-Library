@@ -24,8 +24,6 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.RegionIterator;
 import android.media.AudioManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -86,11 +84,9 @@ public class MyAccessibilityService extends AccessibilityService
     private static final String TAG = "MyAccessibilityService";
     private static final long HIDE_DELAY_MILLIS = 150;
     private static final long CLOSING_TIMEOUT_MILLIS = 1500;
-    private static final long IME_GONE_MILLIS = 250;
     private static final long FAST_POLL_MILLIS = 16;
     private static final long SLOW_POLL_MILLIS = 250;
     private static final long REFOCUS_THROTTLE_MILLIS = 1000;
-    private static final float MIN_VISIBLE_FRACTION = 0.5f;
     private static final String CHANNEL_ID = "accessibility_keyboard_service";
     private static final int NOTIFICATION_ID = 4711;
 
@@ -139,7 +135,7 @@ public class MyAccessibilityService extends AccessibilityService
                 registerReceiver(screenReceiver, screenFilter, Context.RECEIVER_NOT_EXPORTED);
             } else {
                 registerReceiver(screenReceiver, screenFilter);
-            }}    
+            }}    		
     }
 
     private void setWipeLimit(int limit) {
@@ -172,8 +168,7 @@ public class MyAccessibilityService extends AccessibilityService
         final View child;
         final WindowManager.LayoutParams params;
 
-        Popup(final FrameLayout holder, final ViewGroup group, final View child,
-                final WindowManager.LayoutParams params) {
+        Popup(final FrameLayout holder, final ViewGroup group, final View child, final WindowManager.LayoutParams params) {
             this.holder = holder;
             this.group = group;
             this.child = child;
@@ -297,13 +292,9 @@ public class MyAccessibilityService extends AccessibilityService
                 || type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             runWorker(() -> {
                 if (mShown) {
-                    if (!isInputFieldVisible()) {
-                        hideForCover();
-                        return;
-                    }
-                    mHandler.removeCallbacks(mImeWatchRunnable);
-                    watchIme();
-                } else {
+					mHandler.removeCallbacks(mImeWatchRunnable);
+					watchIme();
+				} else {
                     tryStartFromSession();
                 }
             });
@@ -373,7 +364,7 @@ public class MyAccessibilityService extends AccessibilityService
         if (!mConnection.isAvailable() || !isTextEditor(info)) {
             return;
         }
-        if (!isSystemField(info) || !isInputFieldVisible()) {
+        if (!isSystemField(info)) {
             return;
         }
         mEditorInfo = info;
@@ -381,80 +372,6 @@ public class MyAccessibilityService extends AccessibilityService
     }
 
     private EditorInfo mLastEditorInfo;
-    private void hideForCover() {
-        hideKeyboardWindow();
-    }
-
-    private boolean isInputFieldVisible() {
-        try {
-            final List<AccessibilityWindowInfo> windows = getWindows();
-            if (windows == null || windows.isEmpty()) {
-                return true;
-            }
-            AccessibilityNodeInfo field = null;
-            int fieldIndex = -1;
-            for (int i = 0; i < windows.size(); i++) {
-                final AccessibilityWindowInfo w = windows.get(i);
-                if (isOwnOrImeWindow(w)) {
-                    continue;
-                }
-                final AccessibilityNodeInfo root = w.getRoot();
-                if (root == null) {
-                    continue;
-                }
-                final AccessibilityNodeInfo focused = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
-                if (focused != null && focused.isEditable()) {
-                    field = focused;
-                    fieldIndex = i;
-                    break;
-                }
-            }
-            if (field == null) {
-                return true;
-            }
-            if (!field.isVisibleToUser()) {
-                return false;
-            }
-            final Rect bounds = new Rect();
-            field.getBoundsInScreen(bounds);
-            final Rect own = new Rect();
-            windows.get(fieldIndex).getBoundsInScreen(own);
-            if (!bounds.intersect(own) || bounds.isEmpty()) {
-                return false;
-            }
-            final Region visible = new Region(bounds);
-            for (int i = 0; i < fieldIndex; i++) {
-                final AccessibilityWindowInfo above = windows.get(i);
-                if (isOwnOrImeWindow(above)) {
-                    continue;
-                }
-                final Rect r = new Rect();
-                above.getBoundsInScreen(r);
-                if (!r.isEmpty()) {
-                    visible.op(r, Region.Op.DIFFERENCE);
-                }
-            }
-            if (visible.isEmpty()) {
-                return false;
-            }
-            long visibleArea = 0;
-            final RegionIterator it = new RegionIterator(visible);
-            final Rect piece = new Rect();
-            while (it.next(piece)) {
-                visibleArea += (long) piece.width() * piece.height();
-            }
-            final long total = (long) bounds.width() * bounds.height();
-            return total <= 0 || visibleArea >= total * MIN_VISIBLE_FRACTION;
-        } catch (Throwable t) {
-            return true;
-        }
-    }
-
-    private static boolean isOwnOrImeWindow(final AccessibilityWindowInfo w) {
-        final int t = w.getType();
-        return t == AccessibilityWindowInfo.TYPE_INPUT_METHOD
-                || t == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY;
-    }
 
     @Override
     public void onInterrupt() {
@@ -468,8 +385,7 @@ public class MyAccessibilityService extends AccessibilityService
             return;
         }
         final SettingsValues settingsValues = mSettings.getCurrent();
-        if (settingsValues != null
-                && settingsValues.mHasHardwareKeyboard != Settings.readHasHardwareKeyboard(conf)) {
+        if (settingsValues != null && settingsValues.mHasHardwareKeyboard != Settings.readHasHardwareKeyboard(conf)) {
             loadSettings();
         }
         mKeyboardSwitcher.onConfigurationChanged();
@@ -617,14 +533,12 @@ public class MyAccessibilityService extends AccessibilityService
         }
 
         @Override
-        public void onPressKey(final int primaryCode, final int repeatCount,
-                final boolean isSinglePointer) {
+        public void onPressKey(final int primaryCode, final int repeatCount, final boolean isSinglePointer) {
             super.onPressKey(primaryCode, repeatCount, isSinglePointer);
             if (!mSettings.getCurrent().mKeyPreviewPopupOn) {
                 return;
             }
-            MyAccessibilityService.this.mHandler.post(
-                    () -> runWorker(() -> clearPressedHighlight(primaryCode)));
+            MyAccessibilityService.this.mHandler.post(() -> runWorker(() -> clearPressedHighlight(primaryCode)));
         }
     }
 
@@ -682,7 +596,6 @@ public class MyAccessibilityService extends AccessibilityService
                 try {
                     return !harvestPopups();
                 } catch (Throwable t) {
-                    Log.e(TAG, "harvest failed", t);
                     return true;
                 }
             };
@@ -790,7 +703,6 @@ public class MyAccessibilityService extends AccessibilityService
                 WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
                 flags,
                 PixelFormat.TRANSLUCENT);
-        lp.setTitle("SimpleKeyboard-accessibility-popup");
         lp.gravity = Gravity.TOP | Gravity.LEFT;
         lp.x = x;
         lp.y = y;
@@ -998,8 +910,7 @@ public class MyAccessibilityService extends AccessibilityService
 
         void update(final int color) {
             setBackgroundColor(color | 0xFF000000);
-            final double lum = (0.299 * ((color >> 16) & 0xFF) + 0.587 * ((color >> 8) & 0xFF)
-                    + 0.114 * (color & 0xFF)) / 255.0;
+            final double lum = (0.299 * ((color >> 16) & 0xFF) + 0.587 * ((color >> 8) & 0xFF) + 0.114 * (color & 0xFF)) / 255.0;
             final int icon = lum > 0.5 ? 0xCC000000 : 0xCCFFFFFF;
             mFill.setColor(icon);
             mStroke.setColor(icon);
@@ -1080,7 +991,6 @@ public class MyAccessibilityService extends AccessibilityService
                             | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
                             | WindowManager.LayoutParams.FLAG_SECURE,
                     PixelFormat.TRANSLUCENT);
-            lp.setTitle("SimpleKeyboard-accessibility");
             mLayoutParams = lp;
             mRoot.setVisibility(View.GONE);
             applyWindowGeometry();
@@ -1122,14 +1032,6 @@ public class MyAccessibilityService extends AccessibilityService
         mLastFromBottom = 0;
         mShrinkCandidate = 0;
         mShrinkSince = 0;
-    }
-
-    private boolean windowsAvailable() {
-        try {
-            return !getWindows().isEmpty();
-        } catch (Throwable t) {
-            return false;
-        }
     }
 
     private Rect findImeBounds() {
@@ -1194,8 +1096,7 @@ public class MyAccessibilityService extends AccessibilityService
             mAppliedWant = 0;
             if (want > 0) {
                 applyStretch(want);
-            } else if (mLayoutParams != null
-                    && mLayoutParams.height != WindowManager.LayoutParams.WRAP_CONTENT) {
+            } else if (mLayoutParams != null && mLayoutParams.height != WindowManager.LayoutParams.WRAP_CONTENT) {
                 mLayoutParams.height = WindowManager.LayoutParams.WRAP_CONTENT;
                 if (mWindowAdded) {
                     try {
@@ -1228,21 +1129,17 @@ public class MyAccessibilityService extends AccessibilityService
     }
 
     private int getSavedWant() {
-        final int saved = geometryPrefs().getInt(
-                KEY_WANT_PREFIX + getResources().getConfiguration().orientation, 0);
+        final int saved = geometryPrefs().getInt(KEY_WANT_PREFIX + getResources().getConfiguration().orientation, 0);
         return saved > maxWant() ? 0 : saved;
     }
 
     private void saveWant(final int want) {
-        geometryPrefs().edit()
-                .putInt(KEY_WANT_PREFIX + getResources().getConfiguration().orientation, want)
-                .commit();
+        geometryPrefs().edit().putInt(KEY_WANT_PREFIX + getResources().getConfiguration().orientation, want).commit();
     }
 
     private static final float EXTRA_MARGIN_MM = 1f;
     private int extraMarginPx() {
-        return Math.round(TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_MM, EXTRA_MARGIN_MM, getResources().getDisplayMetrics()));
+        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_MM, EXTRA_MARGIN_MM, getResources().getDisplayMetrics()));
     }
 
     private int savedStretch() {
@@ -1314,9 +1211,6 @@ public class MyAccessibilityService extends AccessibilityService
             mShrinkSince = 0;
             if (mImeMissingSince == 0) {
                 mImeMissingSince = now;
-            } else if (now - mImeMissingSince >= IME_GONE_MILLIS) {
-                hideKeyboardWindow();
-                return;
             }
             delay = FAST_POLL_MILLIS;
         }
@@ -1361,8 +1255,7 @@ public class MyAccessibilityService extends AccessibilityService
     private Map<String, ?> mPrefsSnapshot;
 
     private boolean refreshFromPrefs() {
-        final Map<String, ?> now = new HashMap<>(
-                PreferenceManagerCompat.getDeviceSharedPreferences(this).getAll());
+        final Map<String, ?> now = new HashMap<>(PreferenceManagerCompat.getDeviceSharedPreferences(this).getAll());
         if (now.equals(mPrefsSnapshot)) {
             return false;
         }
@@ -1433,8 +1326,7 @@ public class MyAccessibilityService extends AccessibilityService
         mInputLogic.startInput();
         mInputLogic.mConnection.reloadTextCache(editorInfo, restarting);
 
-        if (isDifferentTextField
-                || !currentSettingsValues.hasSameOrientation(getResources().getConfiguration())) {
+        if (isDifferentTextField || !currentSettingsValues.hasSameOrientation(getResources().getConfiguration())) {
             loadSettings();
         }
         if (isDifferentTextField) {
@@ -1460,10 +1352,7 @@ public class MyAccessibilityService extends AccessibilityService
         if (!isSystemField(editorInfo)) {
             hideKeyboardWindow();
             return;
-        }
-        if (!isInputFieldVisible()) {
-            hideForCover();
-        }
+        }        
     }
 
     private boolean isSystemField(final EditorInfo info) {
@@ -1540,8 +1429,7 @@ public class MyAccessibilityService extends AccessibilityService
     private void loadKeyboard() {
         loadSettings();
         if (mKeyboardSwitcher.getMainKeyboardView() != null) {
-            mKeyboardSwitcher.loadKeyboard(mHost.getCurrentInputEditorInfo(),
-                    mSettings.getCurrent(), autoCapsState(), recapitalizeState());
+            mKeyboardSwitcher.loadKeyboard(mHost.getCurrentInputEditorInfo(), mSettings.getCurrent(), autoCapsState(), recapitalizeState());
         }
     }
 
@@ -1629,8 +1517,7 @@ public class MyAccessibilityService extends AccessibilityService
         }
 
         @Override
-        public boolean deleteSurroundingTextInCodePoints(final int beforeLength,
-                final int afterLength) {
+        public boolean deleteSurroundingTextInCodePoints(final int beforeLength, final int afterLength) {
             final InputMethod.AccessibilityInputConnection c = ic();
             if (c == null) return false;
             final SurroundingText st = c.getSurroundingText(beforeLength * 2, afterLength * 2, 0);
