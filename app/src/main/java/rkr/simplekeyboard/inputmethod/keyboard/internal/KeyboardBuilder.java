@@ -24,7 +24,6 @@ import android.content.res.TypedArray;
 import android.content.res.XmlResourceParser;
 import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.util.TypedValue;
 import android.util.Xml;
 
@@ -151,8 +150,8 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
 
         mParams = params;
 
-        params.mGridWidth = res.getInteger(R.integer.config_keyboard_grid_width);
-        params.mGridHeight = res.getInteger(R.integer.config_keyboard_grid_height);
+        params.mGridWidth = res.getInteger(R.integer.securesimplekeyboard_config_keyboard_grid_width);
+        params.mGridHeight = res.getInteger(R.integer.securesimplekeyboard_config_keyboard_grid_height);
     }
 
     public void setAllowRedundantMoreKes(final boolean enabled) {
@@ -168,10 +167,8 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
                 throw new XmlParseUtils.ParseException("No " + TAG_KEYBOARD + " tag was found");
             }
         } catch (XmlPullParserException e) {
-            Log.w(BUILDER_TAG, "keyboard XML parse error", e);
             throw new IllegalArgumentException(e.getMessage(), e);
         } catch (IOException e) {
-            Log.w(BUILDER_TAG, "keyboard XML parse error", e);
             throw new RuntimeException(e.getMessage(), e);
         } finally {
             parser.close();
@@ -191,15 +188,12 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
     }
 
     private void startTag(final String format, final Object ... args) {
-        Log.d(BUILDER_TAG, String.format(spaces(++mIndent * 2) + format, args));
     }
 
     private void endTag(final String format, final Object ... args) {
-        Log.d(BUILDER_TAG, String.format(spaces(mIndent-- * 2) + format, args));
     }
 
     private void startEndTag(final String format, final Object ... args) {
-        Log.d(BUILDER_TAG, String.format(spaces(++mIndent * 2) + format, args));
         mIndent--;
     }
 
@@ -240,8 +234,8 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
     private void parseKeyboardAttributes(final XmlPullParser parser) {
         final AttributeSet attr = Xml.asAttributeSet(parser);
         final TypedArray keyboardAttr = mContext.obtainStyledAttributes(
-                attr, R.styleable.Keyboard, R.attr.keyboardStyle, R.style.Keyboard);
-        final TypedArray keyAttr = mResources.obtainAttributes(attr, R.styleable.Keyboard_Key);
+                attr, R.styleable.securesimplekeyboard_Keyboard, R.attr.securesimplekeyboard_keyboardStyle, R.style.securesimplekeyboard_Keyboard);
+        final TypedArray keyAttr = mResources.obtainAttributes(attr, R.styleable.securesimplekeyboard_Keyboard_Key);
         try {
             final KeyboardParams params = mParams;
             final int height = params.mId.mHeight;
@@ -249,44 +243,44 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
             final int bottomOffset = params.mId.mBottomOffset;
             // The bonus height isn't used to determine the other dimensions (gap/padding) to allow
             // those to stay consistent between layouts with and without the bonus height added.
-            final int bonusHeight = (int)keyboardAttr.getFraction(R.styleable.Keyboard_bonusHeight,
+            final int bonusHeight = (int)keyboardAttr.getFraction(R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_bonusHeight,
                     height, height, 0);
             params.mOccupiedHeight = height + bonusHeight + bottomOffset;
             params.mOccupiedWidth = width;
             params.mTopPadding = ResourceUtils.getDimensionOrFraction(keyboardAttr,
-                    R.styleable.Keyboard_keyboardTopPadding, height, 0);
+                    R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_keyboardTopPadding, height, 0);
             params.mBottomPadding = ResourceUtils.getDimensionOrFraction(keyboardAttr,
-                    R.styleable.Keyboard_keyboardBottomPadding, height, 0);
+                    R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_keyboardBottomPadding, height, 0);
             params.mLeftPadding = ResourceUtils.getDimensionOrFraction(keyboardAttr,
-                    R.styleable.Keyboard_keyboardLeftPadding, width, 0);
+                    R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_keyboardLeftPadding, width, 0);
             params.mRightPadding = ResourceUtils.getDimensionOrFraction(keyboardAttr,
-                    R.styleable.Keyboard_keyboardRightPadding, width, 0);
+                    R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_keyboardRightPadding, width, 0);
 
             params.mHorizontalGap = keyboardAttr.getFraction(
-                    R.styleable.Keyboard_horizontalGap, width, width, 0);
+                    R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_horizontalGap, width, width, 0);
             final float baseWidth = params.mOccupiedWidth - params.mLeftPadding
                     - params.mRightPadding + params.mHorizontalGap;
             params.mBaseWidth = baseWidth;
             params.mDefaultKeyPaddedWidth = ResourceUtils.getFraction(keyAttr,
-                    R.styleable.Keyboard_Key_keyWidth, baseWidth,
+                    R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyWidth, baseWidth,
                     baseWidth / DEFAULT_KEYBOARD_COLUMNS);
             // TODO: Fix keyboard geometry calculation clearer. Historically vertical gap between
             // rows are determined based on the entire keyboard height including top and bottom
             // paddings.
             params.mVerticalGap = keyboardAttr.getFraction(
-                    R.styleable.Keyboard_verticalGap, height, height, 0);
+                    R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_verticalGap, height, height, 0);
             final float baseHeight = params.mOccupiedHeight - params.mTopPadding
                     - params.mBottomPadding + params.mVerticalGap - bottomOffset;
             params.mBaseHeight = baseHeight;
             params.mDefaultRowHeight = ResourceUtils.getDimensionOrFraction(keyboardAttr,
-                    R.styleable.Keyboard_rowHeight, baseHeight, baseHeight / DEFAULT_KEYBOARD_ROWS);
+                    R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_rowHeight, baseHeight, baseHeight / DEFAULT_KEYBOARD_ROWS);
 
             params.mKeyVisualAttributes = KeyVisualAttributes.newInstance(keyAttr);
 
             params.mMoreKeysTemplate = keyboardAttr.getResourceId(
-                    R.styleable.Keyboard_moreKeysTemplate, 0);
+                    R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_moreKeysTemplate, 0);
             params.mMaxMoreKeysKeyboardColumn = keyAttr.getInt(
-                    R.styleable.Keyboard_Key_maxMoreKeysColumn, 5);
+                    R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_maxMoreKeysColumn, 5);
 
             params.mIconsSet.loadIcons(mResources, mContext.getTheme());
             params.mTextsSet.setLocale(params.mId.getLocale(), mContext);
@@ -336,12 +330,12 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
     private KeyboardRow parseRowAttributes(final XmlPullParser parser)
             throws XmlPullParserException {
         final AttributeSet attr = Xml.asAttributeSet(parser);
-        final TypedArray keyboardAttr = mResources.obtainAttributes(attr, R.styleable.Keyboard);
+        final TypedArray keyboardAttr = mResources.obtainAttributes(attr, R.styleable.securesimplekeyboard_Keyboard);
         try {
-            if (keyboardAttr.hasValue(R.styleable.Keyboard_horizontalGap)) {
+            if (keyboardAttr.hasValue(R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_horizontalGap)) {
                 throw new XmlParseUtils.IllegalAttribute(parser, TAG_ROW, "horizontalGap");
             }
-            if (keyboardAttr.hasValue(R.styleable.Keyboard_verticalGap)) {
+            if (keyboardAttr.hasValue(R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_verticalGap)) {
                 throw new XmlParseUtils.IllegalAttribute(parser, TAG_ROW, "verticalGap");
             }
             return new KeyboardRow(mResources, mParams, parser, mCurrentY);
@@ -394,9 +388,9 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
             return;
         }
         final TypedArray keyAttr = mResources.obtainAttributes(
-                Xml.asAttributeSet(parser), R.styleable.Keyboard_Key);
+                Xml.asAttributeSet(parser), R.styleable.securesimplekeyboard_Keyboard_Key);
         final KeyStyle keyStyle = mParams.mKeyStyles.getKeyStyle(keyAttr, parser);
-        final String keySpec = keyStyle.getString(keyAttr, R.styleable.Keyboard_Key_keySpec);
+        final String keySpec = keyStyle.getString(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keySpec);
         if (TextUtils.isEmpty(keySpec)) {
             throw new ParseException("Empty keySpec", parser);
         }
@@ -417,7 +411,7 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
             return;
         }
         final TypedArray keyAttr = mResources.obtainAttributes(
-                Xml.asAttributeSet(parser), R.styleable.Keyboard_Key);
+                Xml.asAttributeSet(parser), R.styleable.securesimplekeyboard_Keyboard_Key);
         final KeyStyle keyStyle = mParams.mKeyStyles.getKeyStyle(keyAttr, parser);
         final Key spacer = new Key.Spacer(keyAttr, keyStyle, mParams, row);
         keyAttr.recycle();
@@ -445,20 +439,20 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
         }
         final AttributeSet attr = Xml.asAttributeSet(parser);
         final TypedArray keyboardAttr = mResources.obtainAttributes(
-                attr, R.styleable.Keyboard_Include);
+                attr, R.styleable.securesimplekeyboard_Keyboard_Include);
         final TypedArray includeAttr = mResources.obtainAttributes(
-                attr, R.styleable.Keyboard);
+                attr, R.styleable.securesimplekeyboard_Keyboard);
         mParams.mDefaultRowHeight = ResourceUtils.getDimensionOrFraction(includeAttr,
-                R.styleable.Keyboard_rowHeight, mParams.mBaseHeight, mParams.mDefaultRowHeight);
+                R.styleable.securesimplekeyboard_Keyboard_securesimplekeyboard_rowHeight, mParams.mBaseHeight, mParams.mDefaultRowHeight);
 
-        final TypedArray keyAttr = mResources.obtainAttributes(attr, R.styleable.Keyboard_Key);
+        final TypedArray keyAttr = mResources.obtainAttributes(attr, R.styleable.securesimplekeyboard_Keyboard_Key);
         int keyboardLayout = 0;
         try {
             XmlParseUtils.checkAttributeExists(
-                    keyboardAttr, R.styleable.Keyboard_Include_keyboardLayout, "keyboardLayout",
+                    keyboardAttr, R.styleable.securesimplekeyboard_Keyboard_Include_securesimplekeyboard_keyboardLayout, "keyboardLayout",
                     TAG_INCLUDE, parser);
             keyboardLayout = keyboardAttr.getResourceId(
-                    R.styleable.Keyboard_Include_keyboardLayout, 0);
+                    R.styleable.securesimplekeyboard_Keyboard_Include_securesimplekeyboard_keyboardLayout, 0);
             if (row != null) {
                 // Override current x coordinate.
                 row.updateXPos(keyAttr);
@@ -572,45 +566,45 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
             return true;
         }
         final AttributeSet attr = Xml.asAttributeSet(parser);
-        final TypedArray caseAttr = mResources.obtainAttributes(attr, R.styleable.Keyboard_Case);
+        final TypedArray caseAttr = mResources.obtainAttributes(attr, R.styleable.securesimplekeyboard_Keyboard_Case);
         if (DEBUG) startTag("<%s>", TAG_CASE);
         try {
             final boolean keyboardLayoutSetMatched = matchString(caseAttr,
-                    R.styleable.Keyboard_Case_keyboardLayoutSet,
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_keyboardLayoutSet,
                     id.mSubtype.getKeyboardLayoutSet());
             final boolean keyboardLayoutSetElementMatched = matchTypedValue(caseAttr,
-                    R.styleable.Keyboard_Case_keyboardLayoutSetElement, id.mElementId,
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_keyboardLayoutSetElement, id.mElementId,
                     KeyboardId.elementIdToName(id.mElementId));
             final boolean keyboardThemeMatched = matchTypedValue(caseAttr,
-                    R.styleable.Keyboard_Case_keyboardTheme, id.mThemeId,
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_keyboardTheme, id.mThemeId,
                     KeyboardTheme.getKeyboardThemeName(id.mThemeId));
             final boolean modeMatched = matchTypedValue(caseAttr,
-                    R.styleable.Keyboard_Case_mode, id.mMode, KeyboardId.modeName(id.mMode));
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_mode, id.mMode, KeyboardId.modeName(id.mMode));
             final boolean navigateNextMatched = matchBoolean(caseAttr,
-                    R.styleable.Keyboard_Case_navigateNext, id.navigateNext());
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_navigateNext, id.navigateNext());
             final boolean navigatePreviousMatched = matchBoolean(caseAttr,
-                    R.styleable.Keyboard_Case_navigatePrevious, id.navigatePrevious());
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_navigatePrevious, id.navigatePrevious());
             final boolean passwordInputMatched = matchBoolean(caseAttr,
-                    R.styleable.Keyboard_Case_passwordInput, id.passwordInput());
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_passwordInput, id.passwordInput());
             final boolean clobberSettingsKeyMatched = matchBoolean(caseAttr,
-                    R.styleable.Keyboard_Case_clobberSettingsKey, id.mClobberSettingsKey);
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_clobberSettingsKey, id.mClobberSettingsKey);
             final boolean languageSwitchKeyEnabledMatched = matchBoolean(caseAttr,
-                    R.styleable.Keyboard_Case_languageSwitchKeyEnabled,
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_languageSwitchKeyEnabled,
                     id.mLanguageSwitchKeyEnabled);
             final boolean isMultiLineMatched = matchBoolean(caseAttr,
-                    R.styleable.Keyboard_Case_isMultiLine, id.isMultiLine());
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_isMultiLine, id.isMultiLine());
             final boolean imeActionMatched = matchInteger(caseAttr,
-                    R.styleable.Keyboard_Case_imeAction, id.imeAction());
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_imeAction, id.imeAction());
             final boolean isIconDefinedMatched = isIconDefined(caseAttr,
-                    R.styleable.Keyboard_Case_isIconDefined, mParams.mIconsSet);
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_isIconDefined, mParams.mIconsSet);
             final Locale locale = id.getLocale();
             final boolean localeCodeMatched = matchLocaleCodes(caseAttr, locale);
             final boolean languageCodeMatched = matchLanguageCodes(caseAttr, locale);
             final boolean countryCodeMatched = matchCountryCodes(caseAttr, locale);
             final boolean showMoreKeysMatched = matchBoolean(caseAttr,
-                    R.styleable.Keyboard_Case_showExtraChars, id.mShowMoreKeys);
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_showExtraChars, id.mShowMoreKeys);
             final boolean showNumberRowMatched = matchBoolean(caseAttr,
-                    R.styleable.Keyboard_Case_showNumberRow, id.mShowNumberRow);
+                    R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_showNumberRow, id.mShowNumberRow);
             final boolean selected = keyboardLayoutSetMatched && keyboardLayoutSetElementMatched
                     && keyboardThemeMatched && modeMatched && navigateNextMatched
                     && navigatePreviousMatched && passwordInputMatched
@@ -626,15 +620,15 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
     }
 
     private static boolean matchLocaleCodes(TypedArray caseAttr, final Locale locale) {
-        return matchString(caseAttr, R.styleable.Keyboard_Case_localeCode, locale.toString());
+        return matchString(caseAttr, R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_localeCode, locale.toString());
     }
 
     private static boolean matchLanguageCodes(TypedArray caseAttr, Locale locale) {
-        return matchString(caseAttr, R.styleable.Keyboard_Case_languageCode, locale.getLanguage());
+        return matchString(caseAttr, R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_languageCode, locale.getLanguage());
     }
 
     private static boolean matchCountryCodes(TypedArray caseAttr, Locale locale) {
-        return matchString(caseAttr, R.styleable.Keyboard_Case_countryCode, locale.getCountry());
+        return matchString(caseAttr, R.styleable.securesimplekeyboard_Keyboard_Case_securesimplekeyboard_countryCode, locale.getCountry());
     }
 
     private static boolean matchInteger(final TypedArray a, final int index, final int value) {
@@ -700,16 +694,16 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
             throws XmlPullParserException, IOException {
         final AttributeSet attr = Xml.asAttributeSet(parser);
         final TypedArray keyStyleAttr = mResources.obtainAttributes(
-                attr, R.styleable.Keyboard_KeyStyle);
-        final TypedArray keyAttrs = mResources.obtainAttributes(attr, R.styleable.Keyboard_Key);
+                attr, R.styleable.securesimplekeyboard_Keyboard_KeyStyle);
+        final TypedArray keyAttrs = mResources.obtainAttributes(attr, R.styleable.securesimplekeyboard_Keyboard_Key);
         try {
-            if (!keyStyleAttr.hasValue(R.styleable.Keyboard_KeyStyle_styleName)) {
+            if (!keyStyleAttr.hasValue(R.styleable.securesimplekeyboard_Keyboard_KeyStyle_securesimplekeyboard_styleName)) {
                 throw new XmlParseUtils.ParseException("<" + TAG_KEY_STYLE
                         + "/> needs styleName attribute", parser);
             }
             if (DEBUG) {
                 startEndTag("<%s styleName=%s />%s", TAG_KEY_STYLE,
-                        keyStyleAttr.getString(R.styleable.Keyboard_KeyStyle_styleName),
+                        keyStyleAttr.getString(R.styleable.securesimplekeyboard_Keyboard_KeyStyle_securesimplekeyboard_styleName),
                         skip ? " skipped" : "");
             }
             if (!skip) {

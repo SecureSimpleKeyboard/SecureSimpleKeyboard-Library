@@ -18,7 +18,6 @@
 package rkr.simplekeyboard.inputmethod.latin;
 
 import android.text.InputType;
-import android.util.Log;
 import android.view.inputmethod.EditorInfo;
 
 import rkr.simplekeyboard.inputmethod.latin.utils.InputTypeUtils;
@@ -54,14 +53,12 @@ public final class InputAttributes {
             // TYPE_CLASS_TEXT field, these special cases cannot happen, by construction
             // of the flags.
             if (null == editorInfo) {
-                Log.w(TAG, "No editor info for this field. Bug?");
             } else if (InputType.TYPE_NULL == inputType) {
                 // TODO: We should honor TYPE_NULL specification.
-                Log.i(TAG, "InputType.TYPE_NULL is specified");
+                {}
             } else if (inputClass == 0) {
                 // TODO: is this check still necessary?
-                Log.w(TAG, String.format("Unexpected input class: inputType=0x%08x"
-                        + " imeOptions=0x%08x", inputType, editorInfo.imeOptions));
+                {}
             }
             mShouldShowSuggestions = false;
             mInputTypeNoAutoCorrect = false;

@@ -34,7 +34,7 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
     @Override
     public void onCreate(final Bundle icicle) {
         super.onCreate(icicle);
-        addPreferencesFromResource(R.xml.prefs_screen_appearance);
+        addPreferencesFromResource(R.xml.securesimplekeyboard_prefs_screen_appearance);
 
         setupKeyboardHeightSettings();
         setupBottomOffsetPortraitSettings();
@@ -107,9 +107,9 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
             @Override
             public String getValueText(final int value) {
                 if (value < 0) {
-                    return res.getString(R.string.settings_system_default);
+                    return res.getString(R.string.securesimplekeyboard_settings_system_default);
                 }
-                return res.getString(R.string.abbreviation_unit_percent, value);
+                return res.getString(R.string.securesimplekeyboard_abbreviation_unit_percent, value);
             }
 
             @Override
@@ -149,9 +149,9 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
             @Override
             public String getValueText(final int value) {
                 if (value < 0) {
-                    return res.getString(R.string.settings_system_default);
+                    return res.getString(R.string.securesimplekeyboard_settings_system_default);
                 }
-                return res.getString(R.string.abbreviation_unit_dp, value);
+                return res.getString(R.string.securesimplekeyboard_abbreviation_unit_dp, value);
             }
 
             @Override

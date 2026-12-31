@@ -42,7 +42,7 @@ public final class KeyPressSettingsFragment extends SubScreenFragment {
     @Override
     public void onCreate(final Bundle icicle) {
         super.onCreate(icicle);
-        addPreferencesFromResource(R.xml.prefs_screen_key_press);
+        addPreferencesFromResource(R.xml.securesimplekeyboard_prefs_screen_key_press);
 
         final Context context = getActivity();
 
@@ -101,7 +101,7 @@ public final class KeyPressSettingsFragment extends SubScreenFragment {
             @Override
             public String getValueText(final int value) {
                 if (value < 0) {
-                    return res.getString(R.string.settings_system_default);
+                    return res.getString(R.string.securesimplekeyboard_settings_system_default);
                 }
                 return Integer.toString(value);
             }
@@ -145,7 +145,7 @@ public final class KeyPressSettingsFragment extends SubScreenFragment {
 
             @Override
             public String getValueText(final int value) {
-                return res.getString(R.string.abbreviation_unit_milliseconds, value);
+                return res.getString(R.string.securesimplekeyboard_abbreviation_unit_milliseconds, value);
             }
 
             @Override

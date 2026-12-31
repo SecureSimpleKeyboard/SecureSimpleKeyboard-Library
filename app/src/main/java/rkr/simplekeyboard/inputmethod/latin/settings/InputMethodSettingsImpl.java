@@ -51,7 +51,7 @@ import rkr.simplekeyboard.inputmethod.latin.RichInputMethodManager;
         final Set<String> restrictionKeys = Settings.loadRestrictions(restrictionsMgr, prefs);
 
         mSubtypeEnablerPreference = new Preference(context);
-        mSubtypeEnablerPreference.setTitle(R.string.select_language);
+        mSubtypeEnablerPreference.setTitle(R.string.securesimplekeyboard_select_language);
         mSubtypeEnablerPreference.setFragment(LanguagesSettingsFragment.class.getName());
         mSubtypeEnablerPreference.setEnabled(!restrictionKeys.contains(Settings.PREF_ENABLED_SUBTYPES));
         prefScreen.addPreference(mSubtypeEnablerPreference);

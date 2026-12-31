@@ -19,7 +19,6 @@ package rkr.simplekeyboard.inputmethod.keyboard.internal;
 
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
-import android.util.Log;
 import android.util.SparseIntArray;
 
 import java.util.HashMap;
@@ -60,24 +59,24 @@ public final class KeyboardIconsSet {
 
     private static final Object[] NAMES_AND_ATTR_IDS = {
         NAME_UNDEFINED,                   ATTR_UNDEFINED,
-        NAME_SHIFT_KEY,                   R.drawable.sym_keyboard_shift,
-        NAME_DELETE_KEY,                  R.drawable.sym_keyboard_delete,
-        NAME_SETTINGS_KEY,                R.drawable.sym_keyboard_settings,
-        NAME_PASTE_KEY,                   R.drawable.sym_keyboard_paste,
+        NAME_SHIFT_KEY,                   R.drawable.securesimplekeyboard_sym_keyboard_shift,
+        NAME_DELETE_KEY,                  R.drawable.securesimplekeyboard_sym_keyboard_delete,
+        NAME_SETTINGS_KEY,                R.drawable.securesimplekeyboard_sym_keyboard_settings,
+        NAME_PASTE_KEY,                   R.drawable.securesimplekeyboard_sym_keyboard_paste,
         NAME_SPACE_KEY,                   ATTR_UNDEFINED,
-        NAME_ENTER_KEY,                   R.drawable.sym_keyboard_return,
-        NAME_GO_KEY,                      R.drawable.sym_keyboard_go,
-        NAME_SEARCH_KEY,                  R.drawable.sym_keyboard_search,
-        NAME_SEND_KEY,                    R.drawable.sym_keyboard_send,
-        NAME_NEXT_KEY,                    R.drawable.sym_keyboard_next,
-        NAME_DONE_KEY,                    R.drawable.sym_keyboard_done,
-        NAME_PREVIOUS_KEY,                R.drawable.sym_keyboard_previous,
-        NAME_TAB_KEY,                     R.drawable.sym_keyboard_tab,
-        NAME_SPACE_KEY_FOR_NUMBER_LAYOUT, R.drawable.sym_keyboard_space,
-        NAME_SHIFT_KEY_SHIFTED,           R.drawable.sym_keyboard_shift_locked,
-        NAME_LANGUAGE_SWITCH_KEY,         R.drawable.sym_keyboard_language_switch,
-        NAME_ZWNJ_KEY,                    R.drawable.sym_keyboard_zwnj,
-        NAME_ZWJ_KEY,                     R.drawable.sym_keyboard_zwj,
+        NAME_ENTER_KEY,                   R.drawable.securesimplekeyboard_sym_keyboard_return,
+        NAME_GO_KEY,                      R.drawable.securesimplekeyboard_sym_keyboard_go,
+        NAME_SEARCH_KEY,                  R.drawable.securesimplekeyboard_sym_keyboard_search,
+        NAME_SEND_KEY,                    R.drawable.securesimplekeyboard_sym_keyboard_send,
+        NAME_NEXT_KEY,                    R.drawable.securesimplekeyboard_sym_keyboard_next,
+        NAME_DONE_KEY,                    R.drawable.securesimplekeyboard_sym_keyboard_done,
+        NAME_PREVIOUS_KEY,                R.drawable.securesimplekeyboard_sym_keyboard_previous,
+        NAME_TAB_KEY,                     R.drawable.securesimplekeyboard_sym_keyboard_tab,
+        NAME_SPACE_KEY_FOR_NUMBER_LAYOUT, R.drawable.securesimplekeyboard_sym_keyboard_space,
+        NAME_SHIFT_KEY_SHIFTED,           R.drawable.securesimplekeyboard_sym_keyboard_shift_locked,
+        NAME_LANGUAGE_SWITCH_KEY,         R.drawable.securesimplekeyboard_sym_keyboard_language_switch,
+        NAME_ZWNJ_KEY,                    R.drawable.securesimplekeyboard_sym_keyboard_zwnj,
+        NAME_ZWJ_KEY,                     R.drawable.securesimplekeyboard_sym_keyboard_zwj,
     };
 
     private static final int NUM_ICONS = NAMES_AND_ATTR_IDS.length / 2;
@@ -108,9 +107,6 @@ public final class KeyboardIconsSet {
                 final Integer iconId = ATTR_ID_TO_ICON_ID.get(attrId);
                 mIcons[iconId] = icon;
             } catch (Resources.NotFoundException e) {
-                Log.w(TAG, "Drawable resource for icon #"
-                        + resources.getResourceEntryName(attrId)
-                        + " not found");
             }
         }
     }

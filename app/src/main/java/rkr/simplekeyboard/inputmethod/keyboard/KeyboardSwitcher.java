@@ -21,7 +21,6 @@ package rkr.simplekeyboard.inputmethod.keyboard;
 import android.content.Context;
 import android.content.res.Resources;
 import android.os.Build;
-import android.util.Log;
 import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -127,7 +126,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
             mKeyboardTextsSet.setLocale(mRichImm.getCurrentSubtype().getLocaleObject(),
                     mThemeContext);
         } catch (KeyboardLayoutSetException e) {
-            Log.w(TAG, "loading keyboard failed: " + e.mKeyboardId, e.getCause());
         }
     }
 
@@ -190,7 +188,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public void setAlphabetKeyboard() {
         if (DEBUG_ACTION) {
-            Log.d(TAG, "setAlphabetKeyboard");
         }
         setKeyboard(KeyboardId.ELEMENT_ALPHABET, KeyboardSwitchState.OTHER);
     }
@@ -199,7 +196,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public void setAlphabetManualShiftedKeyboard() {
         if (DEBUG_ACTION) {
-            Log.d(TAG, "setAlphabetManualShiftedKeyboard");
         }
         setKeyboard(KeyboardId.ELEMENT_ALPHABET_MANUAL_SHIFTED, KeyboardSwitchState.OTHER);
     }
@@ -208,7 +204,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public void setAlphabetAutomaticShiftedKeyboard() {
         if (DEBUG_ACTION) {
-            Log.d(TAG, "setAlphabetAutomaticShiftedKeyboard");
         }
         setKeyboard(KeyboardId.ELEMENT_ALPHABET_AUTOMATIC_SHIFTED, KeyboardSwitchState.OTHER);
     }
@@ -217,7 +212,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public void setAlphabetShiftLockedKeyboard() {
         if (DEBUG_ACTION) {
-            Log.d(TAG, "setAlphabetShiftLockedKeyboard");
         }
         setKeyboard(KeyboardId.ELEMENT_ALPHABET_SHIFT_LOCKED, KeyboardSwitchState.OTHER);
     }
@@ -226,7 +220,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public void setSymbolsKeyboard() {
         if (DEBUG_ACTION) {
-            Log.d(TAG, "setSymbolsKeyboard");
         }
         setKeyboard(KeyboardId.ELEMENT_SYMBOLS, KeyboardSwitchState.OTHER);
     }
@@ -235,7 +228,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public void setSymbolsShiftedKeyboard() {
         if (DEBUG_ACTION) {
-            Log.d(TAG, "setSymbolsShiftedKeyboard");
         }
         setKeyboard(KeyboardId.ELEMENT_SYMBOLS_SHIFTED, KeyboardSwitchState.SYMBOLS_SHIFTED);
     }
@@ -282,9 +274,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public void requestUpdatingShiftState(final int autoCapsFlags, final int recapitalizeMode) {
         if (DEBUG_ACTION) {
-            Log.d(TAG, "requestUpdatingShiftState: "
-                    + " autoCapsFlags=" + CapsModeUtils.flagsToString(autoCapsFlags)
-                    + " recapitalizeMode=" + RecapitalizeStatus.modeToString(recapitalizeMode));
         }
         mState.onUpdateShiftState(autoCapsFlags, recapitalizeMode);
     }
@@ -293,7 +282,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public void startDoubleTapShiftKeyTimer() {
         if (DEBUG_TIMER_ACTION) {
-            Log.d(TAG, "startDoubleTapShiftKeyTimer");
         }
         final MainKeyboardView keyboardView = getMainKeyboardView();
         if (keyboardView != null) {
@@ -305,7 +293,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public void cancelDoubleTapShiftKeyTimer() {
         if (DEBUG_TIMER_ACTION) {
-            Log.d(TAG, "setAlphabetKeyboard");
         }
         final MainKeyboardView keyboardView = getMainKeyboardView();
         if (keyboardView != null) {
@@ -317,7 +304,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public boolean isInDoubleTapShiftKeyTimeout() {
         if (DEBUG_TIMER_ACTION) {
-            Log.d(TAG, "isInDoubleTapShiftKeyTimeout");
         }
         final MainKeyboardView keyboardView = getMainKeyboardView();
         return keyboardView != null && keyboardView.isInDoubleTapShiftKeyTimeout();
@@ -371,9 +357,9 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
         updateKeyboardThemeAndContextThemeWrapper(
                 mLatinIME, KeyboardTheme.getKeyboardTheme(mLatinIME /* context */));
         final InputView currentInputView = (InputView) LayoutInflater.from(mThemeContext).inflate(
-                R.layout.input_view, null);
+                R.layout.securesimplekeyboard_input_view, null);
 
-        mKeyboardView = currentInputView.findViewById(R.id.keyboard_view);
+        mKeyboardView = currentInputView.findViewById(R.id.securesimplekeyboard_keyboard_view);
         mKeyboardView.setKeyboardActionListener(mLatinIME);
         return currentInputView;
     }

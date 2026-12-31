@@ -19,7 +19,6 @@
 package rkr.simplekeyboard.inputmethod.keyboard.internal;
 
 import android.content.res.TypedArray;
-import android.util.Log;
 import android.util.SparseArray;
 
 import org.xmlpull.v1.XmlPullParser;
@@ -137,15 +136,15 @@ public final class KeyStylesSet {
 
         public void readKeyAttributes(final TypedArray keyAttr) {
             // TODO: Currently not all Key attributes can be declared as style.
-            readString(keyAttr, R.styleable.Keyboard_Key_altCode);
-            readString(keyAttr, R.styleable.Keyboard_Key_keySpec);
-            readString(keyAttr, R.styleable.Keyboard_Key_keyHintLabel);
-            readStringArray(keyAttr, R.styleable.Keyboard_Key_moreKeys);
-            readStringArray(keyAttr, R.styleable.Keyboard_Key_additionalMoreKeys);
-            readFlags(keyAttr, R.styleable.Keyboard_Key_keyLabelFlags);
-            readInt(keyAttr, R.styleable.Keyboard_Key_maxMoreKeysColumn);
-            readInt(keyAttr, R.styleable.Keyboard_Key_backgroundType);
-            readFlags(keyAttr, R.styleable.Keyboard_Key_keyActionFlags);
+            readString(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_altCode);
+            readString(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keySpec);
+            readString(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLabel);
+            readStringArray(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_moreKeys);
+            readStringArray(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_additionalMoreKeys);
+            readFlags(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLabelFlags);
+            readInt(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_maxMoreKeysColumn);
+            readInt(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_backgroundType);
+            readFlags(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyActionFlags);
         }
 
         private void readString(final TypedArray a, final int index) {
@@ -177,22 +176,18 @@ public final class KeyStylesSet {
 
     public void parseKeyStyleAttributes(final TypedArray keyStyleAttr, final TypedArray keyAttrs,
             final XmlPullParser parser) throws XmlPullParserException {
-        final String styleName = keyStyleAttr.getString(R.styleable.Keyboard_KeyStyle_styleName);
+        final String styleName = keyStyleAttr.getString(R.styleable.securesimplekeyboard_Keyboard_KeyStyle_securesimplekeyboard_styleName);
         if (styleName == null) {
             throw new XmlParseUtils.ParseException(
                     KeyboardBuilder.TAG_KEY_STYLE + " has no styleName attribute", parser);
         }
         if (DEBUG) {
-            Log.d(TAG, String.format("<%s styleName=%s />",
-                    KeyboardBuilder.TAG_KEY_STYLE, styleName));
             if (mStyles.containsKey(styleName)) {
-                Log.d(TAG, KeyboardBuilder.TAG_KEY_STYLE + " " + styleName + " is overridden at "
-                        + parser.getPositionDescription());
             }
         }
 
         final String parentStyleInAttr = keyStyleAttr.getString(
-                R.styleable.Keyboard_KeyStyle_parentStyle);
+                R.styleable.securesimplekeyboard_Keyboard_KeyStyle_securesimplekeyboard_parentStyle);
         if (parentStyleInAttr != null && !mStyles.containsKey(parentStyleInAttr)) {
             throw new XmlParseUtils.ParseException(
                     "Unknown parentStyle " + parentStyleInAttr, parser);
@@ -206,7 +201,7 @@ public final class KeyStylesSet {
 
     public KeyStyle getKeyStyle(final TypedArray keyAttr, final XmlPullParser parser)
             throws XmlParseUtils.ParseException {
-        final String styleName = keyAttr.getString(R.styleable.Keyboard_Key_keyStyle);
+        final String styleName = keyAttr.getString(R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyStyle);
         if (styleName == null) {
             return mEmptyKeyStyle;
         }

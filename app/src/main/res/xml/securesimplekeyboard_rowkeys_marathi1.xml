@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2014, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+
+<merge xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <switch>
+        <case latin:securesimplekeyboard_showNumberRow="true">
+            <!-- Because the font rendering system prior to API version 16 can't automatically
+                 render dotted circle for incomplete combining letter of some scripts, different
+                 set of Key definitions are needed based on the API version. -->
+            <include latin:securesimplekeyboard_keyboardLayout="@xml/securesimplekeyboard_keystyle_devanagari_vowel_sign_au" />
+            <!-- U+0967: "१" DEVANAGARI DIGIT ONE -->
+            <Key
+                latin:securesimplekeyboard_keyStyle="baseKeyDevanagariVowelSignAu"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x0967;" />
+            <!-- Because the font rendering system prior to API version 16 can't automatically
+                 render dotted circle for incomplete combining letter of some scripts, different
+                 set of Key definitions are needed based on the API version. -->
+            <include latin:securesimplekeyboard_keyboardLayout="@xml/securesimplekeyboard_keystyle_devanagari_vowel_sign_ai" />
+            <!-- U+0968: "२" DEVANAGARI DIGIT TWO -->
+            <Key
+                latin:securesimplekeyboard_keyStyle="baseKeyDevanagariVowelSignAi"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x0968;" />
+            <!-- Because the font rendering system prior to API version 16 can't automatically
+                 render dotted circle for incomplete combining letter of some scripts, different
+                 set of Key definitions are needed based on the API version. -->
+            <include latin:securesimplekeyboard_keyboardLayout="@xml/securesimplekeyboard_keystyle_devanagari_vowel_sign_aa" />
+            <!-- U+0969: "३" DEVANAGARI DIGIT THREE -->
+            <Key
+                latin:securesimplekeyboard_keyStyle="baseKeyDevanagariVowelSignAa"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x0969;" />
+            <!-- Because the font rendering system prior to API version 16 can't automatically
+                 render dotted circle for incomplete combining letter of some scripts, different
+                 set of Key definitions are needed based on the API version. -->
+            <include latin:securesimplekeyboard_keyboardLayout="@xml/securesimplekeyboard_keystyle_devanagari_vowel_sign_ii" />
+            <!-- U+096A: "४" DEVANAGARI DIGIT FOUR -->
+            <Key
+                latin:securesimplekeyboard_keyStyle="baseKeyDevanagariVowelSignIi"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096A;" />
+            <!-- Because the font rendering system prior to API version 16 can't automatically
+                 render dotted circle for incomplete combining letter of some scripts, different
+                 set of Key definitions are needed based on the API version. -->
+            <include latin:securesimplekeyboard_keyboardLayout="@xml/securesimplekeyboard_keystyle_devanagari_vowel_sign_uu" />
+            <!-- U+096B: "५" DEVANAGARI DIGIT FIVE -->
+            <Key
+                latin:securesimplekeyboard_keyStyle="baseKeyDevanagariVowelSignUu"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096B;" />
+            <!-- U+092C: "ब" DEVANAGARI LETTER BA
+                 U+092D: "भ" DEVANAGARI LETTER BHA
+                 U+096C: "६" DEVANAGARI DIGIT SIX -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x092C;"
+                latin:securesimplekeyboard_moreKeys="&#x092D;,%"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096C;" />
+            <!-- U+0939: "ह" DEVANAGARI LETTER HA
+                 U+096D: "७" DEVANAGARI DIGIT SEVEN -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0939;"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096D;" />
+            <!-- U+0917: "ग" DEVANAGARI LETTER GA
+                 U+0918: "घ" DEVANAGARI LETTER GHA
+                 U+096E: "८" DEVANAGARI DIGIT EIGHT -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0917;"
+                latin:securesimplekeyboard_moreKeys="&#x0918;,%"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096E;" />
+            <!-- U+0926: "द" DEVANAGARI LETTER DA
+                 U+0927: "ध" DEVANAGARI LETTER DHA
+                 U+096F: "९" DEVANAGARI DIGIT NINE -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0926;"
+                latin:securesimplekeyboard_moreKeys="&#x0927;,%"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096F;" />
+            <!-- U+091C: "ज" DEVANAGARI LETTER JA
+                 U+091D: "झ" DEVANAGARI LETTER JHA
+                 U+091C/U+094D/U+091E: "ज्ञ" DEVANAGARI LETTER JA/DEVANAGARI SIGN VIRAMA/DEVANAGARI LETTER JHA -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x091C;"
+                latin:securesimplekeyboard_moreKeys="&#x091D;,&#x091C;&#x094D;&#x091E;,%"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x0966;" />
+        </case>
+        <default>
+            <!-- Because the font rendering system prior to API version 16 can't automatically
+                 render dotted circle for incomplete combining letter of some scripts, different
+                 set of Key definitions are needed based on the API version. -->
+            <include latin:securesimplekeyboard_keyboardLayout="@xml/securesimplekeyboard_keystyle_devanagari_vowel_sign_au" />
+            <!-- U+0967: "१" DEVANAGARI DIGIT ONE -->
+            <Key
+                latin:securesimplekeyboard_keyStyle="baseKeyDevanagariVowelSignAu"
+                latin:securesimplekeyboard_keyHintLabel="1"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x0967;,1" />
+            <!-- Because the font rendering system prior to API version 16 can't automatically
+                 render dotted circle for incomplete combining letter of some scripts, different
+                 set of Key definitions are needed based on the API version. -->
+            <include latin:securesimplekeyboard_keyboardLayout="@xml/securesimplekeyboard_keystyle_devanagari_vowel_sign_ai" />
+            <!-- U+0968: "२" DEVANAGARI DIGIT TWO -->
+            <Key
+                latin:securesimplekeyboard_keyStyle="baseKeyDevanagariVowelSignAi"
+                latin:securesimplekeyboard_keyHintLabel="2"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x0968;,2" />
+            <!-- Because the font rendering system prior to API version 16 can't automatically
+                 render dotted circle for incomplete combining letter of some scripts, different
+                 set of Key definitions are needed based on the API version. -->
+            <include latin:securesimplekeyboard_keyboardLayout="@xml/securesimplekeyboard_keystyle_devanagari_vowel_sign_aa" />
+            <!-- U+0969: "३" DEVANAGARI DIGIT THREE -->
+            <Key
+                latin:securesimplekeyboard_keyStyle="baseKeyDevanagariVowelSignAa"
+                latin:securesimplekeyboard_keyHintLabel="3"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x0969;,3" />
+            <!-- Because the font rendering system prior to API version 16 can't automatically
+                 render dotted circle for incomplete combining letter of some scripts, different
+                 set of Key definitions are needed based on the API version. -->
+            <include latin:securesimplekeyboard_keyboardLayout="@xml/securesimplekeyboard_keystyle_devanagari_vowel_sign_ii" />
+            <!-- U+096A: "४" DEVANAGARI DIGIT FOUR -->
+            <Key
+                latin:securesimplekeyboard_keyStyle="baseKeyDevanagariVowelSignIi"
+                latin:securesimplekeyboard_keyHintLabel="4"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096A;,4" />
+            <!-- Because the font rendering system prior to API version 16 can't automatically
+                 render dotted circle for incomplete combining letter of some scripts, different
+                 set of Key definitions are needed based on the API version. -->
+            <include latin:securesimplekeyboard_keyboardLayout="@xml/securesimplekeyboard_keystyle_devanagari_vowel_sign_uu" />
+            <!-- U+096B: "५" DEVANAGARI DIGIT FIVE -->
+            <Key
+                latin:securesimplekeyboard_keyStyle="baseKeyDevanagariVowelSignUu"
+                latin:securesimplekeyboard_keyHintLabel="5"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096B;,5" />
+            <!-- U+092C: "ब" DEVANAGARI LETTER BA
+                 U+092D: "भ" DEVANAGARI LETTER BHA
+                 U+096C: "६" DEVANAGARI DIGIT SIX -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x092C;"
+                latin:securesimplekeyboard_moreKeys="&#x092D;,%"
+                latin:securesimplekeyboard_keyHintLabel="6"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096C;,6" />
+            <!-- U+0939: "ह" DEVANAGARI LETTER HA
+                 U+096D: "७" DEVANAGARI DIGIT SEVEN -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0939;"
+                latin:securesimplekeyboard_keyHintLabel="7"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096D;,7" />
+            <!-- U+0917: "ग" DEVANAGARI LETTER GA
+                 U+0918: "घ" DEVANAGARI LETTER GHA
+                 U+096E: "८" DEVANAGARI DIGIT EIGHT -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0917;"
+                latin:securesimplekeyboard_moreKeys="&#x0918;,%"
+                latin:securesimplekeyboard_keyHintLabel="8"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096E;,8" />
+            <!-- U+0926: "द" DEVANAGARI LETTER DA
+                 U+0927: "ध" DEVANAGARI LETTER DHA
+                 U+096F: "९" DEVANAGARI DIGIT NINE -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0926;"
+                latin:securesimplekeyboard_moreKeys="&#x0927;,%"
+                latin:securesimplekeyboard_keyHintLabel="9"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x096F;,9" />
+            <!-- U+091C: "ज" DEVANAGARI LETTER JA
+                 U+091D: "झ" DEVANAGARI LETTER JHA
+                 U+091C/U+094D/U+091E: "ज्ञ" DEVANAGARI LETTER JA/DEVANAGARI SIGN VIRAMA/DEVANAGARI LETTER JHA -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x091C;"
+                latin:securesimplekeyboard_moreKeys="&#x091D;,&#x091C;&#x094D;&#x091E;,%"
+                latin:securesimplekeyboard_keyHintLabel="0"
+                latin:securesimplekeyboard_additionalMoreKeys="&#x0966;,0" />
+        </default>
+    </switch>
+    <!-- U+0921: "ड" DEVANAGARI LETTER DDA
+         U+0922: "ढ" DEVANAGARI LETTER DDHA -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x0921;"
+        latin:securesimplekeyboard_moreKeys="&#x0922;" />
+</merge>

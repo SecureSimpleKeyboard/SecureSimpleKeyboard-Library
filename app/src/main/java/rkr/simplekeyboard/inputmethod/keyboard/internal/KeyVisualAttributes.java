@@ -52,26 +52,26 @@ public final class KeyVisualAttributes {
     public final float mHintLabelOffCenterRatio;
 
     private static final int[] VISUAL_ATTRIBUTE_IDS = {
-        R.styleable.Keyboard_Key_keyTypeface,
-        R.styleable.Keyboard_Key_keyLetterSize,
-        R.styleable.Keyboard_Key_keyLabelSize,
-        R.styleable.Keyboard_Key_keyLargeLetterRatio,
-        R.styleable.Keyboard_Key_keyHintLetterRatio,
-        R.styleable.Keyboard_Key_keyShiftedLetterHintRatio,
-        R.styleable.Keyboard_Key_keyHintLabelRatio,
-        R.styleable.Keyboard_Key_keyPreviewTextRatio,
-        R.styleable.Keyboard_Key_keyTextColor,
-        R.styleable.Keyboard_Key_keyTextInactivatedColor,
-        R.styleable.Keyboard_Key_keyTextShadowColor,
-        R.styleable.Keyboard_Key_functionalTextColor,
-        R.styleable.Keyboard_Key_keyHintLetterColor,
-        R.styleable.Keyboard_Key_keyHintLabelColor,
-        R.styleable.Keyboard_Key_keyShiftedLetterHintInactivatedColor,
-        R.styleable.Keyboard_Key_keyShiftedLetterHintActivatedColor,
-        R.styleable.Keyboard_Key_keyPreviewTextColor,
-        R.styleable.Keyboard_Key_keyHintLabelVerticalAdjustment,
-        R.styleable.Keyboard_Key_keyLabelOffCenterRatio,
-        R.styleable.Keyboard_Key_keyHintLabelOffCenterRatio
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyTypeface,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLetterSize,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLabelSize,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLargeLetterRatio,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLetterRatio,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyShiftedLetterHintRatio,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLabelRatio,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyPreviewTextRatio,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyTextColor,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyTextInactivatedColor,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyTextShadowColor,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_functionalTextColor,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLetterColor,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLabelColor,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyShiftedLetterHintInactivatedColor,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyShiftedLetterHintActivatedColor,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyPreviewTextColor,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLabelVerticalAdjustment,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLabelOffCenterRatio,
+        R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLabelOffCenterRatio
     };
     private static final SparseIntArray sVisualAttributeIds = new SparseIntArray();
     private static final int ATTR_DEFINED = 1;
@@ -95,50 +95,50 @@ public final class KeyVisualAttributes {
     }
 
     private KeyVisualAttributes(final TypedArray keyAttr) {
-        if (keyAttr.hasValue(R.styleable.Keyboard_Key_keyTypeface)) {
+        if (keyAttr.hasValue(R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyTypeface)) {
             mTypeface = Typeface.defaultFromStyle(
-                    keyAttr.getInt(R.styleable.Keyboard_Key_keyTypeface, Typeface.NORMAL));
+                    keyAttr.getInt(R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyTypeface, Typeface.NORMAL));
         } else {
             mTypeface = null;
         }
 
         mLetterRatio = ResourceUtils.getFraction(keyAttr,
-                R.styleable.Keyboard_Key_keyLetterSize);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLetterSize);
         mLetterSize = ResourceUtils.getDimensionPixelSize(keyAttr,
-                R.styleable.Keyboard_Key_keyLetterSize);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLetterSize);
         mLabelRatio = ResourceUtils.getFraction(keyAttr,
-                R.styleable.Keyboard_Key_keyLabelSize);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLabelSize);
         mLabelSize = ResourceUtils.getDimensionPixelSize(keyAttr,
-                R.styleable.Keyboard_Key_keyLabelSize);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLabelSize);
         mLargeLetterRatio = ResourceUtils.getFraction(keyAttr,
-                R.styleable.Keyboard_Key_keyLargeLetterRatio);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLargeLetterRatio);
         mHintLetterRatio = ResourceUtils.getFraction(keyAttr,
-                R.styleable.Keyboard_Key_keyHintLetterRatio);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLetterRatio);
         mShiftedLetterHintRatio = ResourceUtils.getFraction(keyAttr,
-                R.styleable.Keyboard_Key_keyShiftedLetterHintRatio);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyShiftedLetterHintRatio);
         mHintLabelRatio = ResourceUtils.getFraction(keyAttr,
-                R.styleable.Keyboard_Key_keyHintLabelRatio);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLabelRatio);
         mPreviewTextRatio = ResourceUtils.getFraction(keyAttr,
-                R.styleable.Keyboard_Key_keyPreviewTextRatio);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyPreviewTextRatio);
 
-        mTextColor = keyAttr.getColor(R.styleable.Keyboard_Key_keyTextColor, 0);
+        mTextColor = keyAttr.getColor(R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyTextColor, 0);
         mTextInactivatedColor = keyAttr.getColor(
-                R.styleable.Keyboard_Key_keyTextInactivatedColor, 0);
-        mTextShadowColor = keyAttr.getColor(R.styleable.Keyboard_Key_keyTextShadowColor, 0);
-        mFunctionalTextColor = keyAttr.getColor(R.styleable.Keyboard_Key_functionalTextColor, 0);
-        mHintLetterColor = keyAttr.getColor(R.styleable.Keyboard_Key_keyHintLetterColor, 0);
-        mHintLabelColor = keyAttr.getColor(R.styleable.Keyboard_Key_keyHintLabelColor, 0);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyTextInactivatedColor, 0);
+        mTextShadowColor = keyAttr.getColor(R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyTextShadowColor, 0);
+        mFunctionalTextColor = keyAttr.getColor(R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_functionalTextColor, 0);
+        mHintLetterColor = keyAttr.getColor(R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLetterColor, 0);
+        mHintLabelColor = keyAttr.getColor(R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLabelColor, 0);
         mShiftedLetterHintInactivatedColor = keyAttr.getColor(
-                R.styleable.Keyboard_Key_keyShiftedLetterHintInactivatedColor, 0);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyShiftedLetterHintInactivatedColor, 0);
         mShiftedLetterHintActivatedColor = keyAttr.getColor(
-                R.styleable.Keyboard_Key_keyShiftedLetterHintActivatedColor, 0);
-        mPreviewTextColor = keyAttr.getColor(R.styleable.Keyboard_Key_keyPreviewTextColor, 0);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyShiftedLetterHintActivatedColor, 0);
+        mPreviewTextColor = keyAttr.getColor(R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyPreviewTextColor, 0);
 
         mHintLabelVerticalAdjustment = ResourceUtils.getFraction(keyAttr,
-                R.styleable.Keyboard_Key_keyHintLabelVerticalAdjustment, 0.0f);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLabelVerticalAdjustment, 0.0f);
         mLabelOffCenterRatio = ResourceUtils.getFraction(keyAttr,
-                R.styleable.Keyboard_Key_keyLabelOffCenterRatio, 0.0f);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLabelOffCenterRatio, 0.0f);
         mHintLabelOffCenterRatio = ResourceUtils.getFraction(keyAttr,
-                R.styleable.Keyboard_Key_keyHintLabelOffCenterRatio, 0.0f);
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLabelOffCenterRatio, 0.0f);
     }
 }

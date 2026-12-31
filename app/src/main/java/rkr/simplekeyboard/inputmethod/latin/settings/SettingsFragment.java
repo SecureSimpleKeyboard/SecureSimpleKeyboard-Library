@@ -25,7 +25,6 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceScreen;
-import android.util.Log;
 
 import rkr.simplekeyboard.inputmethod.R;
 import rkr.simplekeyboard.inputmethod.latin.utils.ApplicationUtils;
@@ -37,7 +36,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
     public void onCreate(final Bundle icicle) {
         super.onCreate(icicle);
         setHasOptionsMenu(true);
-        addPreferencesFromResource(R.xml.prefs);
+        addPreferencesFromResource(R.xml.securesimplekeyboard_prefs);
         final PreferenceScreen preferenceScreen = getPreferenceScreen();
         preferenceScreen.setTitle(
                 ApplicationUtils.getActivityTitleResId(getActivity(), SettingsActivity.class));
@@ -46,14 +45,14 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
         findPreference("privacy_policy").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             @Override
             public boolean onPreferenceClick(Preference preference) {
-                openUrl(res.getString(R.string.privacy_policy_url));
+                openUrl(res.getString(R.string.securesimplekeyboard_privacy_policy_url));
                 return true;
             }
         });
         findPreference("license").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             @Override
             public boolean onPreferenceClick(Preference preference) {
-                openUrl(res.getString(R.string.license_url));
+                openUrl(res.getString(R.string.securesimplekeyboard_license_url));
                 return true;
             }
         });
@@ -64,7 +63,6 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
             final Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
             startActivity(browserIntent);
         } catch (ActivityNotFoundException e) {
-            Log.e(TAG, "Browser not found");
         }
     }
 }

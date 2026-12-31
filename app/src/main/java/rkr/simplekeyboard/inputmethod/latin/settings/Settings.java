@@ -29,7 +29,6 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.util.Log;
 
 import java.util.Set;
 import java.util.concurrent.locks.ReentrantLock;
@@ -111,7 +110,7 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
             if (mSettingsValues == null) {
                 // TODO: Introduce a static function to register this class and ensure that
                 // loadSettings must be called before "onSharedPreferenceChanged" is called.
-                Log.w(TAG, "onSharedPreferenceChanged called before loadSettings.");
+                {}
                 return;
             }
             loadSettings(mSettingsValues.mInputAttributes);
@@ -138,11 +137,11 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
             for (final String key : restrictionKeys) {
                 switch (key) {
                     case PREF_ENABLED_SUBTYPES:
-                        Log.i(TAG, "Loading restriction: " + key + "=" + appRestrictions.getString(key));
+                        {}
                         prefsEditor.putString(key, appRestrictions.getString(key));
                         break;
                     case SCREEN_THEME:
-                        Log.i(TAG, "Loading restriction: " + key + "=" + appRestrictions.getString(key));
+                        {}
                         prefsEditor.putString(KeyboardTheme.KEYBOARD_THEME_KEY, appRestrictions.getString(key));
                         break;
                     case PREF_AUTO_CAP:
@@ -156,21 +155,21 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
                     case PREF_VIBRATE_ON:
                     case PREF_SOUND_ON:
                     case PREF_POPUP_ON:
-                        Log.i(TAG, "Loading restriction: " + key + "=" + appRestrictions.getBoolean(key));
+                        {}
                         prefsEditor.putBoolean(key, appRestrictions.getBoolean(key));
                         break;
                     case PREF_KEYPRESS_SOUND_VOLUME:
                     case PREF_KEYBOARD_HEIGHT:
-                        Log.i(TAG, "Loading restriction: " + key + "=" + appRestrictions.getInt(key));
+                        {}
                         prefsEditor.putFloat(key, appRestrictions.getInt(key) / 100f);
                         break;
                     case PREF_KEY_LONGPRESS_TIMEOUT:
                     case PREF_BOTTOM_OFFSET_PORTRAIT:
-                        Log.i(TAG, "Loading restriction: " + key + "=" + appRestrictions.getInt(key));
+                        {}
                         prefsEditor.putInt(key, appRestrictions.getInt(key));
                         break;
                     case PREF_KEYBOARD_COLOR:
-                        Log.i(TAG, "Loading restriction: " + key + "=" + appRestrictions.getString(key));
+                        {}
                         String color = appRestrictions.getString(key);
                         if (color.startsWith("#")) {
                             try {
@@ -182,7 +181,7 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
                         prefsEditor.remove(key);
                         break;
                     default:
-                        Log.e(TAG, "Unhandled restriction: " + key);
+                        {}
                 }
             }
 
@@ -206,20 +205,20 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
     public static boolean readKeypressSoundEnabled(final SharedPreferences prefs,
             final Resources res) {
         return prefs.getBoolean(PREF_SOUND_ON,
-                res.getBoolean(R.bool.config_default_sound_enabled));
+                res.getBoolean(R.bool.securesimplekeyboard_config_default_sound_enabled));
     }
 
     public static boolean readVibrationEnabled(final SharedPreferences prefs,
             final Resources res) {
         final boolean hasVibrator = AudioAndHapticFeedbackManager.getInstance().hasVibrator();
         return hasVibrator && prefs.getBoolean(PREF_VIBRATE_ON,
-                res.getBoolean(R.bool.config_default_vibration_enabled));
+                res.getBoolean(R.bool.securesimplekeyboard_config_default_vibration_enabled));
     }
 
     public static boolean readKeyPreviewPopupEnabled(final SharedPreferences prefs,
             final Resources res) {
         final boolean defaultKeyPreviewPopup = res.getBoolean(
-                R.bool.config_default_key_preview_popup);
+                R.bool.securesimplekeyboard_config_default_key_preview_popup);
         return prefs.getBoolean(PREF_POPUP_ON, defaultKeyPreviewPopup);
     }
 
@@ -281,7 +280,7 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
     }
 
     public static int readDefaultKeyLongpressTimeout(final Resources res) {
-        return res.getInteger(R.integer.config_default_longpress_key_timeout);
+        return res.getInteger(R.integer.securesimplekeyboard_config_default_longpress_key_timeout);
     }
 
     public static float readKeyboardHeight(final SharedPreferences prefs,
@@ -296,8 +295,8 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
     public static final int DEFAULT_BOTTOM_OFFSET = 0;
 
     public static int readKeyboardDefaultColor(final Context context) {
-        final int[] keyboardThemeColors = context.getResources().getIntArray(R.array.keyboard_theme_colors);
-        final int[] keyboardThemeIds = context.getResources().getIntArray(R.array.keyboard_theme_ids);
+        final int[] keyboardThemeColors = context.getResources().getIntArray(R.array.securesimplekeyboard_keyboard_theme_colors);
+        final int[] keyboardThemeIds = context.getResources().getIntArray(R.array.securesimplekeyboard_keyboard_theme_ids);
         final int themeId = getKeyboardTheme(context).mThemeId;
         for (int index = 0; index < keyboardThemeIds.length; index++) {
             if (themeId == keyboardThemeIds[index]) {
@@ -321,7 +320,7 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
     }
 
     public static boolean readUseFullscreenMode(final Resources res) {
-        return res.getBoolean(R.bool.config_use_fullscreen_mode);
+        return res.getBoolean(R.bool.securesimplekeyboard_config_use_fullscreen_mode);
     }
 
     public static boolean readHasHardwareKeyboard(final Configuration conf) {

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2013, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+
+<merge xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <switch>
+        <case latin:securesimplekeyboard_keyboardLayoutSetElement="alphabetManualShifted|alphabetShiftLocked">
+            <!-- U+178D: "ឍ" KHMER LETTER TTHO -->
+            <Key latin:securesimplekeyboard_keySpec="&#x178D;" />
+            <!-- U+1783: "ឃ" KHMER LETTER KHO -->
+            <Key latin:securesimplekeyboard_keySpec="&#x1783;" />
+            <!-- U+1787: "ជ" KHMER LETTER CO -->
+            <Key latin:securesimplekeyboard_keySpec="&#x1787;" />
+            <!-- U+17C1/U+17C7: "េះ" KHMER VOWEL SIGN E/KHMER SIGN REAHMUK -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x17C1;&#x17C7;"
+                latin:securesimplekeyboard_keyLabelFlags="followKeyLetterRatio" />
+            <!-- U+1796: "ព" KHMER LETTER PO
+                 U+179E: "ឞ" KHMER LETTER SSO -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x1796;"
+                latin:securesimplekeyboard_keyHintLabel="&#x179E;"
+                latin:securesimplekeyboard_moreKeys="&#x179E;" />
+            <!-- U+178E: "ណ" KHMER LETTER NNO -->
+            <Key latin:securesimplekeyboard_keySpec="&#x178E;" />
+            <!-- U+17C6: "ំ" KHMER SIGN NIKAHIT -->
+            <Key latin:securesimplekeyboard_keySpec="&#x17C6;" />
+            <!-- U+17BB/U+17C7: "ុះ" KHMER VOWEL SIGN U/KHMER SIGN REAHMUK -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x17BB;&#x17C7;"
+                latin:securesimplekeyboard_keyLabelFlags="followKeyLetterRatio" />
+            <!-- U+17D5: "៕" KHMER SIGN BARIYOOSAN -->
+            <Key latin:securesimplekeyboard_keySpec="&#x17D5;" />
+            <Key
+                latin:securesimplekeyboard_keySpec="\?"
+                latin:securesimplekeyboard_keyLabelFlags="fontDefault" />
+        </case>
+        <default>
+            <!-- U+178B: "ឋ" KHMER LETTER TTHA -->
+            <Key latin:securesimplekeyboard_keySpec="&#x178B;" />
+            <!-- U+1781: "ខ" KHMER LETTER KHA -->
+            <Key latin:securesimplekeyboard_keySpec="&#x1781;" />
+            <!-- U+1785: "ច" KHMER LETTER CA -->
+            <Key latin:securesimplekeyboard_keySpec="&#x1785;" />
+            <!-- U+179C: "វ" KHMER LETTER VO -->
+            <Key latin:securesimplekeyboard_keySpec="&#x179C;" />
+            <!-- U+1794: "ប" KHMER LETTER BA -->
+            <Key latin:securesimplekeyboard_keySpec="&#x1794;" />
+            <!-- U+1793: "ន" KHMER LETTER NO -->
+            <Key latin:securesimplekeyboard_keySpec="&#x1793;" />
+            <!-- U+1798: "ម" KHMER LETTER MO -->
+            <Key latin:securesimplekeyboard_keySpec="&#x1798;" />
+            <!-- U+17BB/U+17C6: "ុំ" KHMER VOWEL SIGN U/KHMER SIGN NIKAHIT -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x17BB;&#x17C6;"
+                latin:securesimplekeyboard_keyLabelFlags="followKeyLetterRatio" />
+            <!-- U+17D4: "។" KHMER SIGN KHAN -->
+            <Key latin:securesimplekeyboard_keySpec="&#x17D4;" />
+            <!-- U+17CA: "៊" KHMER SIGN TRIISAP -->
+            <Key latin:securesimplekeyboard_keySpec="&#x17CA;" />
+        </default>
+    </switch>
+</merge>

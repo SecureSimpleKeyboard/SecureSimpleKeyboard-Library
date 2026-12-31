@@ -26,7 +26,6 @@ import android.preference.Preference;
 import android.preference.PreferenceFragment;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
-import android.util.Log;
 
 import java.util.Set;
 
@@ -98,7 +97,7 @@ public abstract class SubScreenFragment extends PreferenceFragment
                     final String tag = fragment.getClass().getSimpleName();
                     // TODO: Introduce a static function to register this class and ensure that
                     // onCreate must be called before "onSharedPreferenceChanged" is called.
-                    Log.w(tag, "onSharedPreferenceChanged called before activity starts.");
+                    {}
                     return;
                 }
                 new BackupManager(context).dataChanged();

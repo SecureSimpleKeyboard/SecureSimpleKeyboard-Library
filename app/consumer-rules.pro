@@ -1,0 +1,2 @@
+-keep class rkr.simplekeyboard.inputmethod.** { *; }
+-keep class io.github.securesimplekeyboard.** { *; }

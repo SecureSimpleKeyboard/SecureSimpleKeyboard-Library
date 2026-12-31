@@ -19,43 +19,43 @@
 -->
 
 <resources>
-    <integer name="config_key_repeat_start_timeout">400</integer>
-    <integer name="config_key_repeat_interval">50</integer>
+    <integer name="securesimplekeyboard_config_key_repeat_start_timeout">400</integer>
+    <integer name="securesimplekeyboard_config_key_repeat_interval">50</integer>
 
-    <integer name="config_ignore_alt_code_key_timeout">350</integer>
+    <integer name="securesimplekeyboard_config_ignore_alt_code_key_timeout">350</integer>
 
     <!-- TODO: consolidate key preview linger timeout with the above animation parameters. -->
-    <integer name="config_key_preview_linger_timeout">53</integer>
+    <integer name="securesimplekeyboard_config_key_preview_linger_timeout">53</integer>
 
-    <bool name="config_default_vibration_enabled">true</bool>
+    <bool name="securesimplekeyboard_config_default_vibration_enabled">true</bool>
 
-    <integer name="config_default_longpress_key_timeout">300</integer>
-    <integer name="config_max_longpress_timeout">700</integer>
-    <integer name="config_min_longpress_timeout">100</integer>
-    <integer name="config_longpress_timeout_step">10</integer>
-    <integer name="config_max_more_keys_column">5</integer>
+    <integer name="securesimplekeyboard_config_default_longpress_key_timeout">300</integer>
+    <integer name="securesimplekeyboard_config_max_longpress_timeout">700</integer>
+    <integer name="securesimplekeyboard_config_min_longpress_timeout">100</integer>
+    <integer name="securesimplekeyboard_config_longpress_timeout_step">10</integer>
+    <integer name="securesimplekeyboard_config_max_more_keys_column">5</integer>
 
     <!-- Long pressing shift will invoke caps-lock if > 0, never invoke caps-lock if == 0 -->
-    <integer name="config_longpress_shift_lock_timeout">1200</integer>
+    <integer name="securesimplekeyboard_config_longpress_shift_lock_timeout">1200</integer>
 
-    <integer name="config_language_on_spacebar_final_alpha">128</integer>
-    <dimen name="config_language_on_spacebar_horizontal_margin">1dp</dimen>
+    <integer name="securesimplekeyboard_config_language_on_spacebar_final_alpha">128</integer>
+    <dimen name="securesimplekeyboard_config_language_on_spacebar_horizontal_margin">1dp</dimen>
 
-    <integer name="config_keyboard_grid_width">32</integer>
-    <integer name="config_keyboard_grid_height">16</integer>
-    <dimen name="config_touch_noise_threshold_distance">12.6dp</dimen>
-    <integer name="config_touch_noise_threshold_time">40</integer>
+    <integer name="securesimplekeyboard_config_keyboard_grid_width">32</integer>
+    <integer name="securesimplekeyboard_config_keyboard_grid_height">16</integer>
+    <dimen name="securesimplekeyboard_config_touch_noise_threshold_distance">12.6dp</dimen>
+    <integer name="securesimplekeyboard_config_touch_noise_threshold_time">40</integer>
 
     <!-- Common keyboard configuration. -->
-    <dimen name="config_keyboard_vertical_correction">0.0dp</dimen>
+    <dimen name="securesimplekeyboard_config_keyboard_vertical_correction">0.0dp</dimen>
 
     <!-- Keyboard height -->
-    <integer name="config_max_keyboar_height">150</integer>
-    <integer name="config_min_keyboar_height">50</integer>
-    <integer name="config_keyboar_height_step">5</integer>
+    <integer name="securesimplekeyboard_config_max_keyboar_height">150</integer>
+    <integer name="securesimplekeyboard_config_min_keyboar_height">50</integer>
+    <integer name="securesimplekeyboard_config_keyboar_height_step">5</integer>
 
     <!-- Bottom offset -->
-    <integer name="config_max_bottom_offset_portrait">100</integer>
-    <integer name="config_min_bottom_offset_portrait">0</integer>
-    <integer name="config_bottom_offset_step">1</integer>
+    <integer name="securesimplekeyboard_config_max_bottom_offset_portrait">100</integer>
+    <integer name="securesimplekeyboard_config_min_bottom_offset_portrait">0</integer>
+    <integer name="securesimplekeyboard_config_bottom_offset_step">1</integer>
 </resources>

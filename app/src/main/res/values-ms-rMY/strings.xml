@@ -19,26 +19,26 @@
  -->
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="vibrate_on_keypress">"Getar pada tekanan kekunci"</string>
-    <string name="sound_on_keypress">"Bunyi pada tekanan kekunci"</string>
-    <string name="popup_on_keypress">"Pop timbul pada tekanan kunci"</string>
-    <string name="settings_screen_preferences">"Pilihan"</string>
-    <string name="settings_screen_theme">"Tema"</string>
-    <string name="abbreviation_unit_milliseconds">"<xliff:g id="MILLISECONDS">%s</xliff:g>ms"</string>
-    <string name="settings_system_default">"Tetapan asal sistem"</string>
-    <string name="auto_cap">"Autopenghurufbesaran"</string>
-    <string name="auto_cap_summary">"Besarkan perkataan pertama setiap ayat"</string>
-    <string name="select_language">"Bahasa"</string>
-    <string name="locale_name_en_GB">"Bahasa Inggeris (UK)"</string>
-    <string name="locale_name_en_US">"Bahasa Inggeris (Australia)"</string>
-    <string name="locale_name_es_US">"Bahasa Sepanyol (AS)"</string>
-    <string name="locale_name_hi_ZZ">"Hinglish"</string>
-    <string name="locale_name_sr_ZZ">"Bahasa Serbia (Latin)"</string>
-    <string name="subtype_traditional">"Tradisional"</string>
-    <string name="subtype_compact">"Sarat"</string>
-    <string name="add">"Tambah"</string>
-    <string name="remove">"Alih Keluar"</string>
-    <string name="prefs_keypress_sound_volume_settings">"Kelantangan bunyi tekan kekunci"</string>
-    <string name="prefs_key_longpress_timeout_settings">"Lengah tekan lama kekunci"</string>
-    <string name="button_default">"Lalai"</string>
+    <string name="securesimplekeyboard_vibrate_on_keypress">"Getar pada tekanan kekunci"</string>
+    <string name="securesimplekeyboard_sound_on_keypress">"Bunyi pada tekanan kekunci"</string>
+    <string name="securesimplekeyboard_popup_on_keypress">"Pop timbul pada tekanan kunci"</string>
+    <string name="securesimplekeyboard_settings_screen_preferences">"Pilihan"</string>
+    <string name="securesimplekeyboard_settings_screen_theme">"Tema"</string>
+    <string name="securesimplekeyboard_abbreviation_unit_milliseconds">"<xliff:g id="MILLISECONDS">%s</xliff:g>ms"</string>
+    <string name="securesimplekeyboard_settings_system_default">"Tetapan asal sistem"</string>
+    <string name="securesimplekeyboard_auto_cap">"Autopenghurufbesaran"</string>
+    <string name="securesimplekeyboard_auto_cap_summary">"Besarkan perkataan pertama setiap ayat"</string>
+    <string name="securesimplekeyboard_select_language">"Bahasa"</string>
+    <string name="securesimplekeyboard_locale_name_en_GB">"Bahasa Inggeris (UK)"</string>
+    <string name="securesimplekeyboard_locale_name_en_US">"Bahasa Inggeris (Australia)"</string>
+    <string name="securesimplekeyboard_locale_name_es_US">"Bahasa Sepanyol (AS)"</string>
+    <string name="securesimplekeyboard_locale_name_hi_ZZ">"Hinglish"</string>
+    <string name="securesimplekeyboard_locale_name_sr_ZZ">"Bahasa Serbia (Latin)"</string>
+    <string name="securesimplekeyboard_subtype_traditional">"Tradisional"</string>
+    <string name="securesimplekeyboard_subtype_compact">"Sarat"</string>
+    <string name="securesimplekeyboard_add">"Tambah"</string>
+    <string name="securesimplekeyboard_remove">"Alih Keluar"</string>
+    <string name="securesimplekeyboard_prefs_keypress_sound_volume_settings">"Kelantangan bunyi tekan kekunci"</string>
+    <string name="securesimplekeyboard_prefs_key_longpress_timeout_settings">"Lengah tekan lama kekunci"</string>
+    <string name="securesimplekeyboard_button_default">"Lalai"</string>
 </resources>

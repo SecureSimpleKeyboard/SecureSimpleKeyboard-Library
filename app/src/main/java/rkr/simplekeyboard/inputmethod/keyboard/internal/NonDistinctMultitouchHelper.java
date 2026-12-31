@@ -17,7 +17,6 @@
 
 package rkr.simplekeyboard.inputmethod.keyboard.internal;
 
-import android.util.Log;
 import android.view.MotionEvent;
 
 import rkr.simplekeyboard.inputmethod.keyboard.Key;
@@ -98,8 +97,6 @@ public final class NonDistinctMultitouchHelper {
             return;
         }
 
-        Log.w(TAG, "Unknown touch panel behavior: pointer count is "
-                + pointerCount + " (previously " + oldPointerCount + ")");
     }
 
     private static void injectMotionEvent(final int action, final float x, final float y,

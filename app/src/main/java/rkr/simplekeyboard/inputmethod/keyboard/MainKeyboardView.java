@@ -29,7 +29,6 @@ import android.graphics.Paint;
 import android.graphics.Paint.Align;
 import android.graphics.Typeface;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -104,7 +103,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     private final int mLanguageOnSpacebarHorizontalMargin;
 
     public MainKeyboardView(final Context context, final AttributeSet attrs) {
-        this(context, attrs, R.attr.mainKeyboardViewStyle);
+        this(context, attrs, R.attr.securesimplekeyboard_mainKeyboardViewStyle);
     }
 
     public MainKeyboardView(final Context context, final AttributeSet attrs, final int defStyle) {
@@ -114,15 +113,15 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
                 new DrawingPreviewPlacerView(context, attrs);
 
         final TypedArray mainKeyboardViewAttr = context.obtainStyledAttributes(
-                attrs, R.styleable.MainKeyboardView, defStyle, R.style.MainKeyboardView);
+                attrs, R.styleable.securesimplekeyboard_MainKeyboardView, defStyle, R.style.securesimplekeyboard_MainKeyboardView);
         final int ignoreAltCodeKeyTimeout = mainKeyboardViewAttr.getInt(
-                R.styleable.MainKeyboardView_ignoreAltCodeKeyTimeout, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_ignoreAltCodeKeyTimeout, 0);
         mTimerHandler = new TimerHandler(this, ignoreAltCodeKeyTimeout);
 
         final float keyHysteresisDistance = mainKeyboardViewAttr.getDimension(
-                R.styleable.MainKeyboardView_keyHysteresisDistance, 0.0f);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keyHysteresisDistance, 0.0f);
         final float keyHysteresisDistanceForSlidingModifier = mainKeyboardViewAttr.getDimension(
-                R.styleable.MainKeyboardView_keyHysteresisDistanceForSlidingModifier, 0.0f);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keyHysteresisDistanceForSlidingModifier, 0.0f);
         mKeyDetector = new KeyDetector(
                 keyHysteresisDistance, keyHysteresisDistanceForSlidingModifier);
 
@@ -134,28 +133,28 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
                 : new NonDistinctMultitouchHelper();
 
         final int backgroundDimAlpha = mainKeyboardViewAttr.getInt(
-                R.styleable.MainKeyboardView_backgroundDimAlpha, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_backgroundDimAlpha, 0);
         mBackgroundDimAlphaPaint.setColor(Color.BLACK);
         mBackgroundDimAlphaPaint.setAlpha(backgroundDimAlpha);
         mLanguageOnSpacebarTextRatio = mainKeyboardViewAttr.getFraction(
-                R.styleable.MainKeyboardView_languageOnSpacebarTextRatio, 1, 1, 1.0f);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_languageOnSpacebarTextRatio, 1, 1, 1.0f);
         mLanguageOnSpacebarTextColor = mainKeyboardViewAttr.getColor(
-                R.styleable.MainKeyboardView_languageOnSpacebarTextColor, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_languageOnSpacebarTextColor, 0);
         mLanguageOnSpacebarFinalAlpha = mainKeyboardViewAttr.getInt(
-                R.styleable.MainKeyboardView_languageOnSpacebarFinalAlpha,
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_languageOnSpacebarFinalAlpha,
                 Constants.Color.ALPHA_OPAQUE);
         final int altCodeKeyWhileTypingFadeoutAnimatorResId = mainKeyboardViewAttr.getResourceId(
-                R.styleable.MainKeyboardView_altCodeKeyWhileTypingFadeoutAnimator, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_altCodeKeyWhileTypingFadeoutAnimator, 0);
         final int altCodeKeyWhileTypingFadeinAnimatorResId = mainKeyboardViewAttr.getResourceId(
-                R.styleable.MainKeyboardView_altCodeKeyWhileTypingFadeinAnimator, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_altCodeKeyWhileTypingFadeinAnimator, 0);
 
         mKeyPreviewDrawParams = new KeyPreviewDrawParams(mainKeyboardViewAttr);
         mKeyPreviewChoreographer = new KeyPreviewChoreographer(mKeyPreviewDrawParams);
 
         final int moreKeysKeyboardLayoutId = mainKeyboardViewAttr.getResourceId(
-                R.styleable.MainKeyboardView_moreKeysKeyboardLayout, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_moreKeysKeyboardLayout, 0);
         mConfigShowMoreKeysKeyboardAtTouchedPoint = mainKeyboardViewAttr.getBoolean(
-                R.styleable.MainKeyboardView_showMoreKeysKeyboardAtTouchedPoint, false);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_showMoreKeysKeyboardAtTouchedPoint, false);
 
         mainKeyboardViewAttr.recycle();
 
@@ -171,7 +170,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         mKeyboardActionListener = KeyboardActionListener.EMPTY_LISTENER;
 
         mLanguageOnSpacebarHorizontalMargin = (int)getResources().getDimension(
-                R.dimen.config_language_on_spacebar_horizontal_margin);
+                R.dimen.securesimplekeyboard_config_language_on_spacebar_horizontal_margin);
     }
 
     private ObjectAnimator loadObjectAnimator(final int resId, final Object target) {
@@ -280,13 +279,11 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     private void installPreviewPlacerView() {
         final View rootView = getRootView();
         if (rootView == null) {
-            Log.w(TAG, "Cannot find root view");
             return;
         }
         final ViewGroup windowContentView = rootView.findViewById(android.R.id.content);
         // Note: It'd be very weird if we get null by android.R.id.content.
         if (windowContentView == null) {
-            Log.w(TAG, "Cannot find android.R.id.content view to add DrawingPreviewPlacerView");
             return;
         }
         windowContentView.addView(mDrawingPreviewPlacerView);
@@ -387,7 +384,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         }
 
         final MoreKeysKeyboardView moreKeysKeyboardView =
-                mMoreKeysKeyboardContainer.findViewById(R.id.more_keys_keyboard_view);
+                mMoreKeysKeyboardContainer.findViewById(R.id.securesimplekeyboard_more_keys_keyboard_view);
         moreKeysKeyboardView.setKeyboard(moreKeysKeyboard);
         mMoreKeysKeyboardContainer.measure(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 

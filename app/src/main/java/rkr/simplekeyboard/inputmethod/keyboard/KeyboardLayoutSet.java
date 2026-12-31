@@ -24,7 +24,6 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.content.res.XmlResourceParser;
 import android.text.InputType;
-import android.util.Log;
 import android.util.SparseArray;
 import android.util.Xml;
 import android.view.inputmethod.EditorInfo;
@@ -59,7 +58,7 @@ public final class KeyboardLayoutSet {
     private static final String TAG_KEYBOARD_SET = "KeyboardLayoutSet";
     private static final String TAG_ELEMENT = "Element";
 
-    private static final String KEYBOARD_LAYOUT_SET_RESOURCE_PREFIX = "keyboard_layout_set_";
+    private static final String KEYBOARD_LAYOUT_SET_RESOURCE_PREFIX = "securesimplekeyboard_keyboard_layout_set_";
 
     private final Context mContext;
     private final Params mParams;
@@ -167,7 +166,6 @@ public final class KeyboardLayoutSet {
         final Keyboard cachedKeyboard = (ref == null) ? null : ref.get();
         if (cachedKeyboard != null) {
             if (DEBUG_CACHE) {
-                Log.d(TAG, "keyboard cache size=" + sKeyboardCache.size() + ": HIT  id=" + id);
             }
             return cachedKeyboard;
         }
@@ -188,12 +186,9 @@ public final class KeyboardLayoutSet {
             }
             sForcibleKeyboardCache[0] = keyboard;
             if (DEBUG_CACHE) {
-                Log.d(TAG, "forcing caching of keyboard with id=" + id);
             }
         }
         if (DEBUG_CACHE) {
-            Log.d(TAG, "keyboard cache size=" + sKeyboardCache.size() + ": "
-                    + ((ref == null) ? "LOAD" : "GCed") + " id=" + id);
         }
         return keyboard;
     }
@@ -271,7 +266,7 @@ public final class KeyboardLayoutSet {
 
         private static int getXmlId(final Resources resources, final String keyboardLayoutSetName) {
             final String packageName = resources.getResourcePackageName(
-                    R.xml.keyboard_layout_set_qwerty);
+                    R.xml.securesimplekeyboard_keyboard_layout_set_qwerty);
             return resources.getIdentifier(keyboardLayoutSetName, "xml", packageName);
         }
 
@@ -319,23 +314,23 @@ public final class KeyboardLayoutSet {
         private void parseKeyboardLayoutSetElement(final XmlPullParser parser)
                 throws XmlPullParserException, IOException {
             final TypedArray a = mResources.obtainAttributes(Xml.asAttributeSet(parser),
-                    R.styleable.KeyboardLayoutSet_Element);
+                    R.styleable.securesimplekeyboard_KeyboardLayoutSet_Element);
             try {
                 XmlParseUtils.checkAttributeExists(a,
-                        R.styleable.KeyboardLayoutSet_Element_elementName, "elementName",
+                        R.styleable.securesimplekeyboard_KeyboardLayoutSet_Element_securesimplekeyboard_elementName, "elementName",
                         TAG_ELEMENT, parser);
                 XmlParseUtils.checkAttributeExists(a,
-                        R.styleable.KeyboardLayoutSet_Element_elementKeyboard, "elementKeyboard",
+                        R.styleable.securesimplekeyboard_KeyboardLayoutSet_Element_securesimplekeyboard_elementKeyboard, "elementKeyboard",
                         TAG_ELEMENT, parser);
                 XmlParseUtils.checkEndTag(TAG_ELEMENT, parser);
 
                 final ElementParams elementParams = new ElementParams();
                 final int elementName = a.getInt(
-                        R.styleable.KeyboardLayoutSet_Element_elementName, 0);
+                        R.styleable.securesimplekeyboard_KeyboardLayoutSet_Element_securesimplekeyboard_elementName, 0);
                 elementParams.mKeyboardXmlId = a.getResourceId(
-                        R.styleable.KeyboardLayoutSet_Element_elementKeyboard, 0);
+                        R.styleable.securesimplekeyboard_KeyboardLayoutSet_Element_securesimplekeyboard_elementKeyboard, 0);
                 elementParams.mAllowRedundantMoreKeys = a.getBoolean(
-                        R.styleable.KeyboardLayoutSet_Element_allowRedundantMoreKeys, true);
+                        R.styleable.securesimplekeyboard_KeyboardLayoutSet_Element_securesimplekeyboard_allowRedundantMoreKeys, true);
                 mParams.mKeyboardLayoutSetElementIdToParamsMap.put(elementName, elementParams);
             } finally {
                 a.recycle();

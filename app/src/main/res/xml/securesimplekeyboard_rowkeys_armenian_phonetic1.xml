@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2013, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+
+<merge xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <!-- U+0567: "է" ARMENIAN SMALL LETTER EH -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x0567;"
+        latin:securesimplekeyboard_keyHintLabel="1"
+        latin:securesimplekeyboard_additionalMoreKeys="1" />
+    <!-- U+0569: "թ" ARMENIAN SMALL LETTER TO -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x0569;"
+        latin:securesimplekeyboard_keyHintLabel="2"
+        latin:securesimplekeyboard_additionalMoreKeys="2" />
+    <!-- U+0583: "փ" ARMENIAN SMALL LETTER PIWR -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x0583;"
+        latin:securesimplekeyboard_keyHintLabel="3"
+        latin:securesimplekeyboard_additionalMoreKeys="3" />
+    <!-- U+0571: "ձ" ARMENIAN SMALL LETTER JA -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x0571;"
+        latin:securesimplekeyboard_keyHintLabel="4"
+        latin:securesimplekeyboard_additionalMoreKeys="4" />
+    <!-- U+057B: "ջ" ARMENIAN SMALL LETTER JHEH -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x057B;"
+        latin:securesimplekeyboard_keyHintLabel="5"
+        latin:securesimplekeyboard_additionalMoreKeys="5" />
+    <!-- U+0580: "ր" ARMENIAN SMALL LETTER REH -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x0580;"
+        latin:securesimplekeyboard_keyHintLabel="6"
+        latin:securesimplekeyboard_additionalMoreKeys="6" />
+    <!-- U+0579: "չ" ARMENIAN SMALL LETTER CHA -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x0579;"
+        latin:securesimplekeyboard_keyHintLabel="7"
+        latin:securesimplekeyboard_additionalMoreKeys="7" />
+    <!-- U+0573: "ճ" ARMENIAN SMALL LETTER CHEH -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x0573;"
+        latin:securesimplekeyboard_keyHintLabel="8"
+        latin:securesimplekeyboard_additionalMoreKeys="8" />
+    <!-- U+056A: "ժ" ARMENIAN SMALL LETTER ZHE -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x056A;"
+        latin:securesimplekeyboard_keyHintLabel="9"
+        latin:securesimplekeyboard_additionalMoreKeys="9" />
+    <!-- U+056E: "ծ" ARMENIAN SMALL LETTER CA -->
+    <Key
+        latin:securesimplekeyboard_keySpec="&#x056E;"
+        latin:securesimplekeyboard_keyHintLabel="0"
+        latin:securesimplekeyboard_additionalMoreKeys="0" />
+</merge>

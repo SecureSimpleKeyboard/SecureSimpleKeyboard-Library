@@ -116,36 +116,36 @@ public class KeyboardView extends View {
     private final Paint.FontMetrics mFontMetrics = new Paint.FontMetrics();
 
     public KeyboardView(final Context context, final AttributeSet attrs) {
-        this(context, attrs, R.attr.keyboardViewStyle);
+        this(context, attrs, R.attr.securesimplekeyboard_keyboardViewStyle);
     }
 
     public KeyboardView(final Context context, final AttributeSet attrs, final int defStyle) {
         super(context, attrs, defStyle);
 
         final TypedArray keyboardViewAttr = context.obtainStyledAttributes(attrs,
-                R.styleable.KeyboardView, defStyle, R.style.KeyboardView);
-        mKeyBackground = keyboardViewAttr.getDrawable(R.styleable.KeyboardView_keyBackground);
+                R.styleable.securesimplekeyboard_KeyboardView, defStyle, R.style.securesimplekeyboard_KeyboardView);
+        mKeyBackground = keyboardViewAttr.getDrawable(R.styleable.securesimplekeyboard_KeyboardView_securesimplekeyboard_keyBackground);
         mKeyBackground.getPadding(mKeyBackgroundPadding);
         final Drawable functionalKeyBackground = keyboardViewAttr.getDrawable(
-                R.styleable.KeyboardView_functionalKeyBackground);
+                R.styleable.securesimplekeyboard_KeyboardView_securesimplekeyboard_functionalKeyBackground);
         mFunctionalKeyBackground = (functionalKeyBackground != null) ? functionalKeyBackground
                 : mKeyBackground;
         final Drawable spacebarBackground = keyboardViewAttr.getDrawable(
-                R.styleable.KeyboardView_spacebarBackground);
+                R.styleable.securesimplekeyboard_KeyboardView_securesimplekeyboard_spacebarBackground);
         mSpacebarBackground = (spacebarBackground != null) ? spacebarBackground : mKeyBackground;
         mKeyHintLetterPadding = keyboardViewAttr.getDimension(
-                R.styleable.KeyboardView_keyHintLetterPadding, 0.0f);
+                R.styleable.securesimplekeyboard_KeyboardView_securesimplekeyboard_keyHintLetterPadding, 0.0f);
         mKeyShiftedLetterHintPadding = keyboardViewAttr.getDimension(
-                R.styleable.KeyboardView_keyShiftedLetterHintPadding, 0.0f);
+                R.styleable.securesimplekeyboard_KeyboardView_securesimplekeyboard_keyShiftedLetterHintPadding, 0.0f);
         mKeyTextShadowRadius = keyboardViewAttr.getFloat(
-                R.styleable.KeyboardView_keyTextShadowRadius, KET_TEXT_SHADOW_RADIUS_DISABLED);
+                R.styleable.securesimplekeyboard_KeyboardView_securesimplekeyboard_keyTextShadowRadius, KET_TEXT_SHADOW_RADIUS_DISABLED);
         mVerticalCorrection = keyboardViewAttr.getDimension(
-                R.styleable.KeyboardView_verticalCorrection, 0.0f);
+                R.styleable.securesimplekeyboard_KeyboardView_securesimplekeyboard_verticalCorrection, 0.0f);
         keyboardViewAttr.recycle();
 
         final TypedArray keyAttr = context.obtainStyledAttributes(attrs,
-                R.styleable.Keyboard_Key, defStyle, R.style.KeyboardView);
-        mDefaultKeyLabelFlags = keyAttr.getInt(R.styleable.Keyboard_Key_keyLabelFlags, 0);
+                R.styleable.securesimplekeyboard_Keyboard_Key, defStyle, R.style.securesimplekeyboard_KeyboardView);
+        mDefaultKeyLabelFlags = keyAttr.getInt(R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLabelFlags, 0);
         mKeyVisualAttributes = KeyVisualAttributes.newInstance(keyAttr);
         keyAttr.recycle();
 

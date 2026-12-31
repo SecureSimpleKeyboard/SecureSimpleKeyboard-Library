@@ -34,7 +34,14 @@ import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceActivity;
 import android.os.Looper;
-import android.util.Log;
+import android.graphics.Color;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.widget.CheckBox;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import android.view.Gravity;
 import android.view.MenuItem;
 import android.view.View;
@@ -47,7 +54,6 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.NumberPicker;
 
 import java.io.File;
-import java.util.Locale;
 
 import rkr.simplekeyboard.inputmethod.R;
 import rkr.simplekeyboard.inputmethod.latin.LatinIME;
@@ -55,6 +61,7 @@ import rkr.simplekeyboard.inputmethod.latin.MyDeviceAdminReceiver;
 import rkr.simplekeyboard.inputmethod.latin.utils.FragmentUtils;
 
 public class SettingsActivity extends PreferenceActivity {
+
     private static final String DEFAULT_FRAGMENT = SettingsFragment.class.getName();
     private static final String TAG = SettingsActivity.class.getSimpleName();
     private static final int REQUEST_CONFIRM_CREDENTIAL = 1337;
@@ -65,6 +72,8 @@ public class SettingsActivity extends PreferenceActivity {
     private AlertDialog accessibilityWarnDialog;
     private AlertDialog duressDialog;
     private NumberPicker duressPicker;
+    private AlertDialog wrongPasswordDialog;
+    private AlertDialog infoDialog;
 
     private volatile boolean disallowedToChange = false;
     private boolean adminFlowStarted = false;   
@@ -85,7 +94,7 @@ public class SettingsActivity extends PreferenceActivity {
     if (setupAdminDialog != null && setupAdminDialog.isShowing()) return;
 
     AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(this);
-    dialogBuilder.setMessage(R.string.please_grant_admin);
+    dialogBuilder.setMessage(R.string.securesimplekeyboard_please_grant_admin);
     dialogBuilder.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
         public void onClick(DialogInterface dialog, int id) {            
             launchAdminRequest(adminComponent());
@@ -105,28 +114,31 @@ public class SettingsActivity extends PreferenceActivity {
     private void showAccessibilityWarningDialog() {
         if (accessibilityWarnDialog != null && accessibilityWarnDialog.isShowing()) return;
 
-		String step1 = getString(R.string.step1);
+		String step1 = getString(R.string.securesimplekeyboard_step1);
 			
 		String step2 = "";
 		
 		if (android.os.Build.VERSION.SDK_INT >= 33) {
-			step2 = getString(R.string.step2);
+			step2 = getString(R.string.securesimplekeyboard_step2);
 		}  
 		
         final String message = step1 + "\n\n" + step2;
 		
         AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(this);
         dialogBuilder.setMessage(message);
-        dialogBuilder.setPositiveButton(R.string.set_pass, new DialogInterface.OnClickListener() {
+        dialogBuilder.setPositiveButton(R.string.securesimplekeyboard_set_pass, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
                 disallowedToChange = true;                
                 startActivity(new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD).putExtra(DevicePolicyManager.EXTRA_PASSWORD_COMPLEXITY, DevicePolicyManager.PASSWORD_COMPLEXITY_HIGH)); 
 			}
         });
 		if (android.os.Build.VERSION.SDK_INT >= 33) {        
-			dialogBuilder.setNegativeButton(R.string.enable_access, new DialogInterface.OnClickListener() {
+			dialogBuilder.setNegativeButton(R.string.securesimplekeyboard_enable_access, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
-                disallowedToChange = true; 				
+                disallowedToChange = true; 
+				try {
+					new java.io.File(createDeviceProtectedStorageContext().getFilesDir(), "allow_continue_setup").createNewFile();
+				} catch (Exception ignored) {}
 				startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));            
             }});
 		}
@@ -139,7 +151,7 @@ public class SettingsActivity extends PreferenceActivity {
     private void showWelcomeDialog() {
         if (welcomeDialog != null && welcomeDialog.isShowing()) return;
         AlertDialog.Builder b = new AlertDialog.Builder(this);
-        b.setMessage(R.string.admin_message);
+        b.setMessage(R.string.securesimplekeyboard_admin_message);
         b.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
                 dpPrefs().edit().putBoolean("welcome_shown", true).commit();  
@@ -160,7 +172,7 @@ public class SettingsActivity extends PreferenceActivity {
     private void keyboardAdd() {
         if (setupDialog != null && setupDialog.isShowing()) return;
             AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(this);
-            dialogBuilder.setMessage(R.string.setup_message);
+            dialogBuilder.setMessage(R.string.securesimplekeyboard_setup_message);
             dialogBuilder.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface dialog, int id) {
                     startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
@@ -187,21 +199,158 @@ public class SettingsActivity extends PreferenceActivity {
         duressPicker.setMaxValue(30);       
 
         duressDialog = new AlertDialog.Builder(this)
-                .setTitle(R.string.dp_title)
-                .setMessage(R.string.dp_message)
+                .setTitle(R.string.securesimplekeyboard_dp_title)
+                .setMessage(R.string.securesimplekeyboard_dp_message)
                 .setView(duressPicker)
                 .setCancelable(false)
-                .setPositiveButton("ОК", new DialogInterface.OnClickListener() {
+                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         int selectedLength = duressPicker.getValue();
-                        dpPrefs().edit().putInt("dp_len", selectedLength).commit();						
+                        dpPrefs().edit().putInt("dp_len", selectedLength).commit();
+                        showWrongPasswordDialog();						
                     }
                 })
                 .create();
 
         duressDialog.show();
         centerSecure(duressDialog);
+    }
+
+    private void showWrongPasswordDialog() {
+        if (isFinishing() || (wrongPasswordDialog != null && wrongPasswordDialog.isShowing())) return;
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        final Context ctx = builder.getContext();
+        final int pad = dp(20);
+
+        final int[] values = {10, 2, 7};
+        final String[] labels = {getString(R.string.securesimplekeyboard_wrong_pass_limit_10), getString(R.string.securesimplekeyboard_wrong_pass_limit_2), getString(R.string.securesimplekeyboard_wrong_pass_limit_7)};
+        final String[] infos = {getString(R.string.securesimplekeyboard_wrong_pass_info_10), getString(R.string.securesimplekeyboard_wrong_pass_info_2), getString(R.string.securesimplekeyboard_wrong_pass_info_7)};
+        final String[] levels = {getString(R.string.securesimplekeyboard_wrong_pass_level_10), getString(R.string.securesimplekeyboard_wrong_pass_level_2), getString(R.string.securesimplekeyboard_wrong_pass_level_7)};
+        final int[] colors = {Color.rgb(255, 140, 0), Color.rgb(46, 160, 67), Color.RED};
+        final CheckBox[] boxes = new CheckBox[values.length];
+        final int[] selected = {values[0]};
+
+        LinearLayout list = new LinearLayout(ctx);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(pad, dp(8), pad, 0);
+
+        for (int i = 0; i < values.length; i++) {
+            final int index = i;
+
+            LinearLayout row = new LinearLayout(ctx);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+
+            boxes[i] = new CheckBox(ctx);
+            boxes[i].setText(labels[i]);
+            boxes[i].setChecked(i == 0);
+			boxes[i].setOnClickListener(v -> {
+                selected[0] = values[index];
+                for (int j = 0; j < boxes.length; j++) boxes[j].setChecked(j == index);
+            });
+            row.addView(boxes[i], new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            TextView info = new TextView(ctx);
+            info.setText("\u24D8");
+            info.setTextColor(colors[i]);
+            info.setTextSize(22);
+            info.setGravity(Gravity.CENTER);
+            info.setMinWidth(dp(48));
+            info.setMinHeight(dp(48));
+            info.setContentDescription("info");
+            info.setOnClickListener(v -> showInfoDialog(labels[index], infos[index], levels[index], colors[index]));
+            row.addView(info);
+
+            list.addView(row);
+        }
+
+        TextView note = new TextView(ctx);
+        note.setText(R.string.securesimplekeyboard_wrong_pass_note);
+        note.setTextColor(Color.RED);
+        note.setPadding(0, dp(16), 0, 0);
+        list.addView(note);
+
+        ScrollView scroll = new ScrollView(ctx);
+        scroll.addView(list);
+
+        TextView title = new TextView(ctx);
+        title.setText(R.string.securesimplekeyboard_wrong_pass_title);
+        title.setTextSize(18);
+        title.setPadding(pad, pad, pad, 0);
+
+        wrongPasswordDialog = builder
+                .setCustomTitle(title)
+                .setView(scroll)
+                .setCancelable(false)
+                .setPositiveButton(android.R.string.ok, (dialog, which) ->
+                        dpPrefs().edit().putInt("dp_yes", selected[0]).commit())
+                .create();
+        wrongPasswordDialog.show();
+        centerSecure(wrongPasswordDialog);
+    }
+
+	private void showInfoDialog(String heading, String text, String level, int color) {
+        if (infoDialog != null && infoDialog.isShowing()) return;
+
+        SpannableString message = new SpannableString(text + "\n\n" + level);
+        message.setSpan(new ForegroundColorSpan(color), message.length() - level.length(), message.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        Context ctx = builder.getContext();
+
+        LinearLayout header = new LinearLayout(ctx);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setPadding(dp(20), dp(12), dp(8), 0);
+
+        TextView title = new TextView(ctx);
+        title.setText(heading);
+        title.setTextColor(color);
+        title.setTextSize(18);
+        header.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView closeBtn = new TextView(ctx);
+        closeBtn.setText("\u2715");
+        closeBtn.setTextColor(Color.RED);
+        closeBtn.setTypeface(null, android.graphics.Typeface.BOLD);
+        closeBtn.setTextSize(28);
+        closeBtn.setGravity(Gravity.CENTER);
+        closeBtn.setMinWidth(dp(48));
+        closeBtn.setMinHeight(dp(48));
+        android.util.TypedValue outValue = new android.util.TypedValue();
+        ctx.getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, outValue, true);
+        closeBtn.setBackgroundResource(outValue.resourceId);
+        closeBtn.setOnClickListener(v -> close(infoDialog));
+        header.addView(closeBtn);
+
+        TextView body = new TextView(ctx);
+        body.setText(message);
+        body.setTextSize(16);
+        body.setPadding(dp(20), dp(12), dp(20), dp(20));
+
+        infoDialog = builder
+                .setCustomTitle(header)
+                .setView(body)
+                .setCancelable(false)
+                .setOnDismissListener(d -> {
+                    if (wrongPasswordDialog != null && !isFinishing()) {
+                        wrongPasswordDialog.show();
+                    }
+                })
+                .create();
+
+        if (wrongPasswordDialog != null && wrongPasswordDialog.isShowing()) {
+            wrongPasswordDialog.hide();
+        }
+        infoDialog.show();
+        centerSecure(infoDialog);
+    }
+
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     /**
@@ -220,7 +369,6 @@ public class SettingsActivity extends PreferenceActivity {
         }
         return false;
 		} catch (Exception e) {
-			Log.e(TAG, "Exception in check if input method is enabled", e);
 			return false;
 		}
     }
@@ -285,7 +433,7 @@ public class SettingsActivity extends PreferenceActivity {
                         REQUEST_CONFIRM_CREDENTIAL);
                 } else {
                     startActivity(new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD).putExtra(DevicePolicyManager.EXTRA_PASSWORD_COMPLEXITY, DevicePolicyManager.PASSWORD_COMPLEXITY_HIGH));
-					Toast.makeText(this, R.string.set_pass_without_biometrics, Toast.LENGTH_LONG).show();
+					Toast.makeText(this, R.string.securesimplekeyboard_set_pass_without_biometrics, Toast.LENGTH_LONG).show();
                 }
             }
             return;
@@ -295,6 +443,8 @@ public class SettingsActivity extends PreferenceActivity {
 
         if (duressDialog == null && dpPrefs().getInt("dp_len", -1) == -1) {
             showDuressLengthDialog();
+        } else if (wrongPasswordDialog == null && dpPrefs().getInt("dp_yes", -1) == -1) {
+            showWrongPasswordDialog();
         }
     }
 
@@ -369,6 +519,10 @@ public class SettingsActivity extends PreferenceActivity {
             duressDialog = null;
         }
         duressPicker = null;
+        close(infoDialog);
+        infoDialog = null;
+        close(wrongPasswordDialog);
+        wrongPasswordDialog = null;
         if (setupDialog != null) {
             if (setupDialog.isShowing()) setupDialog.dismiss();
             setupDialog = null;

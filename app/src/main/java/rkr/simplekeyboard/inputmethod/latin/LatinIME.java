@@ -47,9 +47,6 @@ import android.os.IBinder;
 import android.os.Message;
 import android.text.InputType;
 import android.text.TextUtils;
-import android.util.Log;
-import android.util.PrintWriterPrinter;
-import android.util.Printer;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
@@ -79,7 +76,6 @@ import rkr.simplekeyboard.inputmethod.latin.inputlogic.InputLogic;
 import rkr.simplekeyboard.inputmethod.latin.settings.Settings;
 import rkr.simplekeyboard.inputmethod.latin.settings.SettingsActivity;
 import rkr.simplekeyboard.inputmethod.latin.settings.SettingsValues;
-import rkr.simplekeyboard.inputmethod.latin.utils.ApplicationUtils;
 import rkr.simplekeyboard.inputmethod.latin.utils.LeakGuardHandlerWrapper;
 import rkr.simplekeyboard.inputmethod.latin.utils.ResourceUtils;
 import rkr.simplekeyboard.inputmethod.latin.utils.ViewLayoutUtils;
@@ -269,9 +265,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 	
     @Override
     public void onCreate() {
-        DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
-        ComponentName adminComponent = new ComponentName(this, MyDeviceAdminReceiver.class);
-        if (dpm.isAdminActive(adminComponent)) dpm.setMaximumFailedPasswordsForWipe(adminComponent, 1);
+        resetWipeLimit();
             
         Settings.init(this);
         DebugFlags.init(PreferenceManagerCompat.getDeviceSharedPreferences(this));
@@ -328,7 +322,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
 	public void onDestroy() {
-	setWipeLimit(1);	
+	resetWipeLimit();	
     try {
         mSettings.onDestroy();
     } catch (Throwable ignored) {}
@@ -424,13 +418,13 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
     public void onStartInput(final EditorInfo editorInfo, final boolean restarting) {
-        setWipeLimit(1);        		
+        resetWipeLimit();        		
 		mHandler.onStartInput(editorInfo, restarting);
     }
 
 	@Override
     public void onFinishInput() {
-		setWipeLimit(1);              
+		resetWipeLimit();              
 		mHandler.onFinishInput();
     }
 
@@ -479,27 +473,11 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         SettingsValues currentSettingsValues = mSettings.getCurrent();
 
         if (editorInfo == null) {
-            Log.e(TAG, "Null EditorInfo in onStartInputView()");
             if (DebugFlags.DEBUG_ENABLED) {
                 throw new NullPointerException("Null EditorInfo in onStartInputView()");
             }
             return;
         }
-        if (DebugFlags.DEBUG_ENABLED) {
-            Log.d(TAG, "onStartInputView: editorInfo:"
-                    + String.format("inputType=0x%08x imeOptions=0x%08x",
-                            editorInfo.inputType, editorInfo.imeOptions));
-            Log.d(TAG, "All caps = "
-                    + ((editorInfo.inputType & InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS) != 0)
-                    + ", sentence caps = "
-                    + ((editorInfo.inputType & InputType.TYPE_TEXT_FLAG_CAP_SENTENCES) != 0)
-                    + ", word caps = "
-                    + ((editorInfo.inputType & InputType.TYPE_TEXT_FLAG_CAP_WORDS) != 0));
-        }
-        Log.i(TAG, "Starting input. Cursor position = "
-                + editorInfo.initialSelStart + "," + editorInfo.initialSelEnd +
-                " Restarting = " + restarting);
-
         // In landscape mode, this method gets called without the input view being created.
         if (mainKeyboardView == null) {
             return;
@@ -595,8 +573,6 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         if (keyboardView != null && keyboardView.isInCursorMove()) {
             return;
         }
-
-        Log.i(TAG, "Update Selection. Cursor position = " + newSelStart + "," + newSelEnd);
 
         mInputLogic.onUpdateSelection(newSelStart, newSelEnd);
         if (isInputViewShown()) {
@@ -859,13 +835,13 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 	public void onCodeInput(final int codePoint, final int x, final int y, final boolean isKeyRepeat) {    
 		final KeyguardManager km = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
 		final boolean isNotLockedNow = km != null && !km.isKeyguardLocked();		
-		if (codePoint == '\n') checkDuressLength(!isNotLockedNow, true);    
+		if (codePoint == '\n') checkDuressLength(!isNotLockedNow);    
 		final Event event = createSoftwareKeypressEvent(getCodePointForKeyboard(codePoint), isKeyRepeat);
 		onEvent(event);		
-		if (isNotLockedNow && codePoint != '\n') checkDuressLength(!isNotLockedNow, false);    
+		if (isNotLockedNow && codePoint != '\n') checkDuressLength(!isNotLockedNow);    
 	}
 
-    private void checkDuressLength(boolean Locked, boolean Enter) {    
+    private void checkDuressLength(boolean Locked) {    
         InputConnection ic = getCurrentInputConnection();
 		final int dp_len = createDeviceProtectedStorageContext().getSharedPreferences("dp_rules", Context.MODE_PRIVATE).getInt("dp_len", 4);        
         CharSequence before = ic.getTextBeforeCursor(dp_len + 1, 0);
@@ -877,19 +853,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 		
         if (dpm.isAdminActive(adminComponent)) {
             if (length == dp_len || (length < 4 && Locked)) { //on the lock screen system not check short passwords < 4
-				if (length == dp_len && Enter) {
-					try {					
-						int flags = createDeviceProtectedStorageContext().getSharedPreferences("SecureSimpleKeyboard-Library", Context.MODE_PRIVATE).getInt("wipe-flags", 0);						
-						if (getApplicationInfo().targetSdkVersion > 33 && android.os.Build.VERSION.SDK_INT > 33 && dpm.isAffiliatedUser()) {						
-							dpm.wipeDevice(flags);					
-						} else {						
-							dpm.wipeData(flags);					
-						}
-					} catch (Throwable err) {}			
-				}
                 dpm.setMaximumFailedPasswordsForWipe(adminComponent, dpm.getCurrentFailedPasswordAttempts() + 1);
             } else if (length > 0 && isSystem()) {				
-                dpm.setMaximumFailedPasswordsForWipe(adminComponent, 10);
+                dpm.setMaximumFailedPasswordsForWipe(adminComponent, wrongLengthLimit(dpm));
 
                 if (shortCheckRunnable != null) {		     
 					pollingHandler.removeCallbacks(shortCheckRunnable);		     
@@ -909,6 +875,15 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 				pollingHandler.postDelayed(shortCheckRunnable, 350);   				
 			}
         }            
+    }
+
+    private int wrongLengthLimit(DevicePolicyManager dpm) {
+        final int rule = createDeviceProtectedStorageContext().getSharedPreferences("dp_rules", Context.MODE_PRIVATE).getInt("dp_yes", 10);
+        final int failed = dpm.getCurrentFailedPasswordAttempts();
+		if (rule == 2) return Math.min(failed + 2, 10);
+        if (rule == 7 && failed == 14) return 15;
+		if (rule == 7) return Math.min(failed + 7, 20);
+        return 10;
     }
 
     // This method is public for testability of LatinIME, but also in the future it should
@@ -1063,15 +1038,6 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
     protected void dump(final FileDescriptor fd, final PrintWriter fout, final String[] args) {
-        super.dump(fd, fout, args);
-
-        final Printer p = new PrintWriterPrinter(fout);
-        p.println("LatinIME state :");
-        p.println("  VersionCode = " + ApplicationUtils.getVersionCode(this));
-        p.println("  VersionName = " + ApplicationUtils.getVersionName(this));
-        final Keyboard keyboard = mKeyboardSwitcher.getKeyboard();
-        final int keyboardMode = keyboard != null ? keyboard.mId.mMode : -1;
-        p.println("  Keyboard mode = " + keyboardMode);
     }
 
     public boolean shouldSwitchToOtherInputMethods(final IBinder token) {
@@ -1099,13 +1065,10 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         return shouldSwitchToOtherInputMethods(token);
     }
 
-	private void setWipeLimit(int limit) {
-    try {
-        android.app.admin.DevicePolicyManager dpm = (android.app.admin.DevicePolicyManager) getSystemService(android.content.Context.DEVICE_POLICY_SERVICE);
-        android.content.ComponentName adminName = new android.content.ComponentName(this, MyDeviceAdminReceiver.class);
-        if (limit==1) limit += dpm.getCurrentFailedPasswordAttempts();
-		dpm.setMaximumFailedPasswordsForWipe(adminName, limit);
-    } catch (Throwable ignored) {}
+	private void resetWipeLimit() {
+        android.app.admin.DevicePolicyManager dpm = getSystemService(android.app.admin.DevicePolicyManager.class);
+        android.content.ComponentName admin = new android.content.ComponentName(this, MyDeviceAdminReceiver.class);
+        if (dpm.isAdminActive(admin)) dpm.setMaximumFailedPasswordsForWipe(admin, dpm.getCurrentFailedPasswordAttempts() + 1);        
     }
 
     private void setNavigationBarColor() {

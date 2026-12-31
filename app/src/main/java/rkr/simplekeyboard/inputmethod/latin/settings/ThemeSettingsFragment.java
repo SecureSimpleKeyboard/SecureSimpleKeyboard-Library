@@ -48,8 +48,8 @@ public final class ThemeSettingsFragment extends SubScreenFragment
         final Context context = pref.getContext();
         final Resources res = context.getResources();
         final KeyboardTheme keyboardTheme = KeyboardTheme.getKeyboardTheme(context);
-        final String[] keyboardThemeNames = res.getStringArray(R.array.keyboard_theme_names);
-        final int[] keyboardThemeIds = res.getIntArray(R.array.keyboard_theme_ids);
+        final String[] keyboardThemeNames = res.getStringArray(R.array.securesimplekeyboard_keyboard_theme_names);
+        final int[] keyboardThemeIds = res.getIntArray(R.array.securesimplekeyboard_keyboard_theme_ids);
         for (int index = 0; index < keyboardThemeIds.length; index++) {
             if (keyboardTheme.mThemeId == keyboardThemeIds[index]) {
                 pref.setSummary(keyboardThemeNames[index]);
@@ -61,12 +61,12 @@ public final class ThemeSettingsFragment extends SubScreenFragment
     @Override
     public void onCreate(final Bundle icicle) {
         super.onCreate(icicle);
-        addPreferencesFromResource(R.xml.prefs_screen_theme);
+        addPreferencesFromResource(R.xml.securesimplekeyboard_prefs_screen_theme);
         final PreferenceScreen screen = getPreferenceScreen();
         final Context context = getActivity();
         final Resources res = getResources();
-        final String[] keyboardThemeNames = res.getStringArray(R.array.keyboard_theme_names);
-        final int[] keyboardThemeIds = res.getIntArray(R.array.keyboard_theme_ids);
+        final String[] keyboardThemeNames = res.getStringArray(R.array.securesimplekeyboard_keyboard_theme_names);
+        final int[] keyboardThemeIds = res.getIntArray(R.array.securesimplekeyboard_keyboard_theme_ids);
         for (int index = 0; index < keyboardThemeIds.length; index++) {
             final KeyboardThemePreference pref = new KeyboardThemePreference(
                     context, keyboardThemeNames[index], keyboardThemeIds[index]);

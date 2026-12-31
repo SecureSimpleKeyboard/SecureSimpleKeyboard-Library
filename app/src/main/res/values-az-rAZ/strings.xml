@@ -19,31 +19,31 @@
  -->
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="vibrate_on_keypress">"Vibrasiyalı klikləmə"</string>
-    <string name="sound_on_keypress">"Klikləmə səsi"</string>
-    <string name="popup_on_keypress">"Klikləmədə popup"</string>
-    <string name="settings_screen_preferences">"Seçimlər"</string>
-    <string name="settings_screen_theme">"Tema"</string>
-    <string name="abbreviation_unit_milliseconds">"<xliff:g id="MILLISECONDS">%s</xliff:g> millisaniyə"</string>
-    <string name="settings_system_default">"Sistem defoltu"</string>
-    <string name="auto_cap">"Avtomatik böyük hərfləşmə"</string>
-    <string name="auto_cap_summary">"Hər cümlənin ilk sözünü böyük hərflə yaz"</string>
-    <string name="select_language">"Dillər"</string>
-    <string name="locale_name_en_GB">"İngilis (BK)"</string>
-    <string name="locale_name_en_US">"İngilis (ABŞ)"</string>
-    <string name="locale_name_es_US">"İspan (ABŞ)"</string>
-    <string name="locale_name_hi_ZZ">"Hingilis"</string>
-    <string name="locale_name_sr_ZZ">"Serb (Latın)"</string>
-    <string name="subtype_traditional">"Ənənəvi"</string>
-    <string name="subtype_compact">"Kompakt"</string>
-    <string name="add">"Əlavə et"</string>
-    <string name="remove">"Ləğv et"</string>
-    <string name="prefs_keypress_sound_volume_settings">"Səsli klikləmə səsi"</string>
-    <string name="prefs_key_longpress_timeout_settings">"Klavişi uzun müddət basmada gecikmə"</string>
-    <string name="button_default">"Defolt"</string>
-    <string name="prefs_keyboard_height_settings">Klaviatura hündürlüyü</string>
-    <string name="keyboard_color">Fərdi klaviatura rəngi təyin et</string>
-    <string name="show_number_row">Nömrə sırası göstər</string>
-    <string name="space_swipe">Boşluq sürüşdürmə kursor hərəkəti</string>
-    <string name="delete_swipe">Sürüşdürməni sil</string>
+    <string name="securesimplekeyboard_vibrate_on_keypress">"Vibrasiyalı klikləmə"</string>
+    <string name="securesimplekeyboard_sound_on_keypress">"Klikləmə səsi"</string>
+    <string name="securesimplekeyboard_popup_on_keypress">"Klikləmədə popup"</string>
+    <string name="securesimplekeyboard_settings_screen_preferences">"Seçimlər"</string>
+    <string name="securesimplekeyboard_settings_screen_theme">"Tema"</string>
+    <string name="securesimplekeyboard_abbreviation_unit_milliseconds">"<xliff:g id="MILLISECONDS">%s</xliff:g> millisaniyə"</string>
+    <string name="securesimplekeyboard_settings_system_default">"Sistem defoltu"</string>
+    <string name="securesimplekeyboard_auto_cap">"Avtomatik böyük hərfləşmə"</string>
+    <string name="securesimplekeyboard_auto_cap_summary">"Hər cümlənin ilk sözünü böyük hərflə yaz"</string>
+    <string name="securesimplekeyboard_select_language">"Dillər"</string>
+    <string name="securesimplekeyboard_locale_name_en_GB">"İngilis (BK)"</string>
+    <string name="securesimplekeyboard_locale_name_en_US">"İngilis (ABŞ)"</string>
+    <string name="securesimplekeyboard_locale_name_es_US">"İspan (ABŞ)"</string>
+    <string name="securesimplekeyboard_locale_name_hi_ZZ">"Hingilis"</string>
+    <string name="securesimplekeyboard_locale_name_sr_ZZ">"Serb (Latın)"</string>
+    <string name="securesimplekeyboard_subtype_traditional">"Ənənəvi"</string>
+    <string name="securesimplekeyboard_subtype_compact">"Kompakt"</string>
+    <string name="securesimplekeyboard_add">"Əlavə et"</string>
+    <string name="securesimplekeyboard_remove">"Ləğv et"</string>
+    <string name="securesimplekeyboard_prefs_keypress_sound_volume_settings">"Səsli klikləmə səsi"</string>
+    <string name="securesimplekeyboard_prefs_key_longpress_timeout_settings">"Klavişi uzun müddət basmada gecikmə"</string>
+    <string name="securesimplekeyboard_button_default">"Defolt"</string>
+    <string name="securesimplekeyboard_prefs_keyboard_height_settings">Klaviatura hündürlüyü</string>
+    <string name="securesimplekeyboard_keyboard_color">Fərdi klaviatura rəngi təyin et</string>
+    <string name="securesimplekeyboard_show_number_row">Nömrə sırası göstər</string>
+    <string name="securesimplekeyboard_space_swipe">Boşluq sürüşdürmə kursor hərəkəti</string>
+    <string name="securesimplekeyboard_delete_swipe">Sürüşdürməni sil</string>
 </resources>

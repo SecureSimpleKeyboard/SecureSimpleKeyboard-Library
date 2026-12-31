@@ -19,7 +19,6 @@ package rkr.simplekeyboard.inputmethod.latin.utils;
 
 import android.content.res.Resources;
 import android.text.TextUtils;
-import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,7 +45,6 @@ public final class SubtypePreferenceUtils {
     }
 
     public static List<Subtype> createSubtypesFromPref(final String prefSubtypes, final Resources resources) {
-        Log.i(TAG, "Loading subtypes: " + prefSubtypes);
         if (TextUtils.isEmpty(prefSubtypes)) {
             return new ArrayList<>();
         }
@@ -55,8 +53,6 @@ public final class SubtypePreferenceUtils {
         for (final String prefSubtype : prefSubtypeArray) {
             final String[] elements = prefSubtype.split(LOCALE_AND_LAYOUT_SEPARATOR);
             if (elements.length != PREF_ELEMENTS_LENGTH) {
-                Log.w(TAG, "Unknown subtype specified: " + prefSubtype + " in "
-                        + prefSubtypes);
                 continue;
             }
             final String localeString = elements[INDEX_OF_LOCALE];

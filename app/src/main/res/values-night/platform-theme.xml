@@ -19,6 +19,6 @@
 -->
 
 <resources>
-    <style name="platformSettingsTheme" parent="@android:style/Theme.Material" />
-    <style name="platformDialogTheme" parent="@android:style/Theme.DeviceDefault.Dialog" />
+    <style name="securesimplekeyboard_platformSettingsTheme" parent="@android:style/Theme.Material" />
+    <style name="securesimplekeyboard_platformDialogTheme" parent="@android:style/Theme.DeviceDefault.Dialog" />
 </resources>

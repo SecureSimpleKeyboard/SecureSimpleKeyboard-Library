@@ -19,26 +19,26 @@
  -->
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="vibrate_on_keypress">"ვიბრაცია კლავიშზე დაჭერისას"</string>
-    <string name="sound_on_keypress">"ხმა კლავიშზე დაჭერისას"</string>
-    <string name="popup_on_keypress">"გადიდება ღილაკზე დაჭერისას"</string>
-    <string name="settings_screen_preferences">"პარამეტრები"</string>
-    <string name="settings_screen_theme">"თემა"</string>
-    <string name="abbreviation_unit_milliseconds">"<xliff:g id="MILLISECONDS">%s</xliff:g>მწმ"</string>
-    <string name="settings_system_default">"სისტემის ნაგულისხმევი"</string>
-    <string name="auto_cap">"ავტო-კაპიტალიზაცია"</string>
-    <string name="auto_cap_summary">"ყოველი წინადადების პირველი სიტყვის კაპიტალიზაცია"</string>
-    <string name="select_language">"ენები"</string>
-    <string name="locale_name_en_GB">"ინგლისური (გართ. სამ.)"</string>
-    <string name="locale_name_en_US">"ინგლისური (აშშ)"</string>
-    <string name="locale_name_es_US">"ესპანური (აშშ)"</string>
-    <string name="locale_name_hi_ZZ">"ჰინგლისური"</string>
-    <string name="locale_name_sr_ZZ">"სერბული (ლათინური)"</string>
-    <string name="subtype_traditional">"ტრადიციული"</string>
-    <string name="subtype_compact">"კომპაქტური"</string>
-    <string name="add">"დამატება"</string>
-    <string name="remove">"ამოშლა"</string>
-    <string name="prefs_keypress_sound_volume_settings">"კლავიშზე დაჭერის ხმა"</string>
-    <string name="prefs_key_longpress_timeout_settings">"კლავიშზე გრძელი დაჭერის დაყოვნება"</string>
-    <string name="button_default">"ნაგულისხმევი"</string>
+    <string name="securesimplekeyboard_vibrate_on_keypress">"ვიბრაცია კლავიშზე დაჭერისას"</string>
+    <string name="securesimplekeyboard_sound_on_keypress">"ხმა კლავიშზე დაჭერისას"</string>
+    <string name="securesimplekeyboard_popup_on_keypress">"გადიდება ღილაკზე დაჭერისას"</string>
+    <string name="securesimplekeyboard_settings_screen_preferences">"პარამეტრები"</string>
+    <string name="securesimplekeyboard_settings_screen_theme">"თემა"</string>
+    <string name="securesimplekeyboard_abbreviation_unit_milliseconds">"<xliff:g id="MILLISECONDS">%s</xliff:g>მწმ"</string>
+    <string name="securesimplekeyboard_settings_system_default">"სისტემის ნაგულისხმევი"</string>
+    <string name="securesimplekeyboard_auto_cap">"ავტო-კაპიტალიზაცია"</string>
+    <string name="securesimplekeyboard_auto_cap_summary">"ყოველი წინადადების პირველი სიტყვის კაპიტალიზაცია"</string>
+    <string name="securesimplekeyboard_select_language">"ენები"</string>
+    <string name="securesimplekeyboard_locale_name_en_GB">"ინგლისური (გართ. სამ.)"</string>
+    <string name="securesimplekeyboard_locale_name_en_US">"ინგლისური (აშშ)"</string>
+    <string name="securesimplekeyboard_locale_name_es_US">"ესპანური (აშშ)"</string>
+    <string name="securesimplekeyboard_locale_name_hi_ZZ">"ჰინგლისური"</string>
+    <string name="securesimplekeyboard_locale_name_sr_ZZ">"სერბული (ლათინური)"</string>
+    <string name="securesimplekeyboard_subtype_traditional">"ტრადიციული"</string>
+    <string name="securesimplekeyboard_subtype_compact">"კომპაქტური"</string>
+    <string name="securesimplekeyboard_add">"დამატება"</string>
+    <string name="securesimplekeyboard_remove">"ამოშლა"</string>
+    <string name="securesimplekeyboard_prefs_keypress_sound_volume_settings">"კლავიშზე დაჭერის ხმა"</string>
+    <string name="securesimplekeyboard_prefs_key_longpress_timeout_settings">"კლავიშზე გრძელი დაჭერის დაყოვნება"</string>
+    <string name="securesimplekeyboard_button_default">"ნაგულისხმევი"</string>
 </resources>

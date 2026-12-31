@@ -543,7 +543,7 @@ public class RichInputMethodManager {
         if (windowToken == null) {
             return null;
         }
-        final CharSequence title = context.getString(R.string.change_keyboard);
+        final CharSequence title = context.getString(R.string.securesimplekeyboard_change_keyboard);
 
         final List<SubtypeInfo> subtypeInfoList = getEnabledSubtypeInfoOfAllImes(context);
         if (subtypeInfoList.size() < 2) {

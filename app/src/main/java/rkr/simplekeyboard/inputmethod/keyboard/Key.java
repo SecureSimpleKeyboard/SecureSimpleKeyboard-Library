@@ -243,18 +243,18 @@ public class Key implements Comparable<Key> {
         mHeight = Math.round(keyBottom) - mY;
 
         mBackgroundType = style.getInt(keyAttr,
-                R.styleable.Keyboard_Key_backgroundType, row.getDefaultBackgroundType());
+                R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_backgroundType, row.getDefaultBackgroundType());
 
-        mLabelFlags = style.getFlags(keyAttr, R.styleable.Keyboard_Key_keyLabelFlags)
+        mLabelFlags = style.getFlags(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyLabelFlags)
                 | row.getDefaultKeyLabelFlags();
         final boolean needsToUpcase = needsToUpcase(mLabelFlags, params.mId.mElementId);
         final Locale localeForUpcasing = params.mId.getLocale();
-        int actionFlags = style.getFlags(keyAttr, R.styleable.Keyboard_Key_keyActionFlags);
-        String[] moreKeys = style.getStringArray(keyAttr, R.styleable.Keyboard_Key_moreKeys);
+        int actionFlags = style.getFlags(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyActionFlags);
+        String[] moreKeys = style.getStringArray(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_moreKeys);
 
         // Get maximum column order number and set a relevant mode value.
         int moreKeysColumnAndFlags = MORE_KEYS_MODE_MAX_COLUMN_WITH_AUTO_ORDER
-                | style.getInt(keyAttr, R.styleable.Keyboard_Key_maxMoreKeysColumn,
+                | style.getInt(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_maxMoreKeysColumn,
                         params.mMaxMoreKeysKeyboardColumn);
         int value;
         if ((value = MoreKeySpec.getIntValue(moreKeys, MORE_KEYS_AUTO_COLUMN_ORDER, -1)) > 0) {
@@ -280,7 +280,7 @@ public class Key implements Comparable<Key> {
             additionalMoreKeys = null;
         } else {
             additionalMoreKeys = style.getStringArray(keyAttr,
-                    R.styleable.Keyboard_Key_additionalMoreKeys);
+                    R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_additionalMoreKeys);
         }
         moreKeys = MoreKeySpec.insertAdditionalMoreKeys(moreKeys, additionalMoreKeys);
         if (moreKeys != null) {
@@ -314,7 +314,7 @@ public class Key implements Comparable<Key> {
             mHintLabel = null;
         } else {
             final String hintLabel = style.getString(
-                    keyAttr, R.styleable.Keyboard_Key_keyHintLabel);
+                    keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_keyHintLabel);
             mHintLabel = needsToUpcase
                     ? StringUtils.toTitleCaseOfKeyLabel(hintLabel, localeForUpcasing)
                     : hintLabel;
@@ -352,7 +352,7 @@ public class Key implements Comparable<Key> {
                     : code;
         }
         final int altCodeInAttr = KeySpecParser.parseCode(
-                style.getString(keyAttr, R.styleable.Keyboard_Key_altCode), CODE_UNSPECIFIED);
+                style.getString(keyAttr, R.styleable.securesimplekeyboard_Keyboard_Key_securesimplekeyboard_altCode), CODE_UNSPECIFIED);
         final int altCode = needsToUpcase
                 ? StringUtils.toTitleCaseOfKeyCode(altCodeInAttr, localeForUpcasing)
                 : altCodeInAttr;

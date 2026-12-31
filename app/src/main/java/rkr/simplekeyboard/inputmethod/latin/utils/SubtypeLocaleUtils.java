@@ -428,13 +428,13 @@ public final class SubtypeLocaleUtils {
                     break;
                 case LOCALE_FRENCH_CANADA:
                     addLayout(LAYOUT_QWERTY);
-                    addLayout(LAYOUT_ERGOL, R.string.subtype_ergol);
+                    addLayout(LAYOUT_ERGOL, R.string.securesimplekeyboard_subtype_ergol);
                     addGenericLayouts();
                     break;
                 case LOCALE_FRENCH:
                     addLayout(LAYOUT_AZERTY);
                     addLayout(LAYOUT_BEPO);
-                    addLayout(LAYOUT_ERGOL, R.string.subtype_ergol);
+                    addLayout(LAYOUT_ERGOL, R.string.securesimplekeyboard_subtype_ergol);
                     addGenericLayouts();
                     break;
                 case LOCALE_DUTCH_BELGIUM:
@@ -465,7 +465,7 @@ public final class SubtypeLocaleUtils {
                 case LOCALE_FRENCH_SWITZERLAND:
                     addLayout(LAYOUT_SWISS);
                     addLayout(LAYOUT_BEPO);
-                    addLayout(LAYOUT_ERGOL, R.string.subtype_ergol);
+                    addLayout(LAYOUT_ERGOL, R.string.securesimplekeyboard_subtype_ergol);
                     addGenericLayouts();
                     break;
                 case LOCALE_GERMAN_SWITZERLAND:
@@ -475,8 +475,8 @@ public final class SubtypeLocaleUtils {
                     break;
                 case LOCALE_TURKISH:
                     addLayout(LAYOUT_QWERTY);
-                    addLayout(LAYOUT_TURKISH_Q, R.string.subtype_q);
-                    addLayout(LAYOUT_TURKISH_F, R.string.subtype_f);
+                    addLayout(LAYOUT_TURKISH_Q, R.string.securesimplekeyboard_subtype_q);
+                    addLayout(LAYOUT_TURKISH_F, R.string.securesimplekeyboard_subtype_f);
                     addGenericLayouts();
                     break;
                 case LOCALE_UZBEK_UZBEKISTAN:
@@ -495,11 +495,11 @@ public final class SubtypeLocaleUtils {
                     break;
                 case LOCALE_BULGARIAN:
                     addLayout(LAYOUT_BULGARIAN);
-                    addLayout(LAYOUT_BULGARIAN_BDS, R.string.subtype_bds);
+                    addLayout(LAYOUT_BULGARIAN_BDS, R.string.securesimplekeyboard_subtype_bds);
                     break;
                 case LOCALE_BENGALI_BANGLADESH:
                     addLayout(LAYOUT_BENGALI_UNIJOY);
-                    addLayout(LAYOUT_BENGALI_AKKHOR, R.string.subtype_akkhor);
+                    addLayout(LAYOUT_BENGALI_AKKHOR, R.string.securesimplekeyboard_subtype_akkhor);
                     break;
                 case LOCALE_BENGALI_INDIA:
                     addLayout(LAYOUT_BENGALI);
@@ -512,7 +512,7 @@ public final class SubtypeLocaleUtils {
                     break;
                 case LOCALE_HINDI:
                     addLayout(LAYOUT_HINDI);
-                    addLayout(LAYOUT_HINDI_COMPACT, R.string.subtype_compact);
+                    addLayout(LAYOUT_HINDI_COMPACT, R.string.securesimplekeyboard_subtype_compact);
                     break;
                 case LOCALE_ARMENIAN_ARMENIA:
                     addLayout(LAYOUT_ARMENIAN_PHONETIC);
@@ -547,7 +547,7 @@ public final class SubtypeLocaleUtils {
                     break;
                 case LOCALE_NEPALI_NEPAL:
                     addLayout(LAYOUT_NEPALI_ROMANIZED);
-                    addLayout(LAYOUT_NEPALI_TRADITIONAL, R.string.subtype_traditional);
+                    addLayout(LAYOUT_NEPALI_TRADITIONAL, R.string.securesimplekeyboard_subtype_traditional);
                     break;
                 case LOCALE_SAKHA:
                     addLayout(LAYOUT_SAKHA);
@@ -578,7 +578,7 @@ public final class SubtypeLocaleUtils {
                 case LOCALE_PORTUGUESE_BRAZIL:
                 case LOCALE_PORTUGUESE_PORTUGAL:
                     addLayout(LAYOUT_QWERTY);
-                    addLayout(LAYOUT_HCESAR, R.string.subtype_hcesar);
+                    addLayout(LAYOUT_HCESAR, R.string.securesimplekeyboard_subtype_hcesar);
                     addGenericLayouts();
                     break;
             }
@@ -615,13 +615,13 @@ public final class SubtypeLocaleUtils {
 
             // if this is a generic layout, use that corresponding layout name
             final String[] predefinedLayouts =
-                    mResources.getStringArray(R.array.predefined_layouts);
+                    mResources.getStringArray(R.array.securesimplekeyboard_predefined_layouts);
             final int predefinedLayoutIndex =
                     Arrays.asList(predefinedLayouts).indexOf(keyboardLayoutSet);
             final String layoutNameStr;
             if (predefinedLayoutIndex >= 0) {
                 final String[] predefinedLayoutDisplayNames = mResources.getStringArray(
-                        R.array.predefined_layout_display_names);
+                        R.array.securesimplekeyboard_predefined_layout_display_names);
                 layoutNameStr = predefinedLayoutDisplayNames[predefinedLayoutIndex];
             } else {
                 layoutNameStr = null;
@@ -656,9 +656,9 @@ public final class SubtypeLocaleUtils {
             }
             final int initialSize = mSubtypes.size();
             final String[] predefinedKeyboardLayoutSets = mResources.getStringArray(
-                    R.array.predefined_layouts);
+                    R.array.securesimplekeyboard_predefined_layouts);
             final String[] predefinedKeyboardLayoutSetDisplayNames = mResources.getStringArray(
-                    R.array.predefined_layout_display_names);
+                    R.array.securesimplekeyboard_predefined_layout_display_names);
             for (int i = 0; i < predefinedKeyboardLayoutSets.length; i++) {
                 final String predefinedLayout = predefinedKeyboardLayoutSets[i];
                 if (shouldSkipLayout(predefinedLayout)) {

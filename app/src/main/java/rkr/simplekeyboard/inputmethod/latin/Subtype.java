@@ -108,11 +108,11 @@ public final class Subtype {
                 LocaleResourceUtils.getLocaleDisplayNameInSystemLocale(mLocale);
         if (mShowLayoutInName) {
             if (mLayoutNameRes != NO_RESOURCE) {
-                return mResources.getString(R.string.subtype_generic_layout, localeDisplayName,
+                return mResources.getString(R.string.securesimplekeyboard_subtype_generic_layout, localeDisplayName,
                         mResources.getString(mLayoutNameRes));
             }
             if (mLayoutNameStr != null) {
-                return mResources.getString(R.string.subtype_generic_layout, localeDisplayName,
+                return mResources.getString(R.string.securesimplekeyboard_subtype_generic_layout, localeDisplayName,
                         mLayoutNameStr);
             }
         }

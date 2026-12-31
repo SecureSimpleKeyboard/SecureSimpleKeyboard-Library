@@ -27,7 +27,6 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.os.Build;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
@@ -98,12 +97,11 @@ public final class RichInputConnection {
                 mIC.beginBatchEdit();
             }
         } else {
-            Log.e(TAG, "Nest level too deep : " + mNestLevel);
         }
     }
 
     public void endBatchEdit() {
-        if (mNestLevel <= 0) Log.e(TAG, "Batch edit not in progress!"); // TODO: exception instead
+        if (mNestLevel <= 0) {} // TODO: exception instead
         if (--mNestLevel == 0 && isConnected()) {
             mIC.endBatchEdit();
         }
@@ -117,7 +115,6 @@ public final class RichInputConnection {
     @TargetApi(Build.VERSION_CODES.S)
     private void setTextAroundCursor(final SurroundingText textAroundCursor) {
         if (null == textAroundCursor) {
-            Log.e(TAG, "Unable get text around cursor.");
             mTextBeforeCursor = "";
             mTextAfterCursor = "";
             mTextSelection = "";
@@ -173,7 +170,6 @@ public final class RichInputConnection {
                 final SurroundingText textAroundCursor =
                         mIC.getSurroundingText(Constants.EDITOR_CONTENTS_CACHE_SIZE, Constants.EDITOR_CONTENTS_CACHE_SIZE, 0);
                 if (expectedSelStart != mExpectedSelStart || expectedSelEnd != mExpectedSelEnd) {
-                    Log.w(TAG, "Selection range modified before thread completion.");
                     return;
                 }
                 setTextAroundCursor(textAroundCursor);
@@ -183,11 +179,9 @@ public final class RichInputConnection {
             } else {
                 final CharSequence textBeforeCursor = mIC.getTextBeforeCursor(Constants.EDITOR_CONTENTS_CACHE_SIZE, 0);
                 if (expectedSelStart != mExpectedSelStart) {
-                    Log.w(TAG, "Selection start modified before thread completion.");
                     return;
                 }
                 if (null == textBeforeCursor) {
-                    Log.e(TAG, "Unable get text before cursor.");
                     mTextBeforeCursor = "";
                     return;
                 } else {
@@ -199,11 +193,9 @@ public final class RichInputConnection {
 
                 final CharSequence textAfterCursor = mIC.getTextAfterCursor(Constants.EDITOR_CONTENTS_CACHE_SIZE, 0);
                 if (expectedSelEnd != mExpectedSelEnd) {
-                    Log.w(TAG, "Selection end modified before thread completion.");
                     return;
                 }
                 if (null == textAfterCursor) {
-                    Log.e(TAG, "Unable get text after cursor.");
                     mTextAfterCursor = "";
                 } else {
                     mTextAfterCursor = textAfterCursor.toString();
@@ -211,11 +203,9 @@ public final class RichInputConnection {
                 if (hasSelection()) {
                     final CharSequence textSelection = mIC.getSelectedText(0);
                     if (expectedSelStart != mExpectedSelStart || expectedSelEnd != mExpectedSelEnd) {
-                        Log.w(TAG, "Selection range modified before thread completion.");
                         return;
                     }
                     if (null == textSelection) {
-                        Log.e(TAG, "Unable get text selection.");
                         mTextSelection = "";
                     } else {
                         mTextSelection = textSelection.toString();
@@ -228,7 +218,6 @@ public final class RichInputConnection {
     }
 
     public void clearCaches() {
-        Log.i(TAG, "Clearing text caches.");
         mExpectedSelStart = INVALID_CURSOR_POSITION;
         mExpectedSelEnd = INVALID_CURSOR_POSITION;
         mTextBeforeCursor = "";
@@ -300,18 +289,15 @@ public final class RichInputConnection {
 
     public void replaceText(final int startPosition, final int endPosition, CharSequence text) {
         if (mExpectedSelStart != mExpectedSelEnd) {
-            Log.e(TAG, "replaceText called with text range selected");
             return;
         }
         if (mExpectedSelStart != startPosition) {
-            Log.e(TAG, "replaceText called with range not starting with current cursor position");
             return;
         }
 
         final int numCharsSelected = endPosition - startPosition;
         final String textAfterCursor = mTextAfterCursor;
         if (textAfterCursor.length() < numCharsSelected) {
-            Log.e(TAG, "replaceText called with range longer than current text");
             return;
         }
         mTextAfterCursor = text + textAfterCursor.substring(numCharsSelected);
@@ -341,7 +327,6 @@ public final class RichInputConnection {
 
     public void deleteSelectedText() {
         if (mExpectedSelStart == mExpectedSelEnd) {
-            Log.e(TAG, "deleteSelectedText called with text range not selected");
             return;
         }
 

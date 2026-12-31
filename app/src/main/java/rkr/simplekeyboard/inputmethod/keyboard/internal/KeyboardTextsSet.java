@@ -130,7 +130,7 @@ public final class KeyboardTextsSet {
         if (prefix.equals(PREFIX_TEXT)) {
             sb.append(getText(name));
         } else { // PREFIX_RESOURCE
-            final int resId = mResources.getIdentifier(name, "string", mResourcePackageName);
+            final int resId = mResources.getIdentifier("securesimplekeyboard_" + name, "string", mResourcePackageName);
             sb.append(mResources.getString(resId));
         }
         return end - 1;

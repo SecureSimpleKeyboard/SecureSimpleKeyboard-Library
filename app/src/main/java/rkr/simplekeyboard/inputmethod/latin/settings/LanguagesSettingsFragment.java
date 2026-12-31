@@ -26,7 +26,6 @@ import android.preference.Preference;
 import android.preference.PreferenceCategory;
 import android.preference.PreferenceFragment;
 import android.preference.PreferenceGroup;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -72,7 +71,7 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
         RichInputMethodManager.init(getActivity());
         mRichImm = RichInputMethodManager.getInstance();
 
-        addPreferencesFromResource(R.xml.empty_settings);
+        addPreferencesFromResource(R.xml.securesimplekeyboard_empty_settings);
 
         setHasOptionsMenu(true);
     }
@@ -92,13 +91,13 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
 
     @Override
     public void onCreateOptionsMenu(final Menu menu, final MenuInflater inflater) {
-        inflater.inflate(R.menu.remove_language, menu);
-        inflater.inflate(R.menu.add_language, menu);
+        inflater.inflate(R.menu.securesimplekeyboard_remove_language, menu);
+        inflater.inflate(R.menu.securesimplekeyboard_add_language, menu);
 
-        MenuItem addLanguageMenuItem = menu.findItem(R.id.action_add_language);
+        MenuItem addLanguageMenuItem = menu.findItem(R.id.securesimplekeyboard_action_add_language);
         MenuItemIconColorCompat.matchMenuIconColor(mView, addLanguageMenuItem,
                 getActivity().getActionBar());
-        MenuItem removeLanguageMenuItem = menu.findItem(R.id.action_remove_language);
+        MenuItem removeLanguageMenuItem = menu.findItem(R.id.securesimplekeyboard_action_remove_language);
         MenuItemIconColorCompat.matchMenuIconColor(mView, removeLanguageMenuItem,
                 getActivity().getActionBar());
     }
@@ -106,9 +105,9 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
     @Override
     public boolean onOptionsItemSelected(final MenuItem item) {
         final int itemId = item.getItemId();
-        if (itemId == R.id.action_add_language) {
+        if (itemId == R.id.securesimplekeyboard_action_add_language) {
             showAddLanguagePopup();
-        } else if (itemId == R.id.action_remove_language) {
+        } else if (itemId == R.id.securesimplekeyboard_action_remove_language) {
             showRemoveLanguagePopup();
         }
         return super.onOptionsItemSelected(item);
@@ -117,7 +116,7 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
     @Override
     public void onPrepareOptionsMenu (Menu menu) {
         if (mUsedLocaleNames != null) {
-            menu.findItem(R.id.action_remove_language).setVisible(mUsedLocaleNames.length > 1);
+            menu.findItem(R.id.securesimplekeyboard_action_remove_language).setVisible(mUsedLocaleNames.length > 1);
         }
     }
 
@@ -130,7 +129,7 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
         group.removeAll();
 
         final PreferenceCategory languageCategory = new PreferenceCategory(context);
-        languageCategory.setTitle(R.string.user_languages);
+        languageCategory.setTitle(R.string.securesimplekeyboard_user_languages);
         group.addPreference(languageCategory);
 
         final Comparator<Locale> comparator = new LocaleUtils.LocaleComparator();
@@ -154,9 +153,6 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
 
         for (final Subtype subtype : subtypes) {
             if (DEBUG_SUBTYPE_ID) {
-                Log.d(TAG, String.format("Enabled subtype: %-6s 0x%08x %11d %s",
-                        subtype.getLocale(), subtype.hashCode(), subtype.hashCode(),
-                        subtype.getName()));
             }
             locales.add(subtype.getLocaleObject());
         }
@@ -235,7 +231,7 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
      * Show the popup to add a new language.
      */
     private void showAddLanguagePopup() {
-        showMultiChoiceDialog(mUnusedLocaleNames, R.string.add_language, R.string.add, true,
+        showMultiChoiceDialog(mUnusedLocaleNames, R.string.securesimplekeyboard_add_language, R.string.securesimplekeyboard_add, true,
                 new OnMultiChoiceDialogAcceptListener() {
                     @Override
                     public void onClick(boolean[] checkedItems) {
@@ -261,7 +257,7 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
      * Show the popup to remove an existing language.
      */
     private void showRemoveLanguagePopup() {
-        showMultiChoiceDialog(mUsedLocaleNames, R.string.remove_language, R.string.remove, false,
+        showMultiChoiceDialog(mUsedLocaleNames, R.string.securesimplekeyboard_remove_language, R.string.securesimplekeyboard_remove, false,
                 new OnMultiChoiceDialogAcceptListener() {
                     @Override
                     public void onClick(boolean[] checkedItems) {

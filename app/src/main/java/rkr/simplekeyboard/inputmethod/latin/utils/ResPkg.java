@@ -8,6 +8,6 @@ public final class ResPkg {
     private ResPkg() {}
 
     public static String of(final Resources res) {
-        return res.getResourcePackageName(R.string.english_ime_name);
+        return res.getResourcePackageName(R.string.securesimplekeyboard_english_ime_name);
     }
 }

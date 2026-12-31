@@ -19,48 +19,48 @@
 -->
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
-    <style name="KeyboardTheme.LXX_Light_Border">
-        <item name="inputViewStyle">@style/InputView</item>
-        <item name="keyboardStyle">@style/Keyboard.LXX_Light_Border</item>
-        <item name="keyboardViewStyle">@style/KeyboardView.LXX_Light_Border</item>
-        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.LXX_Light_Border</item>
-        <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.LXX_Light</item>
-        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.LXX_Light</item>
-        <item name="functionalTextColor">@color/key_functional_text_color_lxx_light</item>
-        <item name="popupPanelBackgroundColor">@color/background_secondary_lxx_light</item>
-        <item name="keyPressedBackgroundColor">@color/key_background_pressed_lxx_light</item>
-        <item name="keyNormalBackgroundColor">@color/key_background_normal_lxx_light</item>
+    <style name="securesimplekeyboard_KeyboardTheme.LXX_Light_Border">
+        <item name="securesimplekeyboard_inputViewStyle">@style/securesimplekeyboard_InputView</item>
+        <item name="securesimplekeyboard_keyboardStyle">@style/securesimplekeyboard_Keyboard.LXX_Light_Border</item>
+        <item name="securesimplekeyboard_keyboardViewStyle">@style/securesimplekeyboard_KeyboardView.LXX_Light_Border</item>
+        <item name="securesimplekeyboard_mainKeyboardViewStyle">@style/securesimplekeyboard_MainKeyboardView.LXX_Light_Border</item>
+        <item name="securesimplekeyboard_moreKeysKeyboardStyle">@style/securesimplekeyboard_MoreKeysKeyboard.LXX_Light</item>
+        <item name="securesimplekeyboard_moreKeysKeyboardViewStyle">@style/securesimplekeyboard_MoreKeysKeyboardView.LXX_Light</item>
+        <item name="securesimplekeyboard_functionalTextColor">@color/securesimplekeyboard_key_functional_text_color_lxx_light</item>
+        <item name="securesimplekeyboard_popupPanelBackgroundColor">@color/securesimplekeyboard_background_secondary_lxx_light</item>
+        <item name="securesimplekeyboard_keyPressedBackgroundColor">@color/securesimplekeyboard_key_background_pressed_lxx_light</item>
+        <item name="securesimplekeyboard_keyNormalBackgroundColor">@color/securesimplekeyboard_key_background_normal_lxx_light</item>
     </style>
     <style
-        name="Keyboard.LXX_Light_Border"
-        parent="Keyboard"
+        name="securesimplekeyboard_Keyboard.LXX_Light_Border"
+        parent="securesimplekeyboard_Keyboard"
     >
     </style>
     <style
-        name="KeyboardView.LXX_Light_Border"
-        parent="KeyboardView"
+        name="securesimplekeyboard_KeyboardView.LXX_Light_Border"
+        parent="securesimplekeyboard_KeyboardView"
     >
-        <item name="android:background">@color/background_lxx_light</item>
-        <item name="keyBackground">@drawable/btn_keyboard_key_border</item>
-        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_border</item>
-        <item name="spacebarBackground">@drawable/btn_keyboard_key_border</item>
-        <item name="keyTextColor">@color/key_text_color_lxx_light</item>
-        <item name="keyTextInactivatedColor">@color/key_text_inactive_color_lxx_light</item>
-        <item name="keyHintLetterColor">@color/key_hint_letter_color_lxx_light</item>
-        <item name="keyHintLabelColor">@color/key_text_inactive_color_lxx_light</item>
-        <item name="keyShiftedLetterHintInactivatedColor">@color/key_text_inactive_color_lxx_light</item>
-        <item name="keyShiftedLetterHintActivatedColor">@color/key_text_color_lxx_light</item>
-        <item name="keyPreviewTextColor">@color/key_text_color_lxx_light</item>
-        <item name="languageOnSpacebarTextColor">@color/key_text_inactive_color_lxx_light</item>
+        <item name="android:background">@color/securesimplekeyboard_background_lxx_light</item>
+        <item name="securesimplekeyboard_keyBackground">@drawable/securesimplekeyboard_btn_keyboard_key_border</item>
+        <item name="securesimplekeyboard_functionalKeyBackground">@drawable/securesimplekeyboard_btn_keyboard_key_border</item>
+        <item name="securesimplekeyboard_spacebarBackground">@drawable/securesimplekeyboard_btn_keyboard_key_border</item>
+        <item name="securesimplekeyboard_keyTextColor">@color/securesimplekeyboard_key_text_color_lxx_light</item>
+        <item name="securesimplekeyboard_keyTextInactivatedColor">@color/securesimplekeyboard_key_text_inactive_color_lxx_light</item>
+        <item name="securesimplekeyboard_keyHintLetterColor">@color/securesimplekeyboard_key_hint_letter_color_lxx_light</item>
+        <item name="securesimplekeyboard_keyHintLabelColor">@color/securesimplekeyboard_key_text_inactive_color_lxx_light</item>
+        <item name="securesimplekeyboard_keyShiftedLetterHintInactivatedColor">@color/securesimplekeyboard_key_text_inactive_color_lxx_light</item>
+        <item name="securesimplekeyboard_keyShiftedLetterHintActivatedColor">@color/securesimplekeyboard_key_text_color_lxx_light</item>
+        <item name="securesimplekeyboard_keyPreviewTextColor">@color/securesimplekeyboard_key_text_color_lxx_light</item>
+        <item name="securesimplekeyboard_languageOnSpacebarTextColor">@color/securesimplekeyboard_key_text_inactive_color_lxx_light</item>
     </style>
     <style
-        name="MainKeyboardView.LXX_Light_Border"
-        parent="KeyboardView.LXX_Light_Border"
+        name="securesimplekeyboard_MainKeyboardView.LXX_Light_Border"
+        parent="securesimplekeyboard_KeyboardView.LXX_Light_Border"
     >
-        <item name="keyPreviewBackground">@drawable/keyboard_key_feedback_background</item>
-        <item name="keyPreviewHeight">@dimen/config_key_preview_height_lxx</item>
-        <item name="keyPreviewWidth">@dimen/config_key_preview_width_lxx</item>
-        <item name="keyPreviewOffset">@dimen/config_key_preview_offset_lxx</item>
-        <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss_lxx</item>
+        <item name="securesimplekeyboard_keyPreviewBackground">@drawable/securesimplekeyboard_keyboard_key_feedback_background</item>
+        <item name="securesimplekeyboard_keyPreviewHeight">@dimen/securesimplekeyboard_config_key_preview_height_lxx</item>
+        <item name="securesimplekeyboard_keyPreviewWidth">@dimen/securesimplekeyboard_config_key_preview_width_lxx</item>
+        <item name="securesimplekeyboard_keyPreviewOffset">@dimen/securesimplekeyboard_config_key_preview_offset_lxx</item>
+        <item name="securesimplekeyboard_keyPreviewDismissAnimator">@anim/securesimplekeyboard_key_preview_dismiss_lxx</item>
     </style>
 </resources>

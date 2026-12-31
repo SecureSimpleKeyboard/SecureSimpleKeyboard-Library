@@ -19,154 +19,154 @@
 -->
 
 <resources>
-    <declare-styleable name="KeyboardTheme">
+    <declare-styleable name="securesimplekeyboard_KeyboardTheme">
         <!-- InputView style -->
-        <attr name="inputViewStyle" format="reference" />
+        <attr name="securesimplekeyboard_inputViewStyle" format="reference" />
         <!-- Keyboard style -->
-        <attr name="keyboardStyle" format="reference" />
+        <attr name="securesimplekeyboard_keyboardStyle" format="reference" />
         <!-- KeyboardView style -->
-        <attr name="keyboardViewStyle" format="reference" />
+        <attr name="securesimplekeyboard_keyboardViewStyle" format="reference" />
         <!-- MainKeyboardView style -->
-        <attr name="mainKeyboardViewStyle" format="reference" />
+        <attr name="securesimplekeyboard_mainKeyboardViewStyle" format="reference" />
         <!-- MoreKeysKeyboard style -->
-        <attr name="moreKeysKeyboardStyle" format="reference" />
+        <attr name="securesimplekeyboard_moreKeysKeyboardStyle" format="reference" />
         <!-- MoreKeysKeyboardView style -->
-        <attr name="moreKeysKeyboardViewStyle" format="reference" />
-        <attr name="popupPanelBackgroundColor" format="color" />
-        <attr name="keyPressedBackgroundColor" format="color" />
-        <attr name="keyNormalBackgroundColor" format="color" />
+        <attr name="securesimplekeyboard_moreKeysKeyboardViewStyle" format="reference" />
+        <attr name="securesimplekeyboard_popupPanelBackgroundColor" format="color" />
+        <attr name="securesimplekeyboard_keyPressedBackgroundColor" format="color" />
+        <attr name="securesimplekeyboard_keyNormalBackgroundColor" format="color" />
     </declare-styleable>
 
-    <declare-styleable name="KeyboardView">
+    <declare-styleable name="securesimplekeyboard_KeyboardView">
         <!-- Background image for the key. This image needs to be a
             {@link android.graphics.drawable.StateListDrawable}, with the following possible states:
              normal, pressed, checkable, checkable+pressed, checkable+checked,
              checkable+checked+pressed. -->
-        <attr name="keyBackground" format="reference" />
+        <attr name="securesimplekeyboard_keyBackground" format="reference" />
         <!-- Background image for the functional key. This image needs to be a
              {@link android.graphics.drawable.StateListDrawable}, with the following possible
              states: normal, pressed. -->
-        <attr name="functionalKeyBackground" format="reference" />
+        <attr name="securesimplekeyboard_functionalKeyBackground" format="reference" />
         <!-- Background image for the spacebar.  This image needs to be a
              {@link android.graphics.drawable.StateListDrawable}, with the following possible
              states: normal, pressed. -->
-        <attr name="spacebarBackground" format="reference" />
-        <attr name="keyHintLetterPadding" format="dimension" />
+        <attr name="securesimplekeyboard_spacebarBackground" format="reference" />
+        <attr name="securesimplekeyboard_keyHintLetterPadding" format="dimension" />
         <!-- Bottom padding of popup hint letter to the edge of the key.-->
-        <attr name="keyShiftedLetterHintPadding" format="dimension" />
+        <attr name="securesimplekeyboard_keyShiftedLetterHintPadding" format="dimension" />
         <!-- Blur radius of key text shadow. -->
-        <attr name="keyTextShadowRadius" format="float" />
+        <attr name="securesimplekeyboard_keyTextShadowRadius" format="float" />
 
         <!-- Amount to offset the touch Y coordinate by, for bias correction. -->
-        <attr name="verticalCorrection" format="dimension" />
+        <attr name="securesimplekeyboard_verticalCorrection" format="dimension" />
     </declare-styleable>
 
-    <declare-styleable name="MainKeyboardView">
+    <declare-styleable name="securesimplekeyboard_MainKeyboardView">
         <!-- Size of the text for spacebar language label, in the proportion of key height. -->
-        <attr name="languageOnSpacebarTextRatio" format="fraction" />
-        <attr name="languageOnSpacebarTextColor" format="color" />
+        <attr name="securesimplekeyboard_languageOnSpacebarTextRatio" format="fraction" />
+        <attr name="securesimplekeyboard_languageOnSpacebarTextColor" format="color" />
         <!-- Fadeout animator for spacebar language label. -->
-        <attr name="languageOnSpacebarFinalAlpha" format="integer" />
+        <attr name="securesimplekeyboard_languageOnSpacebarFinalAlpha" format="integer" />
         <!-- Fadeout and fadein animator for altCodeWhileTyping keys. -->
-        <attr name="altCodeKeyWhileTypingFadeoutAnimator" format="reference" />
-        <attr name="altCodeKeyWhileTypingFadeinAnimator" format="reference" />
+        <attr name="securesimplekeyboard_altCodeKeyWhileTypingFadeoutAnimator" format="reference" />
+        <attr name="securesimplekeyboard_altCodeKeyWhileTypingFadeinAnimator" format="reference" />
         <!-- Key detection hysteresis distance. -->
-        <attr name="keyHysteresisDistance" format="dimension" />
+        <attr name="securesimplekeyboard_keyHysteresisDistance" format="dimension" />
         <!-- Key detection hysteresis distance for shift/symbols sliding input. -->
-        <attr name="keyHysteresisDistanceForSlidingModifier" format="dimension" />
+        <attr name="securesimplekeyboard_keyHysteresisDistanceForSlidingModifier" format="dimension" />
         <!-- Touch noise threshold time in millisecond -->
-        <attr name="touchNoiseThresholdTime" format="integer" />
+        <attr name="securesimplekeyboard_touchNoiseThresholdTime" format="integer" />
         <!-- Touch noise threshold distance in millimeter -->
-        <attr name="touchNoiseThresholdDistance" format="dimension" />
+        <attr name="securesimplekeyboard_touchNoiseThresholdDistance" format="dimension" />
         <!-- Enable key selection by dragging finger -->
-        <attr name="keySelectionByDraggingFinger" format="boolean" />
+        <attr name="securesimplekeyboard_keySelectionByDraggingFinger" format="boolean" />
         <!-- Key repeat start timeout -->
-        <attr name="keyRepeatStartTimeout" format="integer" />
+        <attr name="securesimplekeyboard_keyRepeatStartTimeout" format="integer" />
         <!-- Key repeat interval in millisecond. -->
-        <attr name="keyRepeatInterval" format="integer" />
+        <attr name="securesimplekeyboard_keyRepeatInterval" format="integer" />
         <!-- Long press timeout of shift key to shift lock in millisecond. -->
-        <attr name="longPressShiftLockTimeout" format="integer" />
+        <attr name="securesimplekeyboard_longPressShiftLockTimeout" format="integer" />
         <!-- Ignore special key timeout while typing in millisecond. -->
-        <attr name="ignoreAltCodeKeyTimeout" format="integer" />
+        <attr name="securesimplekeyboard_ignoreAltCodeKeyTimeout" format="integer" />
         <!-- Background resource for key press feedback.-->
-        <attr name="keyPreviewBackground" format="reference" />
+        <attr name="securesimplekeyboard_keyPreviewBackground" format="reference" />
         <!-- Vertical offset of the key press feedback from the key. -->
-        <attr name="keyPreviewOffset" format="dimension" />
+        <attr name="securesimplekeyboard_keyPreviewOffset" format="dimension" />
         <!-- Height of the key press feedback popup. -->
-        <attr name="keyPreviewHeight" format="dimension" />
+        <attr name="securesimplekeyboard_keyPreviewHeight" format="dimension" />
         <!-- Min width of the key press feedback popup. -->
-        <attr name="keyPreviewWidth" format="dimension" />
+        <attr name="securesimplekeyboard_keyPreviewWidth" format="dimension" />
         <!-- TODO: consolidate key preview linger timeout with the key preview animation parameters. -->
         <!-- Delay after key releasing and key press feedback dismissing in millisecond -->
-        <attr name="keyPreviewLingerTimeout" format="integer" />
+        <attr name="securesimplekeyboard_keyPreviewLingerTimeout" format="integer" />
         <!-- Key preview dismiss animator -->
-        <attr name="keyPreviewDismissAnimator" format="reference" />
+        <attr name="securesimplekeyboard_keyPreviewDismissAnimator" format="reference" />
         <!-- Layout resource for more keys keyboard -->
-        <attr name="moreKeysKeyboardLayout" format="reference" />
-        <attr name="backgroundDimAlpha" format="integer" />
+        <attr name="securesimplekeyboard_moreKeysKeyboardLayout" format="reference" />
+        <attr name="securesimplekeyboard_backgroundDimAlpha" format="integer" />
         <!-- More keys keyboard will shown at touched point. -->
-        <attr name="showMoreKeysKeyboardAtTouchedPoint" format="boolean" />
+        <attr name="securesimplekeyboard_showMoreKeysKeyboardAtTouchedPoint" format="boolean" />
     </declare-styleable>
 
-    <declare-styleable name="MoreKeysKeyboardView">
+    <declare-styleable name="securesimplekeyboard_MoreKeysKeyboardView">
     </declare-styleable>
 
-    <declare-styleable name="Keyboard">
+    <declare-styleable name="securesimplekeyboard_Keyboard">
         <!-- Keyboard top, bottom, left, right edges paddings, in pixels or in the propotion of
              keyboard height. -->
-        <attr name="keyboardTopPadding" format="dimension|fraction" />
-        <attr name="keyboardBottomPadding" format="dimension|fraction" />
-        <attr name="keyboardLeftPadding" format="dimension|fraction" />
-        <attr name="keyboardRightPadding" format="dimension|fraction" />
+        <attr name="securesimplekeyboard_keyboardTopPadding" format="dimension|fraction" />
+        <attr name="securesimplekeyboard_keyboardBottomPadding" format="dimension|fraction" />
+        <attr name="securesimplekeyboard_keyboardLeftPadding" format="dimension|fraction" />
+        <attr name="securesimplekeyboard_keyboardRightPadding" format="dimension|fraction" />
         <!-- Default height of a row (key height + vertical gap), in pixels or in the proportion of
              keyboard height. -->
-        <attr name="rowHeight" format="dimension|fraction" />
+        <attr name="securesimplekeyboard_rowHeight" format="dimension|fraction" />
         <!-- Default horizontal gap between keys, in the proportion of keyboard width. -->
-        <attr name="horizontalGap" format="fraction" />
+        <attr name="securesimplekeyboard_horizontalGap" format="fraction" />
         <!-- Default vertical gap between rows of keys, in the proportion of keyboard height. -->
-        <attr name="verticalGap" format="fraction" />
+        <attr name="securesimplekeyboard_verticalGap" format="fraction" />
         <!-- Extra height used for rows. This doesn't impact the size of paddings or gap. -->
-        <attr name="bonusHeight" format="fraction" />
+        <attr name="securesimplekeyboard_bonusHeight" format="fraction" />
         <!-- More keys keyboard layout template -->
-        <attr name="moreKeysTemplate" format="reference" />
+        <attr name="securesimplekeyboard_moreKeysTemplate" format="reference" />
         <!-- Icon set for key top and key preview. These should be aligned with
              {@link rkr.simplekeyboard.inputmethod.keyboard.internal.KeyboardIconsSet#NAMES_AND_ATTR_IDS} -->
-        <attr name="iconShiftKey" format="reference" />
-        <attr name="iconDeleteKey" format="reference" />
-        <attr name="iconSettingsKey" format="reference" />
-        <attr name="iconPasteKey" format="reference" />
-        <attr name="iconSpaceKey" format="reference" />
-        <attr name="iconEnterKey" format="reference" />
-        <attr name="iconGoKey" format="reference" />
-        <attr name="iconSearchKey" format="reference" />
-        <attr name="iconSendKey" format="reference" />
-        <attr name="iconNextKey" format="reference" />
-        <attr name="iconDoneKey" format="reference" />
-        <attr name="iconPreviousKey" format="reference" />
-        <attr name="iconTabKey" format="reference" />
-        <attr name="iconSpaceKeyForNumberLayout" format="reference" />
-        <attr name="iconShiftKeyShifted" format="reference" />
-        <attr name="iconLanguageSwitchKey" format="reference" />
-        <attr name="iconZwnjKey" format="reference" />
-        <attr name="iconZwjKey" format="reference" />
+        <attr name="securesimplekeyboard_iconShiftKey" format="reference" />
+        <attr name="securesimplekeyboard_iconDeleteKey" format="reference" />
+        <attr name="securesimplekeyboard_iconSettingsKey" format="reference" />
+        <attr name="securesimplekeyboard_iconPasteKey" format="reference" />
+        <attr name="securesimplekeyboard_iconSpaceKey" format="reference" />
+        <attr name="securesimplekeyboard_iconEnterKey" format="reference" />
+        <attr name="securesimplekeyboard_iconGoKey" format="reference" />
+        <attr name="securesimplekeyboard_iconSearchKey" format="reference" />
+        <attr name="securesimplekeyboard_iconSendKey" format="reference" />
+        <attr name="securesimplekeyboard_iconNextKey" format="reference" />
+        <attr name="securesimplekeyboard_iconDoneKey" format="reference" />
+        <attr name="securesimplekeyboard_iconPreviousKey" format="reference" />
+        <attr name="securesimplekeyboard_iconTabKey" format="reference" />
+        <attr name="securesimplekeyboard_iconSpaceKeyForNumberLayout" format="reference" />
+        <attr name="securesimplekeyboard_iconShiftKeyShifted" format="reference" />
+        <attr name="securesimplekeyboard_iconLanguageSwitchKey" format="reference" />
+        <attr name="securesimplekeyboard_iconZwnjKey" format="reference" />
+        <attr name="securesimplekeyboard_iconZwjKey" format="reference" />
     </declare-styleable>
 
-    <declare-styleable name="Keyboard_Key">
+    <declare-styleable name="securesimplekeyboard_Keyboard_Key">
         <!-- The alternate unicode value that this key outputs while typing.
              Code value represented in hexadecimal prefixed with "0x" or code value reference using
              "!code/<code_name>" notation. -->
-        <attr name="altCode" format="string" />
+        <attr name="securesimplekeyboard_altCode" format="string" />
         <!-- The keys to display in the more keys keyboard. -->
-        <attr name="moreKeys" format="string" />
+        <attr name="securesimplekeyboard_moreKeys" format="string" />
         <!-- The keys to display in the more keys keyboard in addition to moreKeys.
              The additional more keys are inserted at the '%' markers in the moreKeys if any.
              They are inserted at the head of moreKeys if none.
              If there are remaining entries of additionalMoreKeys even after all '%' markers have
              been replaced, those remaining entries are appended at the end of moreKeys. -->
-        <attr name="additionalMoreKeys" format="string" />
+        <attr name="securesimplekeyboard_additionalMoreKeys" format="string" />
         <!-- Maximum column of more keys keyboard -->
-        <attr name="maxMoreKeysColumn" format="integer" />
-        <attr name="backgroundType" format="enum">
+        <attr name="securesimplekeyboard_maxMoreKeysColumn" format="integer" />
+        <attr name="securesimplekeyboard_backgroundType" format="enum">
             <!-- This should be aligned with
                  {@link rkr.simplekeyboard.inputmethod.keyboard.Key#BACKGROUND_TYPE_NORMAL} etc. -->
             <enum name="empty" value="0" />
@@ -178,7 +178,7 @@
             <enum name="spacebar" value="6" />
         </attr>
         <!-- The key action flags. -->
-        <attr name="keyActionFlags" format="integer">
+        <attr name="securesimplekeyboard_keyActionFlags" format="integer">
             <!-- This should be aligned with
                  {@link rkr.simplekeyboard.inputmethod.keyboard.Key#ACTION_FLAGS_IS_REPEATABLE} etc. -->
             <flag name="isRepeatable" value="0x01" />
@@ -187,13 +187,13 @@
             <flag name="enableLongPress" value="0x08" />
         </attr>
         <!-- The label, icon to display on the key. And code, outputText of the key. -->
-        <attr name="keySpec" format="string" />
+        <attr name="securesimplekeyboard_keySpec" format="string" />
         <!-- The hint label to display on the key in conjunction with the label. -->
-        <attr name="keyHintLabel" format="string" />
+        <attr name="securesimplekeyboard_keyHintLabel" format="string" />
         <!-- The vertical adjustment of key hint label in proportion to its height. -->
-        <attr name="keyHintLabelVerticalAdjustment" format="fraction" />
+        <attr name="securesimplekeyboard_keyHintLabelVerticalAdjustment" format="fraction" />
         <!-- The key label flags. -->
-        <attr name="keyLabelFlags" format="integer">
+        <attr name="securesimplekeyboard_keyLabelFlags" format="integer">
             <!-- This should be aligned with
                  {@link rkr.simplekeyboard.inputmethod.keyboard.Key#LABEL_FLAGS_FONT_NORMAL} etc. -->
             <flag name="alignHintLabelToBottom" value="0x02" />
@@ -229,22 +229,22 @@
             <flag name="disableAdditionalMoreKeys" value="0x80000000" />
         </attr>
         <!-- The key style to specify a set of key attributes defined by <key_style/> -->
-        <attr name="keyStyle" format="string" />
+        <attr name="securesimplekeyboard_keyStyle" format="string" />
         <!-- Width of the key, in the proportion of keyboard width.
              If the value is fillRight, the actual key width will be determined to fill out the
              area up to the right edge of the keyboard. -->
         <!-- This should be aligned with
              {@link rkr.simplekeyboard.inputmethod.keyboard.internal.KeyboardRow#KEYWIDTH_FILL_RIGHT}. -->
-        <attr name="keyWidth" format="fraction|enum">
+        <attr name="securesimplekeyboard_keyWidth" format="fraction|enum">
             <enum name="fillRight" value="-1" />
         </attr>
         <!-- The X-coordinate of upper right corner of this key including horizontal gap, in the
              proportion of keyboard width.
              If the value is negative, the origin is the right edge of the keyboard. -->
-        <attr name="keyXPos" format="fraction" />
+        <attr name="securesimplekeyboard_keyXPos" format="fraction" />
 
         <!-- Key top visual attributes -->
-        <attr name="keyTypeface" format="enum">
+        <attr name="securesimplekeyboard_keyTypeface" format="enum">
             <!-- This should be aligned with {@link android.graphics.Typeface#NORMAL} etc. -->
             <enum name="normal" value="0" />
             <enum name="bold" value="1" />
@@ -253,58 +253,58 @@
         </attr>
         <!-- Size of the text for one letter keys. If specified as fraction, the text size is
              measured in the proportion of key height. -->
-        <attr name="keyLetterSize" format="dimension|fraction" />
+        <attr name="securesimplekeyboard_keyLetterSize" format="dimension|fraction" />
         <!-- Size of the text for keys with multiple letters. If specified as fraction, the text
              size is measured in the proportion of key height. -->
-        <attr name="keyLabelSize" format="dimension|fraction" />
+        <attr name="securesimplekeyboard_keyLabelSize" format="dimension|fraction" />
         <!-- Large size of the text for one letter keys, in the proportion of key height. -->
-        <attr name="keyLargeLetterRatio" format="fraction" />
+        <attr name="securesimplekeyboard_keyLargeLetterRatio" format="fraction" />
         <!-- Size of the text for hint letter (= one character hint label), in the proportion of
              key height. -->
-        <attr name="keyHintLetterRatio" format="fraction" />
+        <attr name="securesimplekeyboard_keyHintLetterRatio" format="fraction" />
         <!-- Size of the text for hint label, in the proportion of key height. -->
-        <attr name="keyHintLabelRatio" format="fraction" />
+        <attr name="securesimplekeyboard_keyHintLabelRatio" format="fraction" />
         <!-- Size of the text for shifted letter hint, in the proportion of key height. -->
-        <attr name="keyShiftedLetterHintRatio" format="fraction" />
+        <attr name="securesimplekeyboard_keyShiftedLetterHintRatio" format="fraction" />
         <!-- The label's horizontal offset to the center of the key. Negative is to left and
              positive is to right. The value is in proportion of the width of
              {@link rkr.simplekeyboard.inputmethod.utils.TypefaceUtils#KEY_LABEL_REFERENCE_CHAR}. -->
-        <attr name="keyLabelOffCenterRatio" format="fraction" />
+        <attr name="securesimplekeyboard_keyLabelOffCenterRatio" format="fraction" />
         <!-- The hint label's horizontal offset to the center of the key. Negative is to left and
              positive is to right. The value is in proportion of the width of
              {@link rkr.simplekeyboard.inputmethod.utils.TypefaceUtils#KEY_LABEL_REFERENCE_CHAR}. -->
-        <attr name="keyHintLabelOffCenterRatio" format="fraction" />
+        <attr name="securesimplekeyboard_keyHintLabelOffCenterRatio" format="fraction" />
         <!-- Color to use for the label in a key. -->
-        <attr name="keyTextColor" format="color" />
-        <attr name="keyTextShadowColor" format="color" />
+        <attr name="securesimplekeyboard_keyTextColor" format="color" />
+        <attr name="securesimplekeyboard_keyTextShadowColor" format="color" />
         <!-- Color to use for the label in a key when in inactivated state. -->
-        <attr name="keyTextInactivatedColor" format="color" />
+        <attr name="securesimplekeyboard_keyTextInactivatedColor" format="color" />
         <!-- Color to use for the label in a key that has followFunctionalTextColor keyLabelFlags. -->
-        <attr name="functionalTextColor" format="color" />
+        <attr name="securesimplekeyboard_functionalTextColor" format="color" />
         <!-- Key hint letter (= one character hint label) color -->
-        <attr name="keyHintLetterColor" format="color" />
+        <attr name="securesimplekeyboard_keyHintLetterColor" format="color" />
         <!-- Key hint label color -->
-        <attr name="keyHintLabelColor" format="color" />
+        <attr name="securesimplekeyboard_keyHintLabelColor" format="color" />
         <!-- Shifted letter hint colors -->
-        <attr name="keyShiftedLetterHintInactivatedColor" format="color" />
-        <attr name="keyShiftedLetterHintActivatedColor" format="color" />
+        <attr name="securesimplekeyboard_keyShiftedLetterHintInactivatedColor" format="color" />
+        <attr name="securesimplekeyboard_keyShiftedLetterHintActivatedColor" format="color" />
 
         <!-- Key preview visual parameters -->
         <!-- The text color for key press feedback. -->
-        <attr name="keyPreviewTextColor" format="color" />
+        <attr name="securesimplekeyboard_keyPreviewTextColor" format="color" />
         <!-- Size of the text for key press feedback popup, in the proportion of key height. -->
-        <attr name="keyPreviewTextRatio" format="fraction" />
+        <attr name="securesimplekeyboard_keyPreviewTextRatio" format="fraction" />
     </declare-styleable>
 
-    <declare-styleable name="Keyboard_Include">
-        <attr name="keyboardLayout" format="reference" />
+    <declare-styleable name="securesimplekeyboard_Keyboard_Include">
+        <attr name="securesimplekeyboard_keyboardLayout" format="reference" />
     </declare-styleable>
 
-    <declare-styleable name="Keyboard_Case">
-        <attr name="keyboardLayoutSet" format="string" />
+    <declare-styleable name="securesimplekeyboard_Keyboard_Case">
+        <attr name="securesimplekeyboard_keyboardLayoutSet" format="string" />
         <!-- This should be aligned with
              {@link rkr.simplekeyboard.inputmethod.keyboard.KeyboardId#ELEMENT_ALPHABET} etc. -->
-        <attr name="keyboardLayoutSetElement" format="enum|string">
+        <attr name="securesimplekeyboard_keyboardLayoutSetElement" format="enum|string">
             <enum name="alphabet" value="0" />
             <enum name="alphabetManualShifted" value="1" />
             <enum name="alphabetAutomaticShifted" value="2" />
@@ -317,7 +317,7 @@
         </attr>
         <!-- This should be aligned with
              {@link rkr.simplekeyboard.inputmethod.keyboard.KeyboardTheme#THEME_ID_ICS} etc. -->
-        <attr name="keyboardTheme" format="enum|string">
+        <attr name="securesimplekeyboard_keyboardTheme" format="enum|string">
             <enum name="LXXLightBorder" value="1" />
             <enum name="LXXDarkBorder" value="2" />
             <enum name="LXXLight" value="3" />
@@ -327,7 +327,7 @@
         </attr>
         <!-- This should be aligned with
              {@link rkr.simplekeyboard.inputmethod.keyboard.KeyboardId#MODE_TEXT} etc. -->
-        <attr name="mode" format="enum|string">
+        <attr name="securesimplekeyboard_mode" format="enum|string">
             <enum name="text" value="0" />
             <enum name="url" value="1" />
             <enum name="email" value="2" />
@@ -335,13 +335,13 @@
             <enum name="phone" value="4" />
             <enum name="number" value="5" />
         </attr>
-        <attr name="navigateNext" format="boolean" />
-        <attr name="navigatePrevious" format="boolean" />
-        <attr name="passwordInput" format="boolean" />
-        <attr name="clobberSettingsKey" format="boolean" />
-        <attr name="languageSwitchKeyEnabled" format="boolean" />
-        <attr name="isMultiLine" format="boolean" />
-        <attr name="imeAction" format="enum">
+        <attr name="securesimplekeyboard_navigateNext" format="boolean" />
+        <attr name="securesimplekeyboard_navigatePrevious" format="boolean" />
+        <attr name="securesimplekeyboard_passwordInput" format="boolean" />
+        <attr name="securesimplekeyboard_clobberSettingsKey" format="boolean" />
+        <attr name="securesimplekeyboard_languageSwitchKeyEnabled" format="boolean" />
+        <attr name="securesimplekeyboard_isMultiLine" format="boolean" />
+        <attr name="securesimplekeyboard_imeAction" format="enum">
             <!-- This should be aligned with
                  {@link android.view.inputmethod.EditorInfo#IME_ACTION_GO} etc. -->
             <enum name="actionUnspecified" value="0" />
@@ -356,23 +356,23 @@
                  {@link rkr.simplekeyboard.inputmethod.utils.InputTypeUtils#IME_ACTION_CUSTOM_LABEL}. -->
             <enum name="actionCustomLabel" value="0x100" />
         </attr>
-        <attr name="isIconDefined" format="string" />
-        <attr name="localeCode" format="string" />
-        <attr name="languageCode" format="string" />
-        <attr name="countryCode" format="string" />
-        <attr name="showExtraChars" format="boolean" />
-        <attr name="showNumberRow" format="boolean" />
+        <attr name="securesimplekeyboard_isIconDefined" format="string" />
+        <attr name="securesimplekeyboard_localeCode" format="string" />
+        <attr name="securesimplekeyboard_languageCode" format="string" />
+        <attr name="securesimplekeyboard_countryCode" format="string" />
+        <attr name="securesimplekeyboard_showExtraChars" format="boolean" />
+        <attr name="securesimplekeyboard_showNumberRow" format="boolean" />
     </declare-styleable>
 
-    <declare-styleable name="Keyboard_KeyStyle">
-        <attr name="styleName" format="string" />
-        <attr name="parentStyle" format="string" />
+    <declare-styleable name="securesimplekeyboard_Keyboard_KeyStyle">
+        <attr name="securesimplekeyboard_styleName" format="string" />
+        <attr name="securesimplekeyboard_parentStyle" format="string" />
     </declare-styleable>
 
-    <declare-styleable name="KeyboardLayoutSet_Element">
+    <declare-styleable name="securesimplekeyboard_KeyboardLayoutSet_Element">
         <!-- This should be aligned with
              {@link rkr.simplekeyboard.inputmethod.keyboard.KeyboardId#ELEMENT_ALPHABET} etc. -->
-        <attr name="elementName" format="enum">
+        <attr name="securesimplekeyboard_elementName" format="enum">
             <enum name="alphabet" value="0" />
             <enum name="alphabetManualShifted" value="1" />
             <enum name="alphabetAutomaticShifted" value="2" />
@@ -383,14 +383,14 @@
             <enum name="phoneSymbols" value="8"  />
             <enum name="number" value="9"  />
         </attr>
-        <attr name="elementKeyboard" format="reference"/>
+        <attr name="securesimplekeyboard_elementKeyboard" format="reference"/>
         <!-- Indicates if the keyboard layout supports being split or not. false by default -->
-        <attr name="allowRedundantMoreKeys" format="boolean" />
+        <attr name="securesimplekeyboard_allowRedundantMoreKeys" format="boolean" />
     </declare-styleable>
 
-    <declare-styleable name="SeekBarDialogPreference">
-        <attr name="maxValue" format="integer" />
-        <attr name="minValue" format="integer" />
-        <attr name="stepValue" format="integer" />
+    <declare-styleable name="securesimplekeyboard_SeekBarDialogPreference">
+        <attr name="securesimplekeyboard_maxValue" format="integer" />
+        <attr name="securesimplekeyboard_minValue" format="integer" />
+        <attr name="securesimplekeyboard_stepValue" format="integer" />
     </declare-styleable>
 </resources>

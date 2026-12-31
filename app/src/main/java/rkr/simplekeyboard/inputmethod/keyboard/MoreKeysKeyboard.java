@@ -20,7 +20,6 @@ package rkr.simplekeyboard.inputmethod.keyboard;
 
 import android.content.Context;
 import android.graphics.Paint;
-import android.util.Log;
 
 import rkr.simplekeyboard.inputmethod.R;
 import rkr.simplekeyboard.inputmethod.keyboard.internal.KeyboardBuilder;
@@ -97,9 +96,6 @@ public final class MoreKeysKeyboard extends Keyboard {
             if (isMoreKeysFixedColumn) {
                 int requestedNumColumns = Math.min(numKeys, numColumn);
                 if (maxColumns < requestedNumColumns) {
-                    Log.e(TAG, "Keyboard is too small to hold the requested more keys columns: "
-                            + availableWidth + " " + keyPaddedWidth + " " + numKeys + " "
-                            + requestedNumColumns + ". The number of columns was reduced.");
                     mNumColumns = maxColumns;
                 } else {
                     mNumColumns = requestedNumColumns;
@@ -355,7 +351,7 @@ public final class MoreKeysKeyboard extends Keyboard {
                 final float defaultKeyWidth = mParams.mDefaultKeyPaddedWidth
                         - mParams.mHorizontalGap;
                 final float padding = context.getResources().getDimension(
-                        R.dimen.config_more_keys_keyboard_key_horizontal_padding)
+                        R.dimen.securesimplekeyboard_config_more_keys_keyboard_key_horizontal_padding)
                         + (key.hasLabelsInMoreKeys()
                         ? defaultKeyWidth * LABEL_PADDING_RATIO : 0.0f);
                 keyPaddedWidth = getMaxKeyWidth(key, defaultKeyWidth, padding, paintToMeasure)

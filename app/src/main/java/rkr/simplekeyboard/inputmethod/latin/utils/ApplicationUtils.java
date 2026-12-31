@@ -23,7 +23,6 @@ import android.content.Context;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager.NameNotFoundException;
-import android.util.Log;
 
 public final class ApplicationUtils {
     private static final String TAG = ApplicationUtils.class.getSimpleName();
@@ -41,7 +40,6 @@ public final class ApplicationUtils {
                 return ai.labelRes;
             }
         } catch (final NameNotFoundException e) {
-            Log.e(TAG, "Failed to get settings activity title res id.", e);
         }
         return 0;
     }
@@ -59,7 +57,6 @@ public final class ApplicationUtils {
             final PackageInfo info = context.getPackageManager().getPackageInfo(packageName, 0);
             return info.versionName;
         } catch (final NameNotFoundException e) {
-            Log.e(TAG, "Could not find version info.", e);
         }
         return "";
     }
@@ -77,7 +74,6 @@ public final class ApplicationUtils {
             final PackageInfo info = context.getPackageManager().getPackageInfo(packageName, 0);
             return info.versionCode;
         } catch (final NameNotFoundException e) {
-            Log.e(TAG, "Could not find version info.", e);
         }
         return 0;
     }

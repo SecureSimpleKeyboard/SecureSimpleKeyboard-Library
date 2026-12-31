@@ -21,7 +21,6 @@ package rkr.simplekeyboard.inputmethod.keyboard;
 
 import android.content.res.Resources;
 import android.content.res.TypedArray;
-import android.util.Log;
 import android.view.MotionEvent;
 
 import java.util.ArrayList;
@@ -53,17 +52,17 @@ public final class PointerTracker implements PointerTrackerQueue.Element {
 
         public PointerTrackerParams(final TypedArray mainKeyboardViewAttr) {
             mKeySelectionByDraggingFinger = mainKeyboardViewAttr.getBoolean(
-                    R.styleable.MainKeyboardView_keySelectionByDraggingFinger, false);
+                    R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keySelectionByDraggingFinger, false);
             mTouchNoiseThresholdTime = mainKeyboardViewAttr.getInt(
-                    R.styleable.MainKeyboardView_touchNoiseThresholdTime, 0);
+                    R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_touchNoiseThresholdTime, 0);
             mTouchNoiseThresholdDistance = mainKeyboardViewAttr.getDimensionPixelSize(
-                    R.styleable.MainKeyboardView_touchNoiseThresholdDistance, 0);
+                    R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_touchNoiseThresholdDistance, 0);
             mKeyRepeatStartTimeout = mainKeyboardViewAttr.getInt(
-                    R.styleable.MainKeyboardView_keyRepeatStartTimeout, 0);
+                    R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keyRepeatStartTimeout, 0);
             mKeyRepeatInterval = mainKeyboardViewAttr.getInt(
-                    R.styleable.MainKeyboardView_keyRepeatInterval, 0);
+                    R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keyRepeatInterval, 0);
             mLongPressShiftLockTimeout = mainKeyboardViewAttr.getInt(
-                    R.styleable.MainKeyboardView_longPressShiftLockTimeout, 0);
+                    R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_longPressShiftLockTimeout, 0);
         }
     }
 
@@ -205,10 +204,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element {
         // <code>mIsTrackingForActionDisabled</code> should also be taken account of.
         final boolean ignoreModifierKey = mIsInDraggingFinger && key.isModifier();
         if (DEBUG_LISTENER) {
-            Log.d(TAG, String.format("[%d] onPress    : %s%s%s", mPointerId,
-                    (key == null ? "none" : Constants.printableCode(key.getCode())),
-                    ignoreModifierKey ? " ignoreModifier" : "",
-                    repeatCount > 0 ? " repeatCount=" + repeatCount : ""));
         }
         if (ignoreModifierKey) {
             return false;
@@ -230,9 +225,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element {
         if (DEBUG_LISTENER) {
             final String output = code == Constants.CODE_OUTPUT_TEXT
                     ? key.getOutputText() : Constants.printableCode(code);
-            Log.d(TAG, String.format("[%d] onCodeInput: %4d %4d %s%s%s", mPointerId, x, y,
-                    output, ignoreModifierKey ? " ignoreModifier" : "",
-                    altersCode ? " altersCode" : ""));
         }
         if (ignoreModifierKey) {
             return;
@@ -253,9 +245,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element {
         // See the comment at {@link #callListenerOnPressAndCheckKeyboardLayoutChange(Key}}.
         final boolean ignoreModifierKey = mIsInDraggingFinger && key.isModifier();
         if (DEBUG_LISTENER) {
-            Log.d(TAG, String.format("[%d] onRelease  : %s%s%s", mPointerId,
-                    Constants.printableCode(primaryCode),
-                    withSliding ? " sliding" : "", ignoreModifierKey ? " ignoreModifier" : ""));
         }
         if (ignoreModifierKey) {
             return;
@@ -265,7 +254,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element {
 
     private void callListenerOnFinishSlidingInput() {
         if (DEBUG_LISTENER) {
-            Log.d(TAG, String.format("[%d] onFinishSlidingInput", mPointerId));
         }
         sListener.onFinishSlidingInput();
     }
@@ -463,9 +451,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element {
             final int distance = getDistance(x, y, mLastX, mLastY);
             if (distance < sParams.mTouchNoiseThresholdDistance) {
                 if (DEBUG_MODE)
-                    Log.w(TAG, String.format("[%d] onDownEvent:"
-                            + " ignore potential noise: time=%d distance=%d",
-                            mPointerId, deltaT, distance));
+                    {}
                 cancelTrackingForAction();
                 return;
             }
@@ -592,8 +578,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element {
         else if (getActivePointerTrackerCount() > 1
                 && !sPointerTrackerQueue.hasModifierKeyOlderThan(this)) {
             if (DEBUG_MODE) {
-                Log.w(TAG, String.format("[%d] onMoveEvent:"
-                        + " detected sliding finger while multi touching", mPointerId));
             }
             onUpEvent(x, y, eventTime);
             cancelTrackingForAction();
@@ -822,8 +806,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element {
             if (DEBUG_MODE) {
                 final float distanceToEdgeRatio = (float)Math.sqrt(distanceFromKeyEdgeSquared)
                         / (mKeyboard.mMostCommonKeyWidth + mKeyboard.mHorizontalGap);
-                Log.d(TAG, String.format("[%d] isMajorEnoughMoveToBeOnNewKey:"
-                        +" %.2f key width from key edge", mPointerId, distanceToEdgeRatio));
             }
             return true;
         }
@@ -834,9 +816,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element {
                         mKeyboard.mMostCommonKeyHeight + mKeyboard.mVerticalGap);
                 final float lengthFromDownRatio =
                         mBogusMoveEventDetector.getAccumulatedDistanceFromDownKey() / keyDiagonal;
-                Log.d(TAG, String.format("[%d] isMajorEnoughMoveToBeOnNewKey:"
-                        + " %.2f key diagonal from virtual down point",
-                        mPointerId, lengthFromDownRatio));
             }
             return true;
         }
@@ -917,7 +896,5 @@ public final class PointerTracker implements PointerTrackerQueue.Element {
             final long eventTime) {
         final Key key = mKeyDetector.detectHitKey(x, y);
         final String code = (key == null ? "none" : Constants.printableCode(key.getCode()));
-        Log.d(TAG, String.format("[%d]%s%s %4d %4d %5d %s", mPointerId,
-                (mIsTrackingForActionDisabled ? "-" : " "), title, x, y, eventTime, code));
     }
 }

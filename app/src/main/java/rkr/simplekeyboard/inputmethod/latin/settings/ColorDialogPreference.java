@@ -47,7 +47,7 @@ public final class ColorDialogPreference extends DialogPreference
 
     public ColorDialogPreference(final Context context, final AttributeSet attrs) {
         super(context, attrs);
-        setDialogLayoutResource(R.layout.color_dialog);
+        setDialogLayoutResource(R.layout.securesimplekeyboard_color_dialog);
     }
 
     public void setInterface(final ValueProxy proxy) {
@@ -57,22 +57,22 @@ public final class ColorDialogPreference extends DialogPreference
     @Override
     protected View onCreateDialogView() {
         final View view = super.onCreateDialogView();
-        mSeekBarRed = (SeekBar)view.findViewById(R.id.seek_bar_dialog_bar_red);
+        mSeekBarRed = (SeekBar)view.findViewById(R.id.securesimplekeyboard_seek_bar_dialog_bar_red);
         mSeekBarRed.setMax(255);
         mSeekBarRed.setOnSeekBarChangeListener(this);
         mSeekBarRed.getProgressDrawable().setColorFilter(Color.RED, PorterDuff.Mode.SRC_IN);
         mSeekBarRed.getThumb().setColorFilter(Color.RED, PorterDuff.Mode.SRC_IN);
-        mSeekBarGreen = (SeekBar)view.findViewById(R.id.seek_bar_dialog_bar_green);
+        mSeekBarGreen = (SeekBar)view.findViewById(R.id.securesimplekeyboard_seek_bar_dialog_bar_green);
         mSeekBarGreen.setMax(255);
         mSeekBarGreen.setOnSeekBarChangeListener(this);
         mSeekBarGreen.getThumb().setColorFilter(Color.GREEN, PorterDuff.Mode.SRC_IN);
         mSeekBarGreen.getProgressDrawable().setColorFilter(Color.GREEN, PorterDuff.Mode.SRC_IN);
-        mSeekBarBlue = (SeekBar)view.findViewById(R.id.seek_bar_dialog_bar_blue);
+        mSeekBarBlue = (SeekBar)view.findViewById(R.id.securesimplekeyboard_seek_bar_dialog_bar_blue);
         mSeekBarBlue.setMax(255);
         mSeekBarBlue.setOnSeekBarChangeListener(this);
         mSeekBarBlue.getThumb().setColorFilter(Color.BLUE, PorterDuff.Mode.SRC_IN);
         mSeekBarBlue.getProgressDrawable().setColorFilter(Color.BLUE, PorterDuff.Mode.SRC_IN);
-        mValueView = (TextView)view.findViewById(R.id.seek_bar_dialog_value);
+        mValueView = (TextView)view.findViewById(R.id.securesimplekeyboard_seek_bar_dialog_value);
         return view;
     }
 
@@ -89,7 +89,7 @@ public final class ColorDialogPreference extends DialogPreference
     protected void onPrepareDialogBuilder(final AlertDialog.Builder builder) {
         builder.setPositiveButton(android.R.string.ok, this)
                 .setNegativeButton(android.R.string.cancel, this)
-                .setNeutralButton(R.string.button_default, this);
+                .setNeutralButton(R.string.securesimplekeyboard_button_default, this);
     }
 
     @Override

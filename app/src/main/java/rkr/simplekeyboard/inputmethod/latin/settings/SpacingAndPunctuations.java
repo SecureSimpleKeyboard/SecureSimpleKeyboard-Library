@@ -35,11 +35,11 @@ public final class SpacingAndPunctuations {
 
     public SpacingAndPunctuations(final Resources res) {
         mSortedWordSeparators = StringUtils.toSortedCodePointArray(
-                res.getString(R.string.symbols_word_separators));
+                res.getString(R.string.securesimplekeyboard_symbols_word_separators));
         mSortedSentenceTerminators = StringUtils.toSortedCodePointArray(
-                res.getString(R.string.symbols_sentence_terminators));
-        mSentenceSeparator = res.getInteger(R.integer.sentence_separator);
-        mAbbreviationMarker = res.getInteger(R.integer.abbreviation_marker);
+                res.getString(R.string.securesimplekeyboard_symbols_sentence_terminators));
+        mSentenceSeparator = res.getInteger(R.integer.securesimplekeyboard_sentence_separator);
+        mAbbreviationMarker = res.getInteger(R.integer.securesimplekeyboard_abbreviation_marker);
         final Locale locale = res.getConfiguration().locale;
         // Heuristic: we use American Typography rules because it's the most common rules for all
         // English variants. German rules (not "German typography") also have small gotchas.

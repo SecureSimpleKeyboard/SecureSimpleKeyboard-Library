@@ -62,17 +62,17 @@ public final class KeyPreviewDrawParams {
 
     public KeyPreviewDrawParams(final TypedArray mainKeyboardViewAttr) {
         mPreviewOffset = mainKeyboardViewAttr.getDimensionPixelOffset(
-                R.styleable.MainKeyboardView_keyPreviewOffset, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keyPreviewOffset, 0);
         mPreviewHeight = mainKeyboardViewAttr.getDimensionPixelSize(
-                R.styleable.MainKeyboardView_keyPreviewHeight, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keyPreviewHeight, 0);
         mMinPreviewWidth = mainKeyboardViewAttr.getDimensionPixelSize(
-                R.styleable.MainKeyboardView_keyPreviewWidth, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keyPreviewWidth, 0);
         mPreviewBackgroundResId = mainKeyboardViewAttr.getResourceId(
-                R.styleable.MainKeyboardView_keyPreviewBackground, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keyPreviewBackground, 0);
         mLingerTimeout = mainKeyboardViewAttr.getInt(
-                R.styleable.MainKeyboardView_keyPreviewLingerTimeout, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keyPreviewLingerTimeout, 0);
         mDismissAnimatorResId = mainKeyboardViewAttr.getResourceId(
-                R.styleable.MainKeyboardView_keyPreviewDismissAnimator, 0);
+                R.styleable.securesimplekeyboard_MainKeyboardView_securesimplekeyboard_keyPreviewDismissAnimator, 0);
     }
 
     public void setVisibleOffset(final int previewVisibleOffset) {

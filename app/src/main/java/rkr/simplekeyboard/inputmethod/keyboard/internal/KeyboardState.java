@@ -19,7 +19,6 @@
 package rkr.simplekeyboard.inputmethod.keyboard.internal;
 
 import android.text.TextUtils;
-import android.util.Log;
 
 import rkr.simplekeyboard.inputmethod.event.Event;
 import rkr.simplekeyboard.inputmethod.latin.common.Constants;
@@ -98,7 +97,6 @@ public final class KeyboardState {
 
     public void onLoadKeyboard(final int autoCapsFlags, final int recapitalizeMode) {
         if (DEBUG_EVENT) {
-            Log.d(TAG, "onLoadKeyboard: " + stateToString(autoCapsFlags, recapitalizeMode));
         }
         // Reset alphabet shift state.
         mAlphabetShiftState.setShiftLocked(false);
@@ -118,7 +116,6 @@ public final class KeyboardState {
 
     private void setShifted(final int shiftMode) {
         if (DEBUG_INTERNAL_ACTION) {
-            Log.d(TAG, "setShifted: shiftMode=" + shiftModeToString(shiftMode) + " " + this);
         }
         if (!mIsAlphabetMode) return;
         final int prevShiftMode;
@@ -156,7 +153,6 @@ public final class KeyboardState {
 
     private void setShiftLocked(final boolean shiftLocked) {
         if (DEBUG_INTERNAL_ACTION) {
-            Log.d(TAG, "setShiftLocked: shiftLocked=" + shiftLocked + " " + this);
         }
         if (!mIsAlphabetMode) return;
         if (shiftLocked && (!mAlphabetShiftState.isShiftLocked()
@@ -171,8 +167,6 @@ public final class KeyboardState {
 
     private void toggleAlphabetAndSymbols(final int autoCapsFlags, final int recapitalizeMode) {
         if (DEBUG_INTERNAL_ACTION) {
-            Log.d(TAG, "toggleAlphabetAndSymbols: "
-                    + stateToString(autoCapsFlags, recapitalizeMode));
         }
         if (mIsAlphabetMode) {
             mPrevMainKeyboardWasShiftLocked = mAlphabetShiftState.isShiftLocked();
@@ -196,8 +190,6 @@ public final class KeyboardState {
     // when a keyboard layout set doesn't get reloaded in LatinIME.onStartInputViewInternal().
     private void resetKeyboardStateToAlphabet(final int autoCapsFlags, final int recapitalizeMode) {
         if (DEBUG_INTERNAL_ACTION) {
-            Log.d(TAG, "resetKeyboardStateToAlphabet: "
-                    + stateToString(autoCapsFlags, recapitalizeMode));
         }
         if (mIsAlphabetMode) return;
 
@@ -219,7 +211,6 @@ public final class KeyboardState {
 
     private void setAlphabetKeyboard(final int autoCapsFlags, final int recapitalizeMode) {
         if (DEBUG_INTERNAL_ACTION) {
-            Log.d(TAG, "setAlphabetKeyboard: " + stateToString(autoCapsFlags, recapitalizeMode));
         }
 
         mSwitchActions.setAlphabetKeyboard();
@@ -232,7 +223,6 @@ public final class KeyboardState {
 
     private void setSymbolsKeyboard() {
         if (DEBUG_INTERNAL_ACTION) {
-            Log.d(TAG, "setSymbolsKeyboard");
         }
         mSwitchActions.setSymbolsKeyboard();
         mIsAlphabetMode = false;
@@ -245,7 +235,6 @@ public final class KeyboardState {
 
     private void setSymbolsShiftedKeyboard() {
         if (DEBUG_INTERNAL_ACTION) {
-            Log.d(TAG, "setSymbolsShiftedKeyboard");
         }
         mSwitchActions.setSymbolsShiftedKeyboard();
         mIsAlphabetMode = false;
@@ -259,9 +248,6 @@ public final class KeyboardState {
     public void onPressKey(final int code, final boolean isSinglePointer, final int autoCapsFlags,
             final int recapitalizeMode) {
         if (DEBUG_EVENT) {
-            Log.d(TAG, "onPressKey: code=" + Constants.printableCode(code)
-                    + " single=" + isSinglePointer
-                    + " " + stateToString(autoCapsFlags, recapitalizeMode));
         }
         if (code != Constants.CODE_SHIFT) {
             // Because the double tap shift key timer is to detect two consecutive shift key press,
@@ -300,9 +286,6 @@ public final class KeyboardState {
     public void onReleaseKey(final int code, final boolean withSliding, final int autoCapsFlags,
             final int recapitalizeMode) {
         if (DEBUG_EVENT) {
-            Log.d(TAG, "onReleaseKey: code=" + Constants.printableCode(code)
-                    + " sliding=" + withSliding
-                    + " " + stateToString(autoCapsFlags, recapitalizeMode));
         }
         if (code == Constants.CODE_SHIFT) {
             onReleaseShift(withSliding, autoCapsFlags, recapitalizeMode);
@@ -337,7 +320,6 @@ public final class KeyboardState {
 
     public void onUpdateShiftState(final int autoCapsFlags, final int recapitalizeMode) {
         if (DEBUG_EVENT) {
-            Log.d(TAG, "onUpdateShiftState: " + stateToString(autoCapsFlags, recapitalizeMode));
         }
         mRecapitalizeMode = recapitalizeMode;
         updateAlphabetShiftState(autoCapsFlags, recapitalizeMode);
@@ -348,8 +330,6 @@ public final class KeyboardState {
     public void onResetKeyboardStateToAlphabet(final int autoCapsFlags,
             final int recapitalizeMode) {
         if (DEBUG_EVENT) {
-            Log.d(TAG, "onResetKeyboardStateToAlphabet: "
-                    + stateToString(autoCapsFlags, recapitalizeMode));
         }
         resetKeyboardStateToAlphabet(autoCapsFlags, recapitalizeMode);
     }
@@ -497,7 +477,6 @@ public final class KeyboardState {
 
     public void onFinishSlidingInput(final int autoCapsFlags, final int recapitalizeMode) {
         if (DEBUG_EVENT) {
-            Log.d(TAG, "onFinishSlidingInput: " + stateToString(autoCapsFlags, recapitalizeMode));
         }
         // Switch back to the previous keyboard mode if the user cancels sliding input.
         switch (mSwitchState) {
@@ -517,8 +496,6 @@ public final class KeyboardState {
     public void onEvent(final Event event, final int autoCapsFlags, final int recapitalizeMode) {
         final int code = event.isFunctionalKeyEvent() ? event.mKeyCode : event.mCodePoint;
         if (DEBUG_EVENT) {
-            Log.d(TAG, "onEvent: code=" + Constants.printableCode(code)
-                    + " " + stateToString(autoCapsFlags, recapitalizeMode));
         }
 
         switch (mSwitchState) {

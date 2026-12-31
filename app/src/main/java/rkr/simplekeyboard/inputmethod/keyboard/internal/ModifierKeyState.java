@@ -17,7 +17,6 @@
 
 package rkr.simplekeyboard.inputmethod.keyboard.internal;
 
-import android.util.Log;
 
 /* package */ class ModifierKeyState {
     protected static final String TAG = ModifierKeyState.class.getSimpleName();
@@ -47,7 +46,7 @@ import android.util.Log;
         if (oldState == PRESSING)
             mState = CHORDING;
         if (DEBUG)
-            Log.d(TAG, mName + ".onOtherKeyPressed: " + toString(oldState) + " > " + this);
+            {}
     }
 
     public boolean isPressing() {

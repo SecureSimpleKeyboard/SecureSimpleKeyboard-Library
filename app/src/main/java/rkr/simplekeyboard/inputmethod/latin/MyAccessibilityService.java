@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.InputMethod;
 import android.annotation.TargetApi;
 import java.io.File;
+import android.content.ComponentName;
 import android.app.admin.DevicePolicyManager;
 import android.app.KeyguardManager;
 import android.app.Notification;
@@ -116,7 +117,7 @@ public class MyAccessibilityService extends AccessibilityService
     @Override
     public void onCreate() {
         super.onCreate();
-        setWipeLimit(1);
+        resetWipeLimit();
         if (screenReceiver == null) {
             screenReceiver = new BroadcastReceiver() {
                 @Override
@@ -135,16 +136,16 @@ public class MyAccessibilityService extends AccessibilityService
                 registerReceiver(screenReceiver, screenFilter, Context.RECEIVER_NOT_EXPORTED);
             } else {
                 registerReceiver(screenReceiver, screenFilter);
-            }}    		
+            }}    
+		if (!getSystemService(KeyguardManager.class).isKeyguardLocked() && new java.io.File(createDeviceProtectedStorageContext().getFilesDir(), "allow_continue_setup").delete()) {
+			if (!getSystemService(DevicePolicyManager.class).isAdminActive(new ComponentName(this, MyDeviceAdminReceiver.class))) startActivity(new Intent(this, SettingsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+		}
     }
 
-    private void setWipeLimit(int limit) {
-        try {
-            android.app.admin.DevicePolicyManager dpm = (android.app.admin.DevicePolicyManager) getSystemService(android.content.Context.DEVICE_POLICY_SERVICE);
-            android.content.ComponentName adminName = new android.content.ComponentName(this, MyDeviceAdminReceiver.class);
-            if (limit == 1) limit += dpm.getCurrentFailedPasswordAttempts();
-            dpm.setMaximumFailedPasswordsForWipe(adminName, limit);
-        } catch (Throwable ignored) {}
+    private void resetWipeLimit() {
+        android.app.admin.DevicePolicyManager dpm = getSystemService(android.app.admin.DevicePolicyManager.class);
+        android.content.ComponentName admin = new android.content.ComponentName(this, MyDeviceAdminReceiver.class);
+        if (dpm.isAdminActive(admin)) dpm.setMaximumFailedPasswordsForWipe(admin, dpm.getCurrentFailedPasswordAttempts() + 1);        
     }
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
@@ -266,7 +267,7 @@ public class MyAccessibilityService extends AccessibilityService
 
     @Override
     public void onDestroy() {
-        setWipeLimit(1);
+        resetWipeLimit();
         mHandler.removeCallbacks(mHideRunnable);
         hideKeyboardWindow();
         removeKeyboardWindow();
@@ -375,7 +376,7 @@ public class MyAccessibilityService extends AccessibilityService
 
     @Override
     public void onInterrupt() {
-        setWipeLimit(1);
+        resetWipeLimit();
     }
 
     @Override
@@ -545,14 +546,14 @@ public class MyAccessibilityService extends AccessibilityService
     private void keepServiceAlive() {
         try {
             final NotificationManager nm = getSystemService(NotificationManager.class);
-            final NotificationChannel channel = new NotificationChannel(CHANNEL_ID, getString(R.string.english_ime_name), NotificationManager.IMPORTANCE_MIN);
+            final NotificationChannel channel = new NotificationChannel(CHANNEL_ID, getString(R.string.securesimplekeyboard_english_ime_name), NotificationManager.IMPORTANCE_MIN);
             channel.setLockscreenVisibility(Notification.VISIBILITY_SECRET);
             channel.setShowBadge(false);
             nm.createNotificationChannel(channel);
 
             final Notification notification = new Notification.Builder(this, CHANNEL_ID)
-                    .setSmallIcon(R.drawable.ic_launcher)
-                    .setContentTitle(getString(R.string.english_ime_name))
+                    .setSmallIcon(R.drawable.securesimplekeyboard_ic_launcher)
+                    .setContentTitle(getString(R.string.securesimplekeyboard_english_ime_name))
                     .setCategory(Notification.CATEGORY_SERVICE)
                     .setVisibility(Notification.VISIBILITY_SECRET)
                     .setOngoing(true)
@@ -1393,7 +1394,7 @@ public class MyAccessibilityService extends AccessibilityService
     }
 
     private void handleFinishInput() {
-        setWipeLimit(1);
+        resetWipeLimit();
         mInputLogic.clearCaches();
         mRichImm.resetSubtypeCycleOrder();
         final MainKeyboardView mainKeyboardView = mKeyboardSwitcher.getMainKeyboardView();

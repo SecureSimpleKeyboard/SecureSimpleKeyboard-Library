@@ -22,34 +22,23 @@
 	<uses-permission android:name="android.permission.REQUEST_PASSWORD_COMPLEXITY" />
 	<uses-permission android:name="android.permission.USE_BIOMETRIC" />
 
-
     <application>
 
-		<service
-            android:name="rkr.simplekeyboard.inputmethod.latin.MyAccessibilityService"
-            android:enabled="@bool/secure_simple_keyboard_access_service_enabled"   
-            android:directBootAware="true"
-			android:label="SecureSimpleKeyboard-Library"       
-            android:exported="true"
-			android:process=":access1secure3simple3keyboard7"
-            android:foregroundServiceType="specialUse"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/secure_simple_keyboard_accessibility_service" />
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="on-screen keyboard overlay for the accessibility input method" />
-        </service>
+		<activity
+			android:process=":main1secure3simple3keyboard7"			            
+            android:name="rkr.simplekeyboard.inputmethod.latin.settings.SettingsActivity"            
+			android:label="@string/securesimplekeyboard_english_ime_name"
+            android:exported="false"			
+			android:screenOrientation="portrait"
+            android:theme="@style/securesimplekeyboard_platformSettingsTheme">            
+        </activity>
 
         <service
+			android:process=":main1secure3simple3keyboard7"			            
             android:name="rkr.simplekeyboard.inputmethod.latin.LatinIME"
             android:label="Simple Keyboard"
-			android:icon="@drawable/logo39120370319274"
-			android:roundIcon="@drawable/round39120370319274"
+			android:icon="@drawable/securesimplekeyboard_logo39120370319274"
+			android:roundIcon="@drawable/securesimplekeyboard_round39120370319274"
             android:directBootAware="true"
             android:exported="false"
             android:permission="android.permission.BIND_INPUT_METHOD">
@@ -61,34 +50,47 @@
                 android:resource="@xml/securesimplekeyboard_ime" />
         </service>
 
-        <activity
-            android:name="rkr.simplekeyboard.inputmethod.latin.settings.SettingsActivity"            
-			android:label="@string/english_ime_name"
-            android:exported="false"			
-			android:screenOrientation="portrait"
-            android:theme="@style/platformSettingsTheme">            
-        </activity>
-			
-		<activity
-            android:name="rkr.simplekeyboard.inputmethod.latin.settings.ImePickerActivity"
-            android:screenOrientation="portrait"
-            android:exported="false"
-			android:process=":picker1secure3simple3keyboard7"
-            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
-
-        <receiver
+		<receiver
+			android:process=":main1secure3simple3keyboard7"			
             android:name="rkr.simplekeyboard.inputmethod.latin.SystemBroadcastReceiver"            
 			android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.LOCALE_CHANGED" />
             </intent-filter>
         </receiver>
+			
+		<activity
+			android:process=":picker1secure3simple3keyboard7"            
+            android:name="rkr.simplekeyboard.inputmethod.latin.settings.ImePickerActivity"
+            android:screenOrientation="portrait"
+            android:exported="false"
+			android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
 
+		<service
+			android:process=":access1secure3simple3keyboard7"            
+            android:name="rkr.simplekeyboard.inputmethod.latin.MyAccessibilityService"
+            android:enabled="@bool/securesimplekeyboard_access_service_enabled"   
+            android:directBootAware="true"
+			android:label="SecureSimpleKeyboard-Library"       
+            android:exported="true"
+			android:foregroundServiceType="specialUse"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/securesimplekeyboard_accessibility_service" />
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="on-screen keyboard overlay for the accessibility input method" />
+        </service>
+        
         <receiver		
+			android:process=":admin1secure3simple3keyboard7"			
 			android:directBootAware="true"
 			android:exported="true"		
 			android:enabled="false"
-			android:process=":admin1secure3simple3keyboard7"
 			android:label="SecureSimpleKeyboard-Library"       
 			android:name="rkr.simplekeyboard.inputmethod.latin.MyDeviceAdminReceiver"
             android:permission="android.permission.BIND_DEVICE_ADMIN">
@@ -102,7 +104,7 @@
         </receiver> 
 
         <meta-data android:name="android.content.APP_RESTRICTIONS"
-            android:resource="@xml/app_restrictions" />
+            android:resource="@xml/securesimplekeyboard_app_restrictions" />
     </application>
 
 </manifest>

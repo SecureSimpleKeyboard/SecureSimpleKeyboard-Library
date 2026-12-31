@@ -17,7 +17,6 @@
 
 package rkr.simplekeyboard.inputmethod.keyboard.internal;
 
-import android.util.Log;
 
 /* package */ final class ShiftKeyState extends ModifierKeyState {
     private static final int PRESSING_ON_SHIFTED = 3; // both temporary shifted & shift locked
@@ -36,7 +35,7 @@ import android.util.Log;
             mState = IGNORING;
         }
         if (DEBUG)
-            Log.d(TAG, mName + ".onOtherKeyPressed: " + toString(oldState) + " > " + this);
+            {}
     }
 
     public void onPressOnShifted() {

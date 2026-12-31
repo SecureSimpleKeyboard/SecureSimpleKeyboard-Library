@@ -17,7 +17,6 @@
 
 package rkr.simplekeyboard.inputmethod.keyboard.internal;
 
-import android.util.Log;
 
 import java.util.ArrayList;
 
@@ -49,7 +48,6 @@ public final class PointerTrackerQueue {
     public void add(final Element pointer) {
         synchronized (mExpandableArrayOfActivePointers) {
             if (DEBUG) {
-                Log.d(TAG, "add: " + pointer + " " + this);
             }
             final ArrayList<Element> expandableArray = mExpandableArrayOfActivePointers;
             final int arraySize = mArraySize;
@@ -65,7 +63,6 @@ public final class PointerTrackerQueue {
     public void remove(final Element pointer) {
         synchronized (mExpandableArrayOfActivePointers) {
             if (DEBUG) {
-                Log.d(TAG, "remove: " + pointer + " " + this);
             }
             final ArrayList<Element> expandableArray = mExpandableArrayOfActivePointers;
             final int arraySize = mArraySize;
@@ -74,7 +71,6 @@ public final class PointerTrackerQueue {
                 final Element element = expandableArray.get(index);
                 if (element == pointer) {
                     if (newIndex != index) {
-                        Log.w(TAG, "Found duplicated element in remove: " + pointer);
                     }
                     continue; // Remove this element from the expandableArray.
                 }
@@ -91,7 +87,6 @@ public final class PointerTrackerQueue {
     public void releaseAllPointersOlderThan(final Element pointer, final long eventTime) {
         synchronized (mExpandableArrayOfActivePointers) {
             if (DEBUG) {
-                Log.d(TAG, "releaseAllPointerOlderThan: " + pointer + " " + this);
             }
             final ArrayList<Element> expandableArray = mExpandableArrayOfActivePointers;
             final int arraySize = mArraySize;
@@ -118,8 +113,6 @@ public final class PointerTrackerQueue {
                 if (element == pointer) {
                     count++;
                     if (count > 1) {
-                        Log.w(TAG, "Found duplicated element in releaseAllPointersOlderThan: "
-                                + pointer);
                     }
                 }
                 if (newIndex != index) {
@@ -140,9 +133,7 @@ public final class PointerTrackerQueue {
         synchronized (mExpandableArrayOfActivePointers) {
             if (DEBUG) {
                 if (pointer == null) {
-                    Log.d(TAG, "releaseAllPointers: " + this);
                 } else {
-                    Log.d(TAG, "releaseAllPointerExcept: " + pointer + " " + this);
                 }
             }
             final ArrayList<Element> expandableArray = mExpandableArrayOfActivePointers;
@@ -153,8 +144,6 @@ public final class PointerTrackerQueue {
                 if (element == pointer) {
                     count++;
                     if (count > 1) {
-                        Log.w(TAG, "Found duplicated element in releaseAllPointersExcept: "
-                                + pointer);
                     }
                 } else {
                     element.onPhantomUpEvent(eventTime);
@@ -218,7 +207,6 @@ public final class PointerTrackerQueue {
     public void cancelAllPointerTrackers() {
         synchronized (mExpandableArrayOfActivePointers) {
             if (DEBUG) {
-                Log.d(TAG, "cancelAllPointerTracker: " + this);
             }
             final ArrayList<Element> expandableArray = mExpandableArrayOfActivePointers;
             final int arraySize = mArraySize;

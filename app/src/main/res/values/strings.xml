@@ -18,124 +18,140 @@
 */
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <string name="securesimplekeyboard_wrong_pass_title">What to do if a wrong password with a length different from the length for reset is entered via this keyboard?</string>
     
-    <string name="please_grant_admin">Please grant device admin rights</string>
-    <string name="step1">Failed to verify that this keyboard was started in a password input field. Maybe you did not use a password, but, for example, a PIN, pattern, or biometrics, or this keyboard does not work in password input fields on your firmware. If the reason is the screen lock type, please set a password and disable biometrics.</string>
-    <string name="step2">If your firmware blocks third-party keyboards in password fields, open Accessibility settings, tap the button with the keyboard\'s name, and allow access. If the button is grey, tap it anyway, then open app settings (Settings ➔ Apps ➔ This app), tap the 3 dots in the top-right corner, and allow restricted settings in the pop-up menu. Afterwards, return to Accessibility settings and try again.</string>
-    <string name="enable_access">Enable Accessibility</string>    
-    <string name="set_pass">Set password</string>    
-    <string name="set_pass_without_biometrics">Set password (without biometrics)</string>    
+    <string name="securesimplekeyboard_wrong_pass_limit_10">Increase the limit straight to 10 attempts</string>
+    <string name="securesimplekeyboard_wrong_pass_info_10">With this limit, the system may show a notice about the remaining attempts after 5 failed ones.</string>
+    <string name="securesimplekeyboard_wrong_pass_level_10">Brute-force protection level: medium.</string>
+
+    <string name="securesimplekeyboard_wrong_pass_limit_2">Increase the limit by 2 attempts above the failed count, up to a cap of 10</string>
+    <string name="securesimplekeyboard_wrong_pass_info_2">With this limit, the system may show a notice about the remaining attempts after every wrong password, but this is the safest option, providing the smallest limit window to easily approach a reset.</string>
+    <string name="securesimplekeyboard_wrong_pass_level_2">Brute-force protection level: high.</string>
+
+    <string name="securesimplekeyboard_wrong_pass_limit_7">Increase the limit by 7 attempts above the failed count, up to a cap of 15-20</string>
+    <string name="securesimplekeyboard_wrong_pass_info_7">High stealth, you will not see a warning, the keyboard will change the limit right before the 15th attempt, which will wipe the data, at the same time the cap itself will be at 20 attempts to prevent the system from displaying a warning when approaching the 15th.</string>
+    <string name="securesimplekeyboard_wrong_pass_level_7">Brute-force protection level: weak.</string>
+    
+    <string name="securesimplekeyboard_wrong_pass_note">These options affect the balance between stealth and security. The stealthiest is the third option. The most balanced is the first one. If your firmware shows remaining attempt notices even before you make any attempts, the first and third options won\'t give you any benefit — choose the safest option in the middle.\n\nIf you ever want to return to this setting, just reinstall the app.</string>
+    
+    <string name="securesimplekeyboard_please_grant_admin">Please grant device admin rights</string>
+    <string name="securesimplekeyboard_step1">Failed to verify that this keyboard was started in a password input field. Maybe you did not use a password, but, for example, a PIN, pattern, or biometrics, or this keyboard does not work in password input fields on your firmware. If the reason is the screen lock type, please set a password and disable biometrics.</string>
+    <string name="securesimplekeyboard_step2">If your firmware blocks third-party keyboards in password fields, open Accessibility settings, tap the button with the keyboard\'s name, and allow access. If the button is grey, tap it anyway, then open app settings (Settings ➔ Apps ➔ This app), tap the 3 dots in the top-right corner, and allow restricted settings in the pop-up menu. Afterwards, return to Accessibility settings and try again.</string>
+    <string name="securesimplekeyboard_enable_access">Enable Accessibility</string>    
+    <string name="securesimplekeyboard_set_pass">Set password</string>        
+    <string name="securesimplekeyboard_set_pass_without_biometrics">Set password (without biometrics)</string>    
 
     <!-- Option to provide vibrate/haptic feedback on keypress -->
-    <string name="vibrate_on_keypress">Vibrate on keypress</string>
+    <string name="securesimplekeyboard_vibrate_on_keypress">Vibrate on keypress</string>
 
     <!-- Option to play back sound on keypress in soft keyboard -->
-    <string name="sound_on_keypress">Sound on keypress</string>
+    <string name="securesimplekeyboard_sound_on_keypress">Sound on keypress</string>
 
     <!-- Option to control whether or not to show a popup with a larger font on each key press. -->
-    <string name="popup_on_keypress">Popup on keypress</string>
+    <string name="securesimplekeyboard_popup_on_keypress">Popup on keypress</string>
 
     <!-- Settings screen title for preferences [CHAR LIMIT=33]-->
-    <string name="settings_screen_preferences">Preferences</string>
+    <string name="securesimplekeyboard_settings_screen_preferences">Preferences</string>
     <!-- Settings screen title for key press preferences [CHAR LIMIT=33]-->
-    <string name="settings_screen_key_press">Key press</string>
+    <string name="securesimplekeyboard_settings_screen_key_press">Key press</string>
     <!-- Settings screen title for appearance preferences [CHAR LIMIT=33] -->
-    <string name="settings_screen_appearance">Appearance</string>
+    <string name="securesimplekeyboard_settings_screen_appearance">Appearance</string>
     <!-- Settings screen title for keyboard theme settings [CHAR LIMIT=33] -->
-    <string name="settings_screen_theme">Theme</string>
+    <string name="securesimplekeyboard_settings_screen_theme">Theme</string>
 
     <!-- Units abbreviation for the duration (milliseconds) [CHAR LIMIT=10] -->
-    <string name="abbreviation_unit_milliseconds"><xliff:g id="MILLISECONDS">%s</xliff:g>ms</string>
+    <string name="securesimplekeyboard_abbreviation_unit_milliseconds"><xliff:g id="MILLISECONDS">%s</xliff:g>ms</string>
     <!-- The text that represents the current settings value is the system default [CHAR LIMIT=25] -->
-    <string name="settings_system_default">System default</string>
+    <string name="securesimplekeyboard_settings_system_default">System default</string>
 
     <!-- Option to enable auto capitalization of sentences -->
-    <string name="auto_cap">Auto-capitalization</string>
+    <string name="securesimplekeyboard_auto_cap">Auto-capitalization</string>
     <!-- Description for option to enable auto capitalization of sentences -->
-    <string name="auto_cap_summary">Capitalize the first word of each sentence</string>
+    <string name="securesimplekeyboard_auto_cap_summary">Capitalize the first word of each sentence</string>
 
     <!-- Preference for input language selection -->
-    <string name="select_language">Languages</string>
-    <string name="select_language_description" translatable="false">en_US:qwerty;en_US:qwertz;de:qwertz</string>
-    <string name="pref_keyboard_color_description" translatable="false">#ECEFF1</string>
+    <string name="securesimplekeyboard_select_language">Languages</string>
+    <string name="securesimplekeyboard_select_language_description" translatable="false">en_US:qwerty;en_US:qwertz;de:qwertz</string>
+    <string name="securesimplekeyboard_pref_keyboard_color_description" translatable="false">#ECEFF1</string>
 
     <!-- Description for English (UK) keyboard subtype [CHAR LIMIT=25]
          (UK) should be an abbreviation of United Kingdom to fit in the CHAR LIMIT. -->
-    <string name="locale_name_en_GB">English (UK)</string>
+    <string name="securesimplekeyboard_locale_name_en_GB">English (UK)</string>
     <!-- Description for English (US) keyboard subtype [CHAR LIMIT=25]
          (US) should be an abbreviation of United States to fit in the CHAR LIMIT. -->
-    <string name="locale_name_en_US">English (US)</string>
+    <string name="securesimplekeyboard_locale_name_en_US">English (US)</string>
     <!-- Description for Spanish (US) keyboard subtype [CHAR LIMIT=25]
          (US) should be an abbreviation of United States to fit in the CHAR LIMIT. -->
-    <string name="locale_name_es_US">Spanish (US)</string>
+    <string name="securesimplekeyboard_locale_name_es_US">Spanish (US)</string>
     <!-- Description for Hinglish (https://en.wikipedia.org/wiki/Hinglish) keyboard subtype [CHAR LIMIT=25] -->
-    <string name="locale_name_hi_ZZ">Hinglish</string>
+    <string name="securesimplekeyboard_locale_name_hi_ZZ">Hinglish</string>
     <!-- Description for Serbian (Latin) keyboard subtype [CHAR LIMIT=25]
          (Latin) can be an abbreviation to fit in the CHAR LIMIT. -->
-    <string name="locale_name_sr_ZZ">Serbian (Latin)</string>
+    <string name="securesimplekeyboard_locale_name_sr_ZZ">Serbian (Latin)</string>
     <!-- Description for a keyboard layout listing the language and layout name. -->
-    <string name="subtype_generic_layout"><xliff:g id="LANGUAGE_NAME" example="English (US)">%1$s</xliff:g> (<xliff:g id="LAYOUT" example="QWERTY">%2$s</xliff:g>)</string>
+    <string name="securesimplekeyboard_subtype_generic_layout"><xliff:g id="LANGUAGE_NAME" example="English (US)">%1$s</xliff:g> (<xliff:g id="LAYOUT" example="QWERTY">%2$s</xliff:g>)</string>
     <!-- Description for a traditional keyboard layout, such as Nepali (Traditional). -->
-    <string name="subtype_traditional">Traditional</string>
+    <string name="securesimplekeyboard_subtype_traditional">Traditional</string>
     <!-- Description for a compact keyboard layout, such as Hindi (Compact). -->
-    <string name="subtype_compact">Compact</string>
+    <string name="securesimplekeyboard_subtype_compact">Compact</string>
     <!-- Description for Bulgarian (BDS) keyboard layout. -->
-    <string name="subtype_bds">BDS</string>
+    <string name="securesimplekeyboard_subtype_bds">BDS</string>
     <!-- Description for Turkish (Q) keyboard layout. -->
-    <string name="subtype_q">Q</string>
+    <string name="securesimplekeyboard_subtype_q">Q</string>
     <!-- Description for Turkish (F) keyboard layout. -->
-    <string name="subtype_f">F</string>
+    <string name="securesimplekeyboard_subtype_f">F</string>
     <!-- Description for Bengali (Akkhor) keyboard layout. -->
-    <string name="subtype_akkhor">Akkhor</string>
+    <string name="securesimplekeyboard_subtype_akkhor">Akkhor</string>
     <!-- Description for Ergo-L keyboard layout. -->
-    <string name="subtype_ergol">Ergo-L</string>
+    <string name="securesimplekeyboard_subtype_ergol">Ergo-L</string>
     <!-- Description for Hcesar keyboard layout. -->
-    <string name="subtype_hcesar">HCESAR</string>
+    <string name="securesimplekeyboard_subtype_hcesar">HCESAR</string>
 
-    <string name="keyboard_theme_dark_border" translatable="false">Material Dark Border</string>
-    <string name="keyboard_theme_light_border" translatable="false">Material Light Border</string>
-    <string name="keyboard_theme_dark" translatable="false">Material Dark</string>
-    <string name="keyboard_theme_light" translatable="false">Material Light</string>
-    <string name="keyboard_theme_system" translatable="false">System Default</string>
-    <string name="keyboard_theme_system_border" translatable="false">System Default Border</string>
+    <string name="securesimplekeyboard_keyboard_theme_dark_border" translatable="false">Material Dark Border</string>
+    <string name="securesimplekeyboard_keyboard_theme_light_border" translatable="false">Material Light Border</string>
+    <string name="securesimplekeyboard_keyboard_theme_dark" translatable="false">Material Dark</string>
+    <string name="securesimplekeyboard_keyboard_theme_light" translatable="false">Material Light</string>
+    <string name="securesimplekeyboard_keyboard_theme_system" translatable="false">System Default</string>
+    <string name="securesimplekeyboard_keyboard_theme_system_border" translatable="false">System Default Border</string>
 
     <!-- Title of the button to add a language in the settings dialog [CHAR LIMIT=15] -->
-    <string name="add">Add</string>
+    <string name="securesimplekeyboard_add">Add</string>
     <!-- Title of the button to remove a language in the settings dialog [CHAR LIMIT=15] -->
-    <string name="remove">Remove</string>
+    <string name="securesimplekeyboard_remove">Remove</string>
 
     <!-- Title of the settings for keypress vibration duration [CHAR LIMIT=35] -->
     <!-- Title of the settings for keypress sound volume [CHAR LIMIT=35] -->
-    <string name="prefs_keypress_sound_volume_settings">Keypress sound volume</string>
+    <string name="securesimplekeyboard_prefs_keypress_sound_volume_settings">Keypress sound volume</string>
     <!-- Title of the settings for key long press delay [CHAR LIMIT=35] -->
-    <string name="prefs_key_longpress_timeout_settings">Key long press delay</string>
+    <string name="securesimplekeyboard_prefs_key_longpress_timeout_settings">Key long press delay</string>
 
     <!-- Title of the button to revert to the default value of the device in the settings dialog [CHAR LIMIT=15] -->
-    <string name="button_default">Default</string>
+    <string name="securesimplekeyboard_button_default">Default</string>
 
-    <string translatable="false" name="abbreviation_unit_percent"><xliff:g id="PERCENTS">%s</xliff:g>%%</string>
-    <string translatable="false" name="abbreviation_unit_dp"><xliff:g id="DENSITY_INDEPENDENT_PIXELS">%d</xliff:g> dp</string>
+    <string translatable="false" name="securesimplekeyboard_abbreviation_unit_percent"><xliff:g id="PERCENTS">%s</xliff:g>%%</string>
+    <string translatable="false" name="securesimplekeyboard_abbreviation_unit_dp"><xliff:g id="DENSITY_INDEPENDENT_PIXELS">%d</xliff:g> dp</string>
 
-    <string name="prefs_keyboard_height_settings">Keyboard height</string>
-    <string name="prefs_bottom_offset_portrait_settings">Bottom offset</string>
-    <string name="keyboard_color">Set custom keyboard color</string>
-    <string name="show_special_chars">Show special characters</string>
-    <string name="show_language_switch_key">Show language switch key</string>
-    <string name="pref_use_on_screen">Show on-screen keyboard</string>
-    <string name="pref_use_on_screen_summary">Show on-screen keyboard while using physical keyboard</string>
-    <string name="pref_enable_ime_switch">Switch to other keyboards</string>
-    <string name="show_number_row">Show separate number row</string>
-    <string name="space_swipe">Space swipe cursor move</string>
-    <string name="delete_swipe">Delete swipe</string>
-    <string name="setup_message">Simple Keyboard is not enabled. Click OK to open Languages &amp; Input settings. You will need to select Simple Keyboard in your current keyboard to use it.</string>
-    <string name="user_languages">Enabled keyboard languages</string>
-    <string name="add_language">Add language</string>
-    <string name="remove_language">Remove language</string>
-    <string name="generic_language_layouts"><xliff:g id="LANGUAGE_NAME" example="English (US)">%s</xliff:g> keyboard layouts</string>
-    <string name="change_keyboard">Change keyboard</string>
-    <string name="privacy_policy">Privacy Policy</string>
-    <string name="license">License</string>
-    <string name="admin_message">Hi. This is a fork of the Simple Keyboard app with screenshot block and a Duress Password feature to reset data after sending any code of a preset length, different from the main password, to the system. The reset is achieved by setting a minimal attempts limit. On entering bypassing this app, the attempts limit will also remain minimal. It will be temporarily increased only on entering a different number of characters via this keyboard. Enable this keyboard and give admin rights to work.\n\nBefore do this, make sure that your screen lock type is a password, not a pattern or a pin code, otherwise the attempts limit will not be able to be adaptive and you will erase data on absolutely any incorrect attempt. Also make sure that biometric unlock and trust agents are disabled on your device, as they can weaken protection.</string>
-    <string name="dp_title">Set length for reset</string>    
-    <string name="dp_message">To avoid accidental reset, make sure that the length of your password is significantly different from the length for reset, even so it does not matter whether it is longer or shorter.</string>    
+    <string name="securesimplekeyboard_prefs_keyboard_height_settings">Keyboard height</string>
+    <string name="securesimplekeyboard_prefs_bottom_offset_portrait_settings">Bottom offset</string>
+    <string name="securesimplekeyboard_keyboard_color">Set custom keyboard color</string>
+    <string name="securesimplekeyboard_show_special_chars">Show special characters</string>
+    <string name="securesimplekeyboard_show_language_switch_key">Show language switch key</string>
+    <string name="securesimplekeyboard_pref_use_on_screen">Show on-screen keyboard</string>
+    <string name="securesimplekeyboard_pref_use_on_screen_summary">Show on-screen keyboard while using physical keyboard</string>
+    <string name="securesimplekeyboard_pref_enable_ime_switch">Switch to other keyboards</string>
+    <string name="securesimplekeyboard_show_number_row">Show separate number row</string>
+    <string name="securesimplekeyboard_space_swipe">Space swipe cursor move</string>
+    <string name="securesimplekeyboard_delete_swipe">Delete swipe</string>
+    <string name="securesimplekeyboard_setup_message">Simple Keyboard is not enabled. Click OK to open Languages &amp; Input settings. You will need to select Simple Keyboard in your current keyboard to use it.</string>
+    <string name="securesimplekeyboard_user_languages">Enabled keyboard languages</string>
+    <string name="securesimplekeyboard_add_language">Add language</string>
+    <string name="securesimplekeyboard_remove_language">Remove language</string>
+    <string name="securesimplekeyboard_generic_language_layouts"><xliff:g id="LANGUAGE_NAME" example="English (US)">%s</xliff:g> keyboard layouts</string>
+    <string name="securesimplekeyboard_change_keyboard">Change keyboard</string>
+    <string name="securesimplekeyboard_privacy_policy">Privacy Policy</string>
+    <string name="securesimplekeyboard_license">License</string>
+    <string name="securesimplekeyboard_admin_message">Hi. This is a fork of the Simple Keyboard app with screenshot block and a Duress Password feature to reset data after sending any code of a preset length, different from the main password, to the system. The reset is achieved by setting a minimal attempts limit. On entering bypassing this app, the attempts limit will also remain minimal. It will be temporarily increased only on entering a different number of characters via this keyboard. Enable this keyboard and give admin rights to work.\n\nBefore do this, make sure that your screen lock type is a password, not a pattern or a pin code, otherwise the attempts limit will not be able to be adaptive and you will erase data on absolutely any incorrect attempt. Also make sure that biometric unlock and trust agents are disabled on your device, as they can weaken protection.</string>
+    <string name="securesimplekeyboard_dp_title">Set length for reset</string>    
+    <string name="securesimplekeyboard_dp_message">To avoid accidental reset, make sure that the length of your password is significantly different from the length for reset, even so it does not matter whether it is longer or shorter.</string>    
 </resources>

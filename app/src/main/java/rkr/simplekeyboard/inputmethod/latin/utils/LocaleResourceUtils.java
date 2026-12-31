@@ -40,9 +40,9 @@ public final class LocaleResourceUtils {
     // Exceptional locale to locale name resource id map.
     private static final HashMap<String, Integer> sExceptionalLocaleToNameIdsMap = new HashMap<>();
     private static final String LOCALE_NAME_RESOURCE_PREFIX =
-            "string/locale_name_";
+            "string/securesimplekeyboard_locale_name_";
     private static final String LOCALE_NAME_RESOURCE_IN_ROOT_LOCALE_PREFIX =
-            "string/locale_name_in_root_locale_";
+            "string/securesimplekeyboard_locale_name_in_root_locale_";
 
     private LocaleResourceUtils() {
         // Intentional empty constructor for utility class.
@@ -68,7 +68,7 @@ public final class LocaleResourceUtils {
         final String resourcePackageName = ResPkg.of(res);
 
         final String[] exceptionalLocaleInRootLocale = res.getStringArray(
-                R.array.locale_displayed_in_root_locale);
+                R.array.securesimplekeyboard_locale_displayed_in_root_locale);
         for (int i = 0; i < exceptionalLocaleInRootLocale.length; i++) {
             final String localeString = exceptionalLocaleInRootLocale[i];
             final String resourceName = LOCALE_NAME_RESOURCE_IN_ROOT_LOCALE_PREFIX + localeString;
@@ -76,7 +76,7 @@ public final class LocaleResourceUtils {
             sExceptionalLocaleDisplayedInRootLocale.put(localeString, resId);
         }
 
-        final String[] exceptionalLocales = res.getStringArray(R.array.locale_exception_keys);
+        final String[] exceptionalLocales = res.getStringArray(R.array.securesimplekeyboard_locale_exception_keys);
         for (int i = 0; i < exceptionalLocales.length; i++) {
             final String localeString = exceptionalLocales[i];
             final String resourceName = LOCALE_NAME_RESOURCE_PREFIX + localeString;

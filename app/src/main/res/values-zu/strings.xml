@@ -19,27 +19,27 @@
  -->
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="vibrate_on_keypress">"Dlidlizelisa ngokucindezela inkinobho"</string>
-    <string name="sound_on_keypress">"Umsindo wokucindezela ukhiye"</string>
-    <string name="popup_on_keypress">"Ugaxekile ngokucindezela ukhiye"</string>
-    <string name="settings_screen_preferences">"Izintandokazi"</string>
-    <string name="settings_screen_theme">"Itimu"</string>
-    <string name="abbreviation_unit_milliseconds">"<xliff:g id="MILLISECONDS">%s</xliff:g>ms"</string>
-    <string name="settings_system_default">"Okuzenzakalelayo kwesistimu"</string>
-    <string name="auto_cap">"Ukwenza ofeleba okuzenzakalelayo"</string>
-    <string name="auto_cap_summary">"Yenza ufeleba wegama lokuqala lomusho ngamunye"</string>
-    <string name="select_language">"Izilimi"</string>
-    <string name="locale_name_en_GB">"i-English(UK)"</string>
-    <string name="locale_name_en_US">"i-English (US)"</string>
-    <string name="locale_name_es_US">"I-Spanish (US)"</string>
-    <string name="locale_name_hi_ZZ">"I-Hinglish"</string>
-    <string name="locale_name_sr_ZZ">"Isi-Serbian (Latin)"</string>
-    <string name="subtype_generic_layout">"Isi-<xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> (<xliff:g id="LAYOUT">%2$s</xliff:g>)"</string>
-    <string name="subtype_traditional">"Tradition"</string>
-    <string name="subtype_compact">"Okuqoqene ndawonye"</string>
-    <string name="add">"Engeza"</string>
-    <string name="remove">"Khipha"</string>
-    <string name="prefs_keypress_sound_volume_settings">"Ivolumu yomsindo wokucindezela ukhiye"</string>
-    <string name="prefs_key_longpress_timeout_settings">"Ukulibazisa ukucindezela isikhashana ukhiye"</string>
-    <string name="button_default">"Okuzenzakalelayo"</string>
+    <string name="securesimplekeyboard_vibrate_on_keypress">"Dlidlizelisa ngokucindezela inkinobho"</string>
+    <string name="securesimplekeyboard_sound_on_keypress">"Umsindo wokucindezela ukhiye"</string>
+    <string name="securesimplekeyboard_popup_on_keypress">"Ugaxekile ngokucindezela ukhiye"</string>
+    <string name="securesimplekeyboard_settings_screen_preferences">"Izintandokazi"</string>
+    <string name="securesimplekeyboard_settings_screen_theme">"Itimu"</string>
+    <string name="securesimplekeyboard_abbreviation_unit_milliseconds">"<xliff:g id="MILLISECONDS">%s</xliff:g>ms"</string>
+    <string name="securesimplekeyboard_settings_system_default">"Okuzenzakalelayo kwesistimu"</string>
+    <string name="securesimplekeyboard_auto_cap">"Ukwenza ofeleba okuzenzakalelayo"</string>
+    <string name="securesimplekeyboard_auto_cap_summary">"Yenza ufeleba wegama lokuqala lomusho ngamunye"</string>
+    <string name="securesimplekeyboard_select_language">"Izilimi"</string>
+    <string name="securesimplekeyboard_locale_name_en_GB">"i-English(UK)"</string>
+    <string name="securesimplekeyboard_locale_name_en_US">"i-English (US)"</string>
+    <string name="securesimplekeyboard_locale_name_es_US">"I-Spanish (US)"</string>
+    <string name="securesimplekeyboard_locale_name_hi_ZZ">"I-Hinglish"</string>
+    <string name="securesimplekeyboard_locale_name_sr_ZZ">"Isi-Serbian (Latin)"</string>
+    <string name="securesimplekeyboard_subtype_generic_layout">"Isi-<xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> (<xliff:g id="LAYOUT">%2$s</xliff:g>)"</string>
+    <string name="securesimplekeyboard_subtype_traditional">"Tradition"</string>
+    <string name="securesimplekeyboard_subtype_compact">"Okuqoqene ndawonye"</string>
+    <string name="securesimplekeyboard_add">"Engeza"</string>
+    <string name="securesimplekeyboard_remove">"Khipha"</string>
+    <string name="securesimplekeyboard_prefs_keypress_sound_volume_settings">"Ivolumu yomsindo wokucindezela ukhiye"</string>
+    <string name="securesimplekeyboard_prefs_key_longpress_timeout_settings">"Ukulibazisa ukucindezela isikhashana ukhiye"</string>
+    <string name="securesimplekeyboard_button_default">"Okuzenzakalelayo"</string>
 </resources>

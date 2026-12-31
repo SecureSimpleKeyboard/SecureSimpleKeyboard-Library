@@ -59,7 +59,7 @@ public class RadioButtonPreference extends Preference {
     public RadioButtonPreference(final Context context, final AttributeSet attrs,
             final int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        setWidgetLayoutResource(R.layout.radio_button_preference_widget);
+        setWidgetLayoutResource(R.layout.securesimplekeyboard_radio_button_preference_widget);
     }
 
     public void setOnRadioButtonClickedListener(final OnRadioButtonClickedListener listener) {
@@ -75,7 +75,7 @@ public class RadioButtonPreference extends Preference {
     @Override
     protected void onBindView(final View view) {
         super.onBindView(view);
-        mRadioButton = (RadioButton)view.findViewById(R.id.radio_button);
+        mRadioButton = (RadioButton)view.findViewById(R.id.securesimplekeyboard_radio_button);
         mRadioButton.setChecked(mIsSelected);
         mRadioButton.setOnClickListener(mClickListener);
         view.setOnClickListener(mClickListener);

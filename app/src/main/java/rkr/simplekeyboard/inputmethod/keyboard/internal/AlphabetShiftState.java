@@ -17,7 +17,6 @@
 
 package rkr.simplekeyboard.inputmethod.keyboard.internal;
 
-import android.util.Log;
 
 public final class AlphabetShiftState {
     private static final String TAG = AlphabetShiftState.class.getSimpleName();
@@ -54,7 +53,7 @@ public final class AlphabetShiftState {
             }
         }
         if (DEBUG)
-            Log.d(TAG, "setShifted(" + newShiftState + "): " + toString(oldState) + " > " + this);
+            {}
     }
 
     public void setShiftLocked(boolean newShiftLockState) {
@@ -71,8 +70,7 @@ public final class AlphabetShiftState {
             mState = UNSHIFTED;
         }
         if (DEBUG)
-            Log.d(TAG, "setShiftLocked(" + newShiftLockState + "): " + toString(oldState)
-                    + " > " + this);
+            {}
     }
 
     public void setAutomaticShifted() {

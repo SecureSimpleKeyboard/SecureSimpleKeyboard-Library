@@ -19,6 +19,6 @@
 -->
 
 <resources>
-    <string translatable="false" name="label_pause_key">Pause</string>
-    <string translatable="false" name="label_wait_key">Wait</string>
+    <string translatable="false" name="securesimplekeyboard_label_pause_key">Pause</string>
+    <string translatable="false" name="securesimplekeyboard_label_wait_key">Wait</string>
 </resources>

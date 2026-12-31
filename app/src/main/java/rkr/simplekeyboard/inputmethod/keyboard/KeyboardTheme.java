@@ -19,7 +19,6 @@ package rkr.simplekeyboard.inputmethod.keyboard;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Log;
 
 import rkr.simplekeyboard.inputmethod.R;
 import rkr.simplekeyboard.inputmethod.compat.PreferenceManagerCompat;
@@ -42,12 +41,12 @@ public final class KeyboardTheme {
 
     /* package private for testing */
     static final KeyboardTheme[] KEYBOARD_THEMES = {
-        new KeyboardTheme(THEME_ID_SYSTEM, "LXXSystem", R.style.KeyboardTheme_LXX_System, false),
-        new KeyboardTheme(THEME_ID_SYSTEM_BORDER, "LXXSystemBorder", R.style.KeyboardTheme_LXX_System_Border, false),
-        new KeyboardTheme(THEME_ID_LIGHT, "LXXLight", R.style.KeyboardTheme_LXX_Light, true),
-        new KeyboardTheme(THEME_ID_DARK, "LXXDark", R.style.KeyboardTheme_LXX_Dark, true),
-        new KeyboardTheme(THEME_ID_LIGHT_BORDER, "LXXLightBorder", R.style.KeyboardTheme_LXX_Light_Border, true),
-        new KeyboardTheme(THEME_ID_DARK_BORDER, "LXXDarkBorder", R.style.KeyboardTheme_LXX_Dark_Border, true),
+        new KeyboardTheme(THEME_ID_SYSTEM, "LXXSystem", R.style.securesimplekeyboard_KeyboardTheme_LXX_System, false),
+        new KeyboardTheme(THEME_ID_SYSTEM_BORDER, "LXXSystemBorder", R.style.securesimplekeyboard_KeyboardTheme_LXX_System_Border, false),
+        new KeyboardTheme(THEME_ID_LIGHT, "LXXLight", R.style.securesimplekeyboard_KeyboardTheme_LXX_Light, true),
+        new KeyboardTheme(THEME_ID_DARK, "LXXDark", R.style.securesimplekeyboard_KeyboardTheme_LXX_Dark, true),
+        new KeyboardTheme(THEME_ID_LIGHT_BORDER, "LXXLightBorder", R.style.securesimplekeyboard_KeyboardTheme_LXX_Light_Border, true),
+        new KeyboardTheme(THEME_ID_DARK_BORDER, "LXXDarkBorder", R.style.securesimplekeyboard_KeyboardTheme_LXX_Dark_Border, true),
     };
 
     public final int mThemeId;
@@ -120,9 +119,7 @@ public final class KeyboardTheme {
             if (theme != null) {
                 return theme;
             }
-            Log.w(TAG, "Unknown keyboard theme in preference: " + themeIdString);
         } catch (final NumberFormatException e) {
-            Log.w(TAG, "Illegal keyboard theme in preference: " + themeIdString, e);
         }
         // Remove preference that contains unknown or illegal theme id.
         prefs.edit().remove(KEYBOARD_THEME_KEY).remove(Settings.PREF_KEYBOARD_COLOR).apply();

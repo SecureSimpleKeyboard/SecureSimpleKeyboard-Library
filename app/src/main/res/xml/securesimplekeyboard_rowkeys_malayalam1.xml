@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2014, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+
+<merge xmlns:latin="http://schemas.android.com/apk/res-auto" >
+    <switch>
+        <case latin:securesimplekeyboard_showNumberRow="true">
+            <!-- U+0D4D: "്" MALAYALAM SIGN VIRAMA
+                 U+0D05: "അ" MALAYALAM LETTER A -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D4D;"
+                latin:securesimplekeyboard_moreKeys="&#x0D05;,%" />
+            <!-- U+0D3E: "ാ" MALAYALAM VOWEL SIGN AA
+                 U+0D06: "ആ" MALAYALAM LETTER AA -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D3E;"
+                latin:securesimplekeyboard_moreKeys="&#x0D06;,%" />
+            <!-- U+0D3F: "ി" MALAYALAM VOWEL SIGN I
+                 U+0D07: "ഇ" MALAYALAM LETTER I -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D3F;"
+                latin:securesimplekeyboard_moreKeys="&#x0D07;,%" />
+            <!-- U+0D40: "ീ" MALAYALAM VOWEL SIGN II
+                 U+0D08: "ഈ" MALAYALAM LETTER II -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D40;"
+                latin:securesimplekeyboard_moreKeys="&#x0D08;,%" />
+            <!-- U+0D41: "ു" MALAYALAM VOWEL SIGN U
+                 U+0D09: "ഉ" MALAYALAM LETTER U -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D41;"
+                latin:securesimplekeyboard_moreKeys="&#x0D09;,%" />
+            <!-- U+0D42: "ൂ" MALAYALAM VOWEL SIGN UU
+                 U+0D0A: "ഊ" MALAYALAM LETTER UU -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D42;"
+                latin:securesimplekeyboard_moreKeys="&#x0D0A;,%" />
+            <!-- U+0D43: "ൃ" MALAYALAM VOWEL SIGN VOCALIC R
+                 U+0D0B: "ഋ" MALAYALAM LETTER VOCALIC R -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D43;"
+                latin:securesimplekeyboard_moreKeys="&#x0D0B;,%" />
+            <!-- U+0D46: "െ" MALAYALAM VOWEL SIGN E
+                 U+0D0E: "എ" MALAYALAM LETTER E
+                 U+0D10: "ഐ" MALAYALAM LETTER AI
+                 U+0D48: "ൈ" MALAYALAM VOWEL SIGN AI -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D46;"
+                latin:securesimplekeyboard_moreKeys="&#x0D0E;,&#x0D10;,&#x0D48;,%" />
+            <!-- U+0D47: "േ" MALAYALAM VOWEL SIGN EE
+                 U+0D0F: "ഏ" MALAYALAM LETTER EE -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D47;"
+                latin:securesimplekeyboard_moreKeys="&#x0D0F;,%" />
+            <!-- U+0D4A: "ൊ" MALAYALAM VOWEL SIGN O
+                 U+0D12: "ഒ" MALAYALAM LETTER O -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D4A;"
+                latin:securesimplekeyboard_moreKeys="&#x0D12;,%" />
+        </case>
+        <default>
+            <!-- U+0D4D: "്" MALAYALAM SIGN VIRAMA
+                 U+0D05: "അ" MALAYALAM LETTER A -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D4D;"
+                latin:securesimplekeyboard_moreKeys="&#x0D05;,%"
+                latin:securesimplekeyboard_keyHintLabel="1"
+                latin:securesimplekeyboard_additionalMoreKeys="1" />
+            <!-- U+0D3E: "ാ" MALAYALAM VOWEL SIGN AA
+                 U+0D06: "ആ" MALAYALAM LETTER AA -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D3E;"
+                latin:securesimplekeyboard_moreKeys="&#x0D06;,%"
+                latin:securesimplekeyboard_keyHintLabel="2"
+                latin:securesimplekeyboard_additionalMoreKeys="2" />
+            <!-- U+0D3F: "ി" MALAYALAM VOWEL SIGN I
+                 U+0D07: "ഇ" MALAYALAM LETTER I -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D3F;"
+                latin:securesimplekeyboard_moreKeys="&#x0D07;,%"
+                latin:securesimplekeyboard_keyHintLabel="3"
+                latin:securesimplekeyboard_additionalMoreKeys="3" />
+            <!-- U+0D40: "ീ" MALAYALAM VOWEL SIGN II
+                 U+0D08: "ഈ" MALAYALAM LETTER II -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D40;"
+                latin:securesimplekeyboard_moreKeys="&#x0D08;,%"
+                latin:securesimplekeyboard_keyHintLabel="4"
+                latin:securesimplekeyboard_additionalMoreKeys="4" />
+            <!-- U+0D41: "ു" MALAYALAM VOWEL SIGN U
+                 U+0D09: "ഉ" MALAYALAM LETTER U -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D41;"
+                latin:securesimplekeyboard_moreKeys="&#x0D09;,%"
+                latin:securesimplekeyboard_keyHintLabel="5"
+                latin:securesimplekeyboard_additionalMoreKeys="5" />
+            <!-- U+0D42: "ൂ" MALAYALAM VOWEL SIGN UU
+                 U+0D0A: "ഊ" MALAYALAM LETTER UU -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D42;"
+                latin:securesimplekeyboard_moreKeys="&#x0D0A;,%"
+                latin:securesimplekeyboard_keyHintLabel="6"
+                latin:securesimplekeyboard_additionalMoreKeys="6" />
+            <!-- U+0D43: "ൃ" MALAYALAM VOWEL SIGN VOCALIC R
+                 U+0D0B: "ഋ" MALAYALAM LETTER VOCALIC R -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D43;"
+                latin:securesimplekeyboard_moreKeys="&#x0D0B;,%"
+                latin:securesimplekeyboard_keyHintLabel="7"
+                latin:securesimplekeyboard_additionalMoreKeys="7" />
+            <!-- U+0D46: "െ" MALAYALAM VOWEL SIGN E
+                 U+0D0E: "എ" MALAYALAM LETTER E
+                 U+0D10: "ഐ" MALAYALAM LETTER AI
+                 U+0D48: "ൈ" MALAYALAM VOWEL SIGN AI -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D46;"
+                latin:securesimplekeyboard_moreKeys="&#x0D0E;,&#x0D10;,&#x0D48;,%"
+                latin:securesimplekeyboard_keyHintLabel="8"
+                latin:securesimplekeyboard_additionalMoreKeys="8" />
+            <!-- U+0D47: "േ" MALAYALAM VOWEL SIGN EE
+                 U+0D0F: "ഏ" MALAYALAM LETTER EE -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D47;"
+                latin:securesimplekeyboard_moreKeys="&#x0D0F;,%"
+                latin:securesimplekeyboard_keyHintLabel="9"
+                latin:securesimplekeyboard_additionalMoreKeys="9" />
+            <!-- U+0D4A: "ൊ" MALAYALAM VOWEL SIGN O
+                 U+0D12: "ഒ" MALAYALAM LETTER O -->
+            <Key
+                latin:securesimplekeyboard_keySpec="&#x0D4A;"
+                latin:securesimplekeyboard_moreKeys="&#x0D12;,%"
+                latin:securesimplekeyboard_keyHintLabel="0"
+                latin:securesimplekeyboard_additionalMoreKeys="0" />
+        </default>
+    </switch>
+    <!-- U+0D4B: "ോ" MALAYALAM VOWEL SIGN OO
+         U+0D13: "ഓ" MALAYALAM LETTER OO
+         U+0D14: "ഔ" MALAYALAM LETTER AU
+         U+0D57: "ൗ" MALAYALAM AU LENGTH MARK -->
+    <Key latin:securesimplekeyboard_keySpec="&#x0D4B;"
+        latin:securesimplekeyboard_moreKeys="&#x0D13;,&#x0D14;,&#x0D57;" />
+</merge>

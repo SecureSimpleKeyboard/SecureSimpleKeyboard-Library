@@ -20,7 +20,6 @@ package rkr.simplekeyboard.inputmethod.keyboard.internal;
 
 import android.content.res.Resources;
 import android.util.DisplayMetrics;
-import android.util.Log;
 
 import rkr.simplekeyboard.inputmethod.R;
 import rkr.simplekeyboard.inputmethod.latin.common.Constants;
@@ -43,7 +42,7 @@ public final class BogusMoveEventDetector {
         // Though it seems odd to use screen density as criteria of the quality of the touch
         // screen, the small table that has a less density screen than hdpi most likely has been
         // made with the touch screen that needs the hack.
-        final int screenMetrics = res.getInteger(R.integer.config_screen_metrics);
+        final int screenMetrics = res.getInteger(R.integer.securesimplekeyboard_config_screen_metrics);
         final boolean isLargeTablet = (screenMetrics == Constants.SCREEN_METRICS_LARGE_TABLET);
         final boolean isSmallTablet = (screenMetrics == Constants.SCREEN_METRICS_SMALL_TABLET);
         final int densityDpi = res.getDisplayMetrics().densityDpi;
@@ -51,9 +50,6 @@ public final class BogusMoveEventDetector {
         final boolean needsTheHack = isLargeTablet || (isSmallTablet && hasLowDensityScreen);
         if (DEBUG_MODE) {
             final int sw = res.getConfiguration().smallestScreenWidthDp;
-            Log.d(TAG, "needsProximateBogusDownMoveUpEventHack=" + needsTheHack
-                    + " smallestScreenWidthDp=" + sw + " densityDpi=" + densityDpi
-                    + " screenMetrics=" + screenMetrics);
         }
         sNeedsProximateBogusDownMoveUpEventHack = needsTheHack;
     }

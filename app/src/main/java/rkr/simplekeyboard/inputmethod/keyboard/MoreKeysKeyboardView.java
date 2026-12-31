@@ -45,17 +45,17 @@ public class MoreKeysKeyboardView extends KeyboardView implements MoreKeysPanel 
     private int mActivePointerId;
 
     public MoreKeysKeyboardView(final Context context, final AttributeSet attrs) {
-        this(context, attrs, R.attr.moreKeysKeyboardViewStyle);
+        this(context, attrs, R.attr.securesimplekeyboard_moreKeysKeyboardViewStyle);
     }
 
     public MoreKeysKeyboardView(final Context context, final AttributeSet attrs,
             final int defStyle) {
         super(context, attrs, defStyle);
         final TypedArray moreKeysKeyboardViewAttr = context.obtainStyledAttributes(attrs,
-                R.styleable.MoreKeysKeyboardView, defStyle, R.style.MoreKeysKeyboardView);
+                R.styleable.securesimplekeyboard_MoreKeysKeyboardView, defStyle, R.style.securesimplekeyboard_MoreKeysKeyboardView);
         moreKeysKeyboardViewAttr.recycle();
         mKeyDetector = new MoreKeysDetector(getResources().getDimension(
-                R.dimen.config_more_keys_keyboard_slide_allowance));
+                R.dimen.securesimplekeyboard_config_more_keys_keyboard_slide_allowance));
     }
 
     @Override

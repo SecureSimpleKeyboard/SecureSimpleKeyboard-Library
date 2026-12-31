@@ -19,5 +19,5 @@
 -->
 <resources>
     <!-- Symbols that terminate sentences and require capitalization on the next char -->
-    <string name="symbols_sentence_terminators">.;!?</string>
+    <string name="securesimplekeyboard_symbols_sentence_terminators">.;!?</string>
 </resources>
